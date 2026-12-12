@@ -1,0 +1,47 @@
+bloc,variable,libelle,echelle,n,moyenne_shap_absolu,moyenne_shap_signee,q25_variable,q75_variable,shap_moyen_valeurs_basses,shap_moyen_valeurs_hautes,n_basses,n_hautes,rang_importance
+test,prb_ul_std_20,Écart-type PRB UL sur 20,unité source PRB UL,166,788.6495,22.002893,1656.673381543097,2236.2731608873305,-1434.7528,863.3851,42,42,1
+test,prb_ul_slope_5,Pente PRB UL sur 5,unité source PRB UL,166,387.83325,-13.660777,-389.9339602945315,378.9037483091836,-731.9379,345.79672,42,42,2
+test,volume_dl_mean_10,Moyenne volume DL sur 10,unité source PRB UL,166,347.26382,16.624424,5.3,6.0,-275.37817,509.49652,73,49,3
+test,throughput_ul,Débit UL actuel,unité source PRB UL,166,288.67697,56.768383,720.62,1516.0025,-339.2487,490.33603,42,42,4
+test,prb_ul,PRB UL actuels,unité source PRB UL,166,223.30478,54.098434,4845.5,8019.5,-289.3393,282.03287,42,42,5
+test,delay_dl_median_10,Médiane délai RLC DL sur 10,unité source PRB UL,166,220.01607,11.045739,8.14625,8.99,-157.88144,420.1034,42,43,6
+test,prb_ul_mean_20,Moyenne PRB UL sur 20,unité source PRB UL,166,172.78946,52.492718,5517.737499999999,7031.7375,225.99219,-169.66296,42,42,7
+test,prb_dl_mean_10,Moyenne PRB DL sur 10,unité source PRB UL,166,159.97423,-28.738688,113.9,135.1,-3.1721156,153.84201,43,42,8
+test,prb_ul_lag_20,PRB UL retard 20,unité source PRB UL,166,149.22992,2.5365565,4823.0,7553.75,268.9998,-109.91784,42,42,9
+test,prb_ul_max_10,Maximum PRB UL sur 10,unité source PRB UL,166,136.76709,-3.5588996,8107.0,10582.0,156.17595,-225.36098,44,45,10
+test,throughput_ul_std_10,Écart-type débit UL sur 10,unité source PRB UL,166,134.1772,19.667187,283.06631120831435,473.2766498401075,-114.54292,287.32407,42,42,11
+test,delay_dl,Délai RLC DL actuel,unité source PRB UL,166,100.722046,-8.407537,4.5625,9.14,-164.44272,66.49596,42,49,12
+test,prb_ul_mean_10,Moyenne PRB UL sur 10,unité source PRB UL,166,74.70449,32.570454,5124.25,7451.675,22.21528,-23.440695,42,42,13
+test,throughput_dl_mean_10,Moyenne débit DL sur 10,unité source PRB UL,166,57.700424,-12.901549,105.89750000000006,181.77625000000006,59.556404,-89.243774,42,42,14
+test,prb_ul_lag_1,PRB UL retard 1,unité source PRB UL,166,57.41299,6.73466,4845.5,8007.0,-75.40561,106.867584,42,42,15
+test,prb_ul_lag_3,PRB UL retard 3,unité source PRB UL,166,47.776974,15.909924,4845.5,7983.75,-27.201893,112.03139,42,42,16
+test,prb_ul_lag_10,PRB UL retard 10,unité source PRB UL,166,38.534664,13.113499,4845.5,7623.0,-41.00635,24.638128,42,42,17
+test,prb_dl,PRB DL actuels,unité source PRB UL,166,37.907513,6.2488837,105.0,148.0,-35.436565,42.505375,43,44,18
+test,prb_ul_lag_5,PRB UL retard 5,unité source PRB UL,166,36.996574,4.195087,4845.5,7939.25,31.219662,-26.751802,42,42,19
+test,prb_ul_delta_1,Variation PRB UL sur 1,unité source PRB UL,166,35.568226,3.6084695,-943.5,920.5,-43.233185,25.886826,42,42,20
+test,prb_ul_mean_5,Moyenne PRB UL sur 5,unité source PRB UL,166,35.04859,9.034893,4848.1,7641.95,-16.209806,75.9743,42,42,21
+test,throughput_dl,Débit DL actuel,unité source PRB UL,166,33.590214,-0.9703093,0.0,182.39999999999998,-24.78148,54.9723,115,42,22
+test,prb_ul_std_10,Écart-type PRB UL sur 10,unité source PRB UL,166,16.51155,2.1673384,1164.3088151408574,1855.5115492341363,14.025103,-6.4589233,42,42,23
+train,prb_ul_std_20,Écart-type PRB UL sur 20,unité source PRB UL,771,817.62823,-33.477676,1584.6348480872111,2301.775671809711,-1573.1855,773.7467,193,193,1
+train,prb_ul_slope_5,Pente PRB UL sur 5,unité source PRB UL,771,385.47534,-27.615646,-379.1924247580403,371.40329408417887,-767.5305,320.20663,193,193,2
+train,volume_dl_mean_10,Moyenne volume DL sur 10,unité source PRB UL,771,332.6629,7.4941173,5.3,5.9,-266.57492,487.21442,312,238,3
+train,prb_ul_mean_20,Moyenne PRB UL sur 20,unité source PRB UL,771,281.18484,17.5371,5182.424999999999,6931.5,372.23615,-456.61707,193,193,4
+train,throughput_ul,Débit UL actuel,unité source PRB UL,771,276.73984,4.5458875,604.71,1432.395,-392.7297,418.88754,193,193,5
+train,prb_ul,PRB UL actuels,unité source PRB UL,771,217.60077,15.812794,4375.5,7567.0,-305.2582,253.71648,193,193,6
+train,delay_dl_median_10,Médiane délai RLC DL sur 10,unité source PRB UL,771,211.70874,-2.7196784,8.245,8.965,-161.71672,402.288,196,195,7
+train,prb_dl_mean_10,Moyenne PRB DL sur 10,unité source PRB UL,771,171.22757,-16.746363,113.55,136.3,17.972418,193.33429,193,195,8
+train,prb_ul_max_10,Maximum PRB UL sur 10,unité source PRB UL,771,170.88069,10.367774,7667.0,10143.0,216.69867,-250.16653,193,202,9
+train,prb_ul_lag_20,PRB UL retard 20,unité source PRB UL,771,152.48463,-14.030308,4342.0,7506.5,247.75822,-152.07639,193,193,10
+train,throughput_ul_std_10,Écart-type débit UL sur 10,unité source PRB UL,771,119.94894,-1.3121694,275.6978610731947,463.385389367778,-106.74011,213.49283,193,193,11
+train,delay_dl,Délai RLC DL actuel,unité source PRB UL,771,96.75987,-7.40941,4.4,9.14,-161.87335,58.208275,194,223,12
+train,prb_ul_mean_10,Moyenne PRB UL sur 10,unité source PRB UL,771,78.608246,17.214819,4843.35,7263.85,-65.82418,-16.793852,193,193,13
+train,throughput_dl_mean_10,Moyenne débit DL sur 10,unité source PRB UL,771,57.87179,3.1228626,99.16850000000005,175.69350000000003,62.303883,-84.331825,193,193,14
+train,prb_ul_lag_1,PRB UL retard 1,unité source PRB UL,771,57.446095,-2.221116,4375.5,7567.0,-83.81318,90.27,193,193,15
+train,prb_ul_lag_3,PRB UL retard 3,unité source PRB UL,771,43.68806,9.717673,4382.0,7567.0,-30.690622,90.539566,195,193,16
+train,prb_ul_lag_10,PRB UL retard 10,unité source PRB UL,771,39.232197,4.771952,4382.0,7567.0,-58.437954,15.748994,194,193,17
+train,throughput_dl,Débit DL actuel,unité source PRB UL,771,36.2198,-0.07610197,0.0,223.6,-26.704897,60.693214,521,193,18
+train,prb_ul_lag_5,PRB UL retard 5,unité source PRB UL,771,36.180077,5.7445397,4392.5,7567.0,21.195465,-25.64226,193,193,19
+train,prb_ul_mean_5,Moyenne PRB UL sur 5,unité source PRB UL,771,35.703762,3.7248852,4644.5,7408.0,-28.177107,62.072773,193,193,20
+train,prb_dl,PRB DL actuels,unité source PRB UL,771,34.798336,2.9438117,102.5,150.0,-33.458176,36.390194,193,197,21
+train,prb_ul_delta_1,Variation PRB UL sur 1,unité source PRB UL,771,34.07797,3.4436882,-758.5,780.0,-43.45867,23.286243,193,193,22
+train,prb_ul_std_10,Écart-type PRB UL sur 10,unité source PRB UL,771,17.104656,-0.83334947,1186.222753130915,1849.6301899134046,9.8359585,-13.636301,193,193,23

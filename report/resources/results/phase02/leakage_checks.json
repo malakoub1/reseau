@@ -1,0 +1,17 @@
+{
+  "ordre_et_cadence": true,
+  "blocs_contigus": true,
+  "seuils_recalculables_sur_train": true,
+  "selection_sans_identifiants_ni_temps_absolu": true,
+  "warmup_attendu": true,
+  "retards_generent_des_na": true,
+  "seuils_invariants_aux_modifications_apres_train": true,
+  "causalite_de_toutes_les_variables_par_perturbation_et_prefixe": true,
+  "rolling_10_reproduit_sur_fenetre_reelle": true,
+  "aucun_score_sur_test": true,
+  "cibles_candidates_exactes_et_purgees": true,
+  "deduplication_episodes_et_premiere_alerte": true,
+  "origines_a_horizon_incomplet_exclues": true,
+  "entrees_exportees_identiques_aux_calculs_causaux": true,
+  "empreinte_source_inchangee": true
+}

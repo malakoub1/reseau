@@ -1,0 +1,229 @@
+{
+  "source": {
+    "fichier": "OAI_KPM.xlsx.xlsx",
+    "sha256": "d570d8c0567b7ec85fd5e3ca865d1cc109dc741583b01d3ee4f1ff964892d30c"
+  },
+  "feuilles": {
+    "KPM Metrics": {
+      "Lignes": 1138,
+      "Colonnes": 11,
+      "Graphiques": 0
+    },
+    "iperf3 traffic": {
+      "Lignes": 840,
+      "Colonnes": 5,
+      "Graphiques": 0
+    },
+    "KPM vs iperf3": {
+      "Lignes": 0,
+      "Colonnes": 0,
+      "Graphiques": 2
+    }
+  },
+  "kpm": {
+    "observations_brutes": 1138,
+    "variables_brutes": 11,
+    "observations_exportees": 1138,
+    "variables_exportees": 11,
+    "doublons_integraux": 0,
+    "ue_distincts": 1,
+    "colonnes": {
+      "Register": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 1138,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "UE.Id": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 1,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": true
+      },
+      "Latency": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 1138,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "RRU.PrbTotDl": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 156,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "RRU.PrbTotUl": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 1053,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "DRB.PdcpSduVolumeDL": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 9,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "DRB.PdcpSduVolumeUL": {
+        "type": "int64",
+        "manquantes": 0,
+        "distinctes_hors_na": 650,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "DRB.RlcSduDelayDl": {
+        "type": "float64",
+        "manquantes": 0,
+        "distinctes_hors_na": 336,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "DRB.UEThpDl": {
+        "type": "float64",
+        "manquantes": 0,
+        "distinctes_hors_na": 348,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "DRB.UEThpUl": {
+        "type": "float64",
+        "manquantes": 0,
+        "distinctes_hors_na": 1131,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": false
+      },
+      "Unnamed: 10": {
+        "type": "float64",
+        "manquantes": 1137,
+        "distinctes_hors_na": 1,
+        "infinies": 0,
+        "negatives": 0,
+        "constante_sur_valeurs_presentes": true
+      }
+    },
+    "hors_bornes_tukey": {
+      "prb_dl": {
+        "borne_basse": 32.5,
+        "borne_haute": 220.5,
+        "sous_borne": 3,
+        "sur_borne": 3
+      },
+      "prb_ul": {
+        "borne_basse": -585.875,
+        "borne_haute": 12727.125,
+        "sous_borne": 0,
+        "sur_borne": 19
+      },
+      "volume_dl": {
+        "borne_basse": -4.5,
+        "borne_haute": 15.5,
+        "sous_borne": 0,
+        "sur_borne": 0
+      },
+      "volume_ul": {
+        "borne_basse": -677.0,
+        "borne_haute": 2731.0,
+        "sous_borne": 0,
+        "sur_borne": 40
+      },
+      "delay_dl": {
+        "borne_basse": -2.71,
+        "borne_haute": 16.25,
+        "sous_borne": 0,
+        "sur_borne": 0
+      },
+      "throughput_dl": {
+        "borne_basse": -352.65,
+        "borne_haute": 587.75,
+        "sous_borne": 0,
+        "sur_borne": 110
+      },
+      "throughput_ul": {
+        "borne_basse": -678.715,
+        "borne_haute": 2755.425,
+        "sous_borne": 0,
+        "sur_borne": 40
+      }
+    },
+    "cellules_annexes": [
+      50400.0
+    ]
+  },
+  "temps_kpm": {
+    "hypothese": "Unix en microsecondes, inféré de l’ordre de grandeur et du pas",
+    "debut_utc": "2025-03-21T09:29:57.862580+00:00",
+    "fin_utc": "2025-03-21T09:48:54.861330+00:00",
+    "duree_s": 1136.99875,
+    "pas_s": {
+      "count": 1137.0,
+      "mean": 0.9999989006156552,
+      "std": 0.0001739326751992326,
+      "min": 0.9993099999999799,
+      "25%": 0.9998900000000503,
+      "50%": 1.0,
+      "75%": 1.0001099999999497,
+      "max": 1.0008000000000266
+    },
+    "ecarts_non_positifs_ordre_source": 0,
+    "ecarts_superieurs_a_1_5_s": 0
+  },
+  "iperf3": {
+    "iterations": 5,
+    "debut_s": 0.0,
+    "fin_s": 50340.0,
+    "pas_s": {
+      "count": 839.0,
+      "mean": 60.0,
+      "std": 0.0,
+      "min": 60.0,
+      "25%": 60.0,
+      "50%": 60.0,
+      "75%": 60.0,
+      "max": 60.0
+    },
+    "debit_mesure_moyen_kbps": 1490.6934705509,
+    "ecart_moyen_mesure_moins_consigne_kbps": 4.383699122328837
+  },
+  "forte_charge_descriptive": {
+    "variable": "prb_ul",
+    "quantile": 0.9,
+    "seuil_inclusif": 9364.0,
+    "releves": 114,
+    "part_pct": 10.017574692442881,
+    "episodes": 51,
+    "episode_max_releves": 16
+  },
+  "horizons_diagnostics": {
+    "5": {
+      "paires": 1133,
+      "erreur_max_s": 0.0009600000000205,
+      "autocorrelation_prb_ul": 0.3268275822660153
+    },
+    "10": {
+      "paires": 1128,
+      "erreur_max_s": 0.001010000000007949,
+      "autocorrelation_prb_ul": -0.17773885275347964
+    },
+    "30": {
+      "paires": 1108,
+      "erreur_max_s": 0.001090000000033342,
+      "autocorrelation_prb_ul": 0.4894828291162048
+    }
+  }
+}

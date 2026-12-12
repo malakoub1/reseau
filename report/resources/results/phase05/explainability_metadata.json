@@ -1,0 +1,402 @@
+{
+  "methode": "TreeSHAP natif XGBoost, pred_contribs=True, approx_contribs=False",
+  "convention": "tree_path_dependent",
+  "shap": "SHAP 0.54.1 importé.",
+  "controle_croise_shap": {
+    "classification": {
+      "valide": true,
+      "n": 123,
+      "ecart_max": 0.0
+    },
+    "regression": {
+      "valide": true,
+      "n": 166,
+      "ecart_max": 0.0
+    }
+  },
+  "versions": {
+    "python": "3.15.2",
+    "numpy": "2.5.4",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1"
+  },
+  "variables_ordonnees": [
+    "prb_ul",
+    "prb_ul_lag_5",
+    "prb_ul_mean_5",
+    "prb_ul_delta_1",
+    "prb_ul_std_10",
+    "throughput_ul",
+    "prb_dl",
+    "delay_dl",
+    "throughput_dl",
+    "prb_ul_lag_1",
+    "prb_ul_lag_3",
+    "prb_ul_lag_10",
+    "prb_ul_lag_20",
+    "prb_ul_mean_10",
+    "prb_ul_mean_20",
+    "prb_ul_std_20",
+    "prb_ul_max_10",
+    "prb_ul_slope_5",
+    "throughput_ul_std_10",
+    "throughput_dl_mean_10",
+    "delay_dl_median_10",
+    "prb_dl_mean_10",
+    "volume_dl_mean_10"
+  ],
+  "libelles": {
+    "prb_ul": "PRB UL actuels",
+    "prb_ul_lag_5": "PRB UL retard 5",
+    "prb_ul_mean_5": "Moyenne PRB UL sur 5",
+    "prb_ul_delta_1": "Variation PRB UL sur 1",
+    "prb_ul_std_10": "Écart-type PRB UL sur 10",
+    "throughput_ul": "Débit UL actuel",
+    "prb_dl": "PRB DL actuels",
+    "delay_dl": "Délai RLC DL actuel",
+    "throughput_dl": "Débit DL actuel",
+    "prb_ul_lag_1": "PRB UL retard 1",
+    "prb_ul_lag_3": "PRB UL retard 3",
+    "prb_ul_lag_10": "PRB UL retard 10",
+    "prb_ul_lag_20": "PRB UL retard 20",
+    "prb_ul_mean_10": "Moyenne PRB UL sur 10",
+    "prb_ul_mean_20": "Moyenne PRB UL sur 20",
+    "prb_ul_std_20": "Écart-type PRB UL sur 20",
+    "prb_ul_max_10": "Maximum PRB UL sur 10",
+    "prb_ul_slope_5": "Pente PRB UL sur 5",
+    "throughput_ul_std_10": "Écart-type débit UL sur 10",
+    "throughput_dl_mean_10": "Moyenne débit DL sur 10",
+    "delay_dl_median_10": "Médiane délai RLC DL sur 10",
+    "prb_dl_mean_10": "Moyenne PRB DL sur 10",
+    "volume_dl_mean_10": "Moyenne volume DL sur 10"
+  },
+  "historique_releves_origine_incluse": 21,
+  "horizon_releves": 5,
+  "seuil_radio": 8005.0,
+  "seuil_decision": 0.4,
+  "scores_recalibres": false,
+  "module_local": "models.explainability.LockedExplainer",
+  "modeles": {
+    "classification": {
+      "echelle": "log-odds",
+      "sha256_avant": "60e66473356f244299b16cf325b7512be1dc69ce0e6e73f9d0f7aae5d35a17df",
+      "sha256_apres": "60e66473356f244299b16cf325b7512be1dc69ce0e6e73f9d0f7aae5d35a17df",
+      "base": -0.11710406094789505,
+      "n_train": 610,
+      "n_test": 123
+    },
+    "regression": {
+      "echelle": "unité source PRB UL",
+      "sha256_avant": "a3c1f6d85d2ad162ab634749695cd84e295016f60ce2694947f0a48990d2418b",
+      "sha256_apres": "a3c1f6d85d2ad162ab634749695cd84e295016f60ce2694947f0a48990d2418b",
+      "base": 6174.2607421875,
+      "n_train": 771,
+      "n_test": 166
+    }
+  },
+  "disponibilite": {
+    "shap_values": "Entrées et sorties disponibles à l’origine avec un historique causal complet.",
+    "local_explanations": "Les colonnes retro_ sont masquées jusqu’à retro_disponible_a_partir.",
+    "selection_des_cas": "Les libellés de cas et le choix des exemples sont rétrospectifs."
+  },
+  "cas_rangs_origine": {
+    "classification": {
+      "VP": 998,
+      "VN": 1081,
+      "FP": 1006,
+      "FN": 975,
+      "Avance maximale": 1022,
+      "Épisode manqué": 1075
+    },
+    "regression": {
+      "Estimation proche 1": 988,
+      "Estimation proche 2": 1029,
+      "Pic sous-estimé 1": 1117,
+      "Pic sous-estimé 2": 1098,
+      "Pic sous-estimé 3": 1118,
+      "Pic sous-estimé 4": 1094,
+      "Pic sous-estimé 5": 1119
+    }
+  },
+  "permutation_complementaire_validation": {
+    "decalages": [
+      20,
+      40,
+      60,
+      -20,
+      -40,
+      -60
+    ],
+    "groupes": {
+      "UL": [
+        "prb_ul",
+        "prb_ul_lag_5",
+        "prb_ul_mean_5",
+        "prb_ul_delta_1",
+        "prb_ul_std_10",
+        "throughput_ul",
+        "prb_ul_lag_1",
+        "prb_ul_lag_3",
+        "prb_ul_lag_10",
+        "prb_ul_lag_20",
+        "prb_ul_mean_10",
+        "prb_ul_mean_20",
+        "prb_ul_std_20",
+        "prb_ul_max_10",
+        "prb_ul_slope_5",
+        "throughput_ul_std_10"
+      ],
+      "DL": [
+        "prb_dl",
+        "delay_dl",
+        "throughput_dl",
+        "throughput_dl_mean_10",
+        "delay_dl_median_10",
+        "prb_dl_mean_10",
+        "volume_dl_mean_10"
+      ]
+    },
+    "essais": [
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": 20,
+        "n": 91,
+        "metrique": "Average Precision",
+        "reference": 0.972332309300012,
+        "perturbe": 0.5220636528123579,
+        "degradation": 0.45026865648765413
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": 20,
+        "n": 91,
+        "metrique": "Average Precision",
+        "reference": 0.972332309300012,
+        "perturbe": 0.9565366601455144,
+        "degradation": 0.015795649154497604
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": 20,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 3075.747802734375,
+        "degradation": 2149.3134765625
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": 20,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1351.2603759765625,
+        "degradation": 424.8260498046875
+      },
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": 40,
+        "n": 89,
+        "metrique": "Average Precision",
+        "reference": 0.9407119900865494,
+        "perturbe": 0.5794992559069465,
+        "degradation": 0.36121273417960287
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": 40,
+        "n": 89,
+        "metrique": "Average Precision",
+        "reference": 0.9407119900865494,
+        "perturbe": 0.9121967281636673,
+        "degradation": 0.028515261922882118
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": 40,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 2398.9580078125,
+        "degradation": 1472.523681640625
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": 40,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1354.7320556640625,
+        "degradation": 428.2977294921875
+      },
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": 60,
+        "n": 95,
+        "metrique": "Average Precision",
+        "reference": 0.9175310223456049,
+        "perturbe": 0.4608819632322258,
+        "degradation": 0.4566490591133791
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": 60,
+        "n": 95,
+        "metrique": "Average Precision",
+        "reference": 0.9175310223456049,
+        "perturbe": 0.8816856796666571,
+        "degradation": 0.03584534267894779
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": 60,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 2346.81103515625,
+        "degradation": 1420.376708984375
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": 60,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1446.7327880859375,
+        "degradation": 520.2984619140625
+      },
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": -20,
+        "n": 91,
+        "metrique": "Average Precision",
+        "reference": 0.9621817833058639,
+        "perturbe": 0.4728999660109614,
+        "degradation": 0.4892818172949025
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": -20,
+        "n": 91,
+        "metrique": "Average Precision",
+        "reference": 0.9621817833058639,
+        "perturbe": 0.9365590411110973,
+        "degradation": 0.025622742194766568
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": -20,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 2990.49609375,
+        "degradation": 2064.061767578125
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": -20,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1323.9078369140625,
+        "degradation": 397.4735107421875
+      },
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": -40,
+        "n": 89,
+        "metrique": "Average Precision",
+        "reference": 0.8858853339970839,
+        "perturbe": 0.4591130102952384,
+        "degradation": 0.42677232370184554
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": -40,
+        "n": 89,
+        "metrique": "Average Precision",
+        "reference": 0.8858853339970839,
+        "perturbe": 0.8672774392828845,
+        "degradation": 0.018607894714199436
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": -40,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 2536.894287109375,
+        "degradation": 1610.4599609375
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": -40,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1439.245849609375,
+        "degradation": 512.8115234375
+      },
+      {
+        "tache": "classification",
+        "groupe": "UL",
+        "decalage_releves": -60,
+        "n": 95,
+        "metrique": "Average Precision",
+        "reference": 0.9209700259555633,
+        "perturbe": 0.510922577365698,
+        "degradation": 0.4100474485898653
+      },
+      {
+        "tache": "classification",
+        "groupe": "DL",
+        "decalage_releves": -60,
+        "n": 95,
+        "metrique": "Average Precision",
+        "reference": 0.9209700259555633,
+        "perturbe": 0.9015656080906214,
+        "degradation": 0.01940441786494196
+      },
+      {
+        "tache": "regression",
+        "groupe": "UL",
+        "decalage_releves": -60,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 2295.314697265625,
+        "degradation": 1368.88037109375
+      },
+      {
+        "tache": "regression",
+        "groupe": "DL",
+        "decalage_releves": -60,
+        "n": 166,
+        "metrique": "MAE",
+        "reference": 926.434326171875,
+        "perturbe": 1459.6466064453125,
+        "degradation": 533.2122802734375
+      }
+    ]
+  }
+}

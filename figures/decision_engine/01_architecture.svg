@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="388.8pt" viewBox="0 0 864 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T13:13:53.297305</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 864 388.8 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 26.237727 157.876209 
+L 208.562625 157.876209 
+Q 216.427621 157.876209 216.427621 149.916973 
+L 216.427621 100.714429 
+Q 216.427621 92.755194 208.562625 92.755194 
+L 26.237727 92.755194 
+Q 18.372731 92.755194 18.372731 100.714429 
+L 18.372731 149.916973 
+Q 18.372731 157.876209 26.237727 157.876209 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 237.162609 157.876209 
+L 419.487507 157.876209 
+Q 427.352503 157.876209 427.352503 149.916973 
+L 427.352503 100.714429 
+Q 427.352503 92.755194 419.487507 92.755194 
+L 237.162609 92.755194 
+Q 229.297613 92.755194 229.297613 100.714429 
+L 229.297613 149.916973 
+Q 229.297613 157.876209 237.162609 157.876209 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #2563eb"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 451.662489 157.876209 
+L 633.987387 157.876209 
+Q 641.852383 157.876209 641.852383 149.916973 
+L 641.852383 100.714429 
+Q 641.852383 92.755194 633.987387 92.755194 
+L 451.662489 92.755194 
+Q 443.797493 92.755194 443.797493 100.714429 
+L 443.797493 149.916973 
+Q 443.797493 157.876209 451.662489 157.876209 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #7c3aed"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 666.162369 157.876209 
+L 848.487267 157.876209 
+Q 856.352263 157.876209 856.352263 149.916973 
+L 856.352263 100.714429 
+Q 856.352263 92.755194 848.487267 92.755194 
+L 666.162369 92.755194 
+Q 658.297373 92.755194 658.297373 100.714429 
+L 658.297373 149.916973 
+Q 658.297373 157.876209 666.162369 157.876209 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #059669"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 666.162369 313.443077 
+L 848.487267 313.443077 
+Q 856.352263 313.443077 856.352263 305.483842 
+L 856.352263 256.281297 
+Q 856.352263 248.322062 848.487267 248.322062 
+L 666.162369 248.322062 
+Q 658.297373 248.322062 658.297373 256.281297 
+L 658.297373 305.483842 
+Q 658.297373 313.443077 666.162369 313.443077 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 215.712621 313.443077 
+L 440.937495 313.443077 
+Q 448.802491 313.443077 448.802491 305.483842 
+L 448.802491 256.281297 
+Q 448.802491 248.322062 440.937495 248.322062 
+L 215.712621 248.322062 
+Q 207.847625 248.322062 207.847625 256.281297 
+L 207.847625 305.483842 
+Q 207.847625 313.443077 215.712621 313.443077 
+z
+" clip-path="url(#pb26a072ef1)" style="fill: #64748b"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(76.455254 122.176297)">Historique KPM</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(90.793926 134.148465)">21 relevés</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(295.931777 122.176297)">Validation et</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(272.065214 134.148465)">23 variables causales</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(489.951891 122.176297)">XGBoost verrouillés</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(509.812047 134.148465)">et TreeSHAP</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(734.104506 122.176297)">Politique</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(703.536537 134.148465)">et recommandations</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 218.071631 125.315701 
+Q 222.506853 125.315701 225.376827 125.315701 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 220.576827 122.915701 
+L 225.376827 125.315701 
+L 220.576827 127.715701 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 428.996513 125.315701 
+Q 433.431735 125.315701 436.301709 125.315701 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 431.501709 122.915701 
+L 436.301709 125.315701 
+L 431.501709 127.715701 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 643.496393 125.315701 
+Q 647.931615 125.315701 650.801589 125.315701 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 646.001589 122.915701 
+L 650.801589 125.315701 
+L 646.001589 127.715701 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(705.37474 277.743165)">Journal et incidents</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(721.266302 289.715333)">opérationnels</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 757.324818 162.768985 
+Q 757.324818 203.461407 757.324818 242.588581 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 759.724818 237.788581 
+L 757.324818 242.588581 
+L 754.924818 237.788581 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(268.726542 277.743165)">Résultats rétrospectifs</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; fill: #ffffff" transform="translate(266.733652 289.715333)">après observation à t+5</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="542.824938" y="283.47046" transform="rotate(-0 542.824938 283.47046)">Canal d’évaluation séparé</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="432" y="14.648678" transform="rotate(-0 432 14.648678)">Architecture du moteur AI-WiNet</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pb26a072ef1">
+   <rect x="3.00024" y="24.016345" width="857.99952" height="361.783415"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "controles": {
+    "chronologie_et_cadence": true,
+    "perimetre_developpement": true,
+    "seuil_radio_phase02": true,
+    "schemas_dictionnaire": true,
+    "entrees_sans_colonne_audit_ou_cible": true,
+    "causalite_par_perturbation_et_troncature": true,
+    "historique_et_entrees_finies": true,
+    "populations_et_purge_train": true,
+    "populations_et_purge_validation": true,
+    "compact_et_cible_identiques_aux_exports_phase02": true,
+    "test_exclu_des_lectures": true,
+    "trois_folds_ordonnes_purges_et_classes_presentes": true,
+    "standardisation_ajustee_sur_les_lignes_fit_de_chaque_fold": true,
+    "references_et_episodes_reproduits_depuis_phase02": true,
+    "test_unitaire_deduplication_et_episodes_manques": true,
+    "test_unitaire_delai_mesure": true,
+    "test_unitaire_regroupement_fausses_alertes": true,
+    "test_unitaire_episode_manque": true,
+    "population_regression_comprend_la_charge_haute": true,
+    "classification_reentrainement_et_rechargement_identiques": true,
+    "classification_ordre_des_variables_du_modele": true,
+    "regression_reentrainement_et_rechargement_identiques": true,
+    "regression_ordre_des_variables_du_modele": true
+  },
+  "fichiers_de_donnees_lus": [
+    "data/OAI_KPM_clean.csv",
+    "data/ml/train.csv",
+    "data/ml/validation.csv",
+    "results/phase02/baseline_comparison.csv",
+    "results/phase02/feature_config.json",
+    "results/phase02/feature_dictionary.csv",
+    "results/phase02/temporal_split.json"
+  ],
+  "dernier_rang_kpm_lu": 966,
+  "premier_rang_test": 967
+}

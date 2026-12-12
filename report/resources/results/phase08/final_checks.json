@@ -1,0 +1,370 @@
+{
+  "application": {
+    "url_verifiee": "http://127.0.0.1:8503",
+    "http": 200,
+    "commande": "python -m streamlit run app/streamlit_app.py",
+    "lanceur_ps1": "Présent. Exécution bloquée par la politique locale PowerShell."
+  },
+  "tests": {
+    "total": 26,
+    "reussis": 26,
+    "existants": 22,
+    "ajoutes": 4
+  },
+  "navigateur_hors_ligne": {
+    "chrome": true,
+    "pages": 6,
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ]
+    ],
+    "https_bloque": true,
+    "requetes_distantes_observees": [],
+    "transitions": [
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "En pause · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      },
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "En pause · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      },
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "Lecture · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      },
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "Lecture · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      },
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "Lecture · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      },
+      {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "progress": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00",
+        "prb": "7 121",
+        "score": "0,926",
+        "forecast": "8 217,4",
+        "rec": "Inspecter les ressources radio UL.",
+        "chartOrigin": 972,
+        "target": 977
+      },
+      {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "progress": "Lecture · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00",
+        "prb": "10 582",
+        "score": "Non applicable",
+        "forecast": "3 748,5",
+        "rec": "Examiner les ressources radio effectivement disponibles.",
+        "chartOrigin": 973,
+        "target": 978
+      }
+    ],
+    "vitesses": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "navigation_et_pause": true,
+    "replay_10x_complet": true,
+    "cinq_origines_hors_trace": true,
+    "captures": [
+      {
+        "fichier": "screenshots/1366-01-command-center.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-02-network-analytics.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-03-predictive-intelligence.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-04-explainable-ai.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-05-live-replay.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-06-scientific-evaluation.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-transition-972.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1366-transition-973.png",
+        "resolution": [
+          1366,
+          768
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-01-command-center.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-02-network-analytics.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-03-predictive-intelligence.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-04-explainable-ai.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-05-live-replay.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-06-scientific-evaluation.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-transition-972.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      },
+      {
+        "fichier": "screenshots/1920-transition-973.png",
+        "resolution": [
+          1920,
+          1080
+        ]
+      }
+    ]
+  },
+  "replay": {
+    "decisions": 171,
+    "etats": {
+      "SURVEILLANCE NORMALE": 55,
+      "VIGILANCE": 1,
+      "ALERTE PRÉVENTIVE": 67,
+      "FORTE UTILISATION OBSERVÉE": 48,
+      "INDISPONIBLE": 0
+    },
+    "notifications": 26,
+    "rangs_sans_cibles": [
+      1133,
+      1134,
+      1135,
+      1136,
+      1137
+    ]
+  },
+  "audit_scientifique": {
+    "fichiers_sha256_verifies": {
+      "data/OAI_KPM_clean.csv": "a03aca892ae146a5c07de45454df17018e298227273414fc74cca612ff46067a",
+      "data/ml/test.csv": "c101130a66a6087da819df9b81d244575c2f154ee802c419cbecdf04bb102e8c",
+      "data/ml/train.csv": "6fddffb50af2e2f993087333536ed004dabe5b3fe3623971697a7fed35a33b10",
+      "models/classifier.joblib": "60e66473356f244299b16cf325b7512be1dc69ce0e6e73f9d0f7aae5d35a17df",
+      "models/decision_engine.py": "ed347ef2ea1ec9a24a7567d703e1446a80bf175a6556f26c5cfa7984eecb38b0",
+      "models/decision_policy.json": "6ffe4556ccbcca4fbf3d0099c2117f95f26c300abd745255ca5bc3ba205c5674",
+      "models/explainability.py": "44b85495c5e5b7d84c8be0d2423118f95658d224ea30a64bfd2b5e76fe6ca686",
+      "models/model_metadata.json": "3ed68f4b0afed1471566a0d4d04c5ceb7e27294643dd557358594771dfb58474",
+      "models/phase03_features.py": "6f9b892f9bee95aa507c8353c98ad0f2865b8127937908891bebd846e54b6f6c",
+      "models/regressor.joblib": "a3c1f6d85d2ad162ab634749695cd84e295016f60ce2694947f0a48990d2418b",
+      "results/phase02/feature_config.json": "e110473dc96f193a9ce5ae3df53f3472d0679ab5efbdff0d4ff94457d6a852e7",
+      "results/phase02/temporal_split.json": "f297766d70327a5ffc86d3f7d75076ac50de19cfccc4c47279da90f421fd4519",
+      "results/phase03/classification_event_metrics.csv": "602756e341eb1ec4e2cb3593f42feff1e2ec6286ef1b1c7fd8b9dbf22500e4ef",
+      "results/phase03/classification_predictions_validation.csv": "32b25477893c531a3585b18bf7024278f72527f9fe046bdb850231fff1b6739b",
+      "results/phase03/classification_validation_results.csv": "e06c8ced0a2ed2556bcef59db1839530de3599ce090018777150d316152fac75",
+      "results/phase03/model_selection.json": "381e3687f877bdb5a4fc5e0ce41e861fe224eeb2062566a68031d7cbd681f380",
+      "results/phase03/regression_validation_results.csv": "202be998a066bbd8eed5632e4d10ce3fa50231c76d3a65c180daf28155592e0b",
+      "results/phase03/training_checks.json": "13b0f0623bd3a0f65075aeaee72f2e2115a60cfbfc1400c53a6601f1b09b4589",
+      "results/phase04/classification_test_predictions.csv": "70afdd2c74f8b0ce47e6ec43731b8797a52b5823d3b2d5ceff173487dc8b8b26",
+      "results/phase04/final_metrics.json": "968b04bb1003fd51029a6b3baa63e33447f25016b190cd0005d80778a4e84d60",
+      "results/phase04/final_model_manifest.json": "8bff97ea99aa3cc1828764202933bf01d9d49895809cf1869b0a249e45ee3f62",
+      "results/phase04/regression_test_predictions.csv": "9592416e2d5d72d7a617167a9e1ca2688b873e6c50312bc6e68c88af2e060b33",
+      "results/phase05/explainability_checks.json": "819abd52ce94b26ec3e7ad9905d76bdeaf7f91daf51dffac54829e7c0256a997",
+      "results/phase05/explainability_metadata.json": "a874ea2e64346f97b4a59253b29f814058875c1ad15620b01223686e8e718d1d"
+    },
+    "modeles_sha256": {
+      "classification": "60e66473356f244299b16cf325b7512be1dc69ce0e6e73f9d0f7aae5d35a17df",
+      "regression": "a3c1f6d85d2ad162ab634749695cd84e295016f60ce2694947f0a48990d2418b"
+    },
+    "matrice_confusion": {
+      "vn": 43,
+      "fp": 7,
+      "fn": 13,
+      "vp": 60
+    },
+    "metriques_classification_et_regression_concordantes": true,
+    "contributions_locales_et_echelles": {
+      "classification_998": {
+        "echelle": "log-odds",
+        "termes_verifies": 5
+      },
+      "classification_1006": {
+        "echelle": "log-odds",
+        "termes_verifies": 5
+      },
+      "regression_1117": {
+        "echelle": "unité source PRB UL",
+        "termes_verifies": 5
+      }
+    }
+  }
+}

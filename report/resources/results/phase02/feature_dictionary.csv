@@ -1,0 +1,171 @@
+variable,formule,signification,fenetre,recul_max,taux_manquant_train,constante_train,interpretation_incertaine,nb_pairs_pearson_abs_ge_098_train,ensemble_compact,ensemble_enrichi,decision_compact,decision_enrichi
+prb_dl,prb_dl(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,0,True,True,Retenue,Retenue
+prb_dl_lag_1,prb_dl(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_lag_3,prb_dl(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_lag_5,prb_dl(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_lag_10,prb_dl(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_lag_20,prb_dl(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_mean_5,mean(prb_dl[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_std_5,std(prb_dl[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_min_5,min(prb_dl[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_max_5,max(prb_dl[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_median_5,median(prb_dl[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_mean_10,mean(prb_dl[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,True,Hors présélection,Retenue
+prb_dl_std_10,std(prb_dl[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_min_10,min(prb_dl[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_max_10,max(prb_dl[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_median_10,median(prb_dl[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_mean_20,mean(prb_dl[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_std_20,std(prb_dl[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_min_20,min(prb_dl[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_max_20,max(prb_dl[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_median_20,median(prb_dl[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_delta_1,prb_dl(t) − prb_dl(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+prb_dl_delta_5,prb_dl(t) − prb_dl(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+prb_dl_slope_5,(prb_dl(t) − prb_dl(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+prb_ul,prb_ul(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,0,True,True,Retenue,Retenue
+prb_ul_lag_1,prb_ul(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_lag_3,prb_ul(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_lag_5,prb_ul(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,0,True,True,Retenue,Retenue
+prb_ul_lag_10,prb_ul(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_lag_20,prb_ul(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_mean_5,mean(prb_ul[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,2,True,True,Retenue,Retenue
+prb_ul_std_5,std(prb_ul[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_min_5,min(prb_ul[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_max_5,max(prb_ul[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_median_5,median(prb_ul[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_mean_10,mean(prb_ul[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,2,False,True,Hors présélection,Retenue
+prb_ul_std_10,std(prb_ul[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,True,True,Retenue,Retenue
+prb_ul_min_10,min(prb_ul[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_max_10,max(prb_ul[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_median_10,median(prb_ul[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,2,False,False,Hors présélection,Hors présélection
+prb_ul_mean_20,mean(prb_ul[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,True,Hors présélection,Retenue
+prb_ul_std_20,std(prb_ul[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,True,Hors présélection,Retenue
+prb_ul_min_20,min(prb_ul[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_max_20,max(prb_ul[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+prb_ul_median_20,median(prb_ul[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,False,Hors présélection,Hors présélection
+prb_ul_delta_1,prb_ul(t) − prb_ul(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,0,True,True,Retenue,Retenue
+prb_ul_delta_5,prb_ul(t) − prb_ul(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+prb_ul_slope_5,(prb_ul(t) − prb_ul(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,1,False,True,Hors présélection,Retenue
+volume_dl,volume_dl(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_lag_1,volume_dl(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_lag_3,volume_dl(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_lag_5,volume_dl(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_lag_10,volume_dl(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_lag_20,volume_dl(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_mean_5,mean(volume_dl[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_std_5,std(volume_dl[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_min_5,min(volume_dl[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_max_5,max(volume_dl[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_median_5,median(volume_dl[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_mean_10,mean(volume_dl[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,True,Hors présélection,Retenue
+volume_dl_std_10,std(volume_dl[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_min_10,min(volume_dl[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_max_10,max(volume_dl[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_median_10,median(volume_dl[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_mean_20,mean(volume_dl[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_std_20,std(volume_dl[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_min_20,min(volume_dl[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,True,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_max_20,max(volume_dl[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,True,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_median_20,median(volume_dl[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+volume_dl_delta_1,volume_dl(t) − volume_dl(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_dl_delta_5,volume_dl(t) − volume_dl(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+volume_dl_slope_5,(volume_dl(t) − volume_dl(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+volume_ul,volume_ul(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,1,False,False,"|Pearson| ≥ 0,98 avec throughput_ul sur l’entraînement","|Pearson| ≥ 0,98 avec throughput_ul sur l’entraînement"
+volume_ul_lag_1,volume_ul(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_lag_3,volume_ul(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_lag_5,volume_ul(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_lag_10,volume_ul(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_lag_20,volume_ul(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_mean_5,mean(volume_ul[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,4,False,False,Hors présélection,Hors présélection
+volume_ul_std_5,std(volume_ul[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_min_5,min(volume_ul[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_max_5,max(volume_ul[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_median_5,median(volume_ul[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,3,False,False,Hors présélection,Hors présélection
+volume_ul_mean_10,mean(volume_ul[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,4,False,False,Hors présélection,Hors présélection
+volume_ul_std_10,std(volume_ul[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_min_10,min(volume_ul[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_max_10,max(volume_ul[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_median_10,median(volume_ul[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,4,False,False,Hors présélection,Hors présélection
+volume_ul_mean_20,mean(volume_ul[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,False,Hors présélection,Hors présélection
+volume_ul_std_20,std(volume_ul[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_min_20,min(volume_ul[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_max_20,max(volume_ul[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_median_20,median(volume_ul[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,False,Hors présélection,Hors présélection
+volume_ul_delta_1,volume_ul(t) − volume_ul(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+volume_ul_delta_5,volume_ul(t) − volume_ul(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+volume_ul_slope_5,(volume_ul(t) − volume_ul(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+delay_dl,delay_dl(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,1,True,True,Retenue,Retenue
+delay_dl_lag_1,delay_dl(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_lag_3,delay_dl(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_lag_5,delay_dl(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_lag_10,delay_dl(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_lag_20,delay_dl(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_mean_5,mean(delay_dl[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_std_5,std(delay_dl[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_min_5,min(delay_dl[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_max_5,max(delay_dl[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_median_5,median(delay_dl[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_mean_10,mean(delay_dl[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_std_10,std(delay_dl[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_min_10,min(delay_dl[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_max_10,max(delay_dl[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_median_10,median(delay_dl[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,True,Hors présélection,Retenue
+delay_dl_mean_20,mean(delay_dl[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_std_20,std(delay_dl[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_min_20,min(delay_dl[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_max_20,max(delay_dl[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_median_20,median(delay_dl[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+delay_dl_delta_1,delay_dl(t) − delay_dl(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+delay_dl_delta_5,delay_dl(t) − delay_dl(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+delay_dl_slope_5,(delay_dl(t) − delay_dl(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+throughput_dl,throughput_dl(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,0,True,True,Retenue,Retenue
+throughput_dl_lag_1,throughput_dl(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_lag_3,throughput_dl(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_lag_5,throughput_dl(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_lag_10,throughput_dl(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_lag_20,throughput_dl(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_mean_5,mean(throughput_dl[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_std_5,std(throughput_dl[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_dl_min_5,min(throughput_dl[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,True,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_max_5,max(throughput_dl[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_dl_median_5,median(throughput_dl[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_mean_10,mean(throughput_dl[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,True,Hors présélection,Retenue
+throughput_dl_std_10,std(throughput_dl[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_min_10,min(throughput_dl[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,True,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_max_10,max(throughput_dl[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_median_10,median(throughput_dl[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_mean_20,mean(throughput_dl[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_std_20,std(throughput_dl[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_min_20,min(throughput_dl[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,True,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_max_20,max(throughput_dl[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_median_20,median(throughput_dl[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,True,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_delta_1,throughput_dl(t) − throughput_dl(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,0,False,False,Hors présélection,Hors présélection
+throughput_dl_delta_5,throughput_dl(t) − throughput_dl(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_dl_slope_5,(throughput_dl(t) − throughput_dl(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul,throughput_ul(t),Mesure KPM disponible à la décision,t,0,0.0,False,False,1,True,True,Retenue,Retenue
+throughput_ul_lag_1,throughput_ul(t−1),Mesure retardée de 1 relevés,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_lag_3,throughput_ul(t−3),Mesure retardée de 3 relevés,"[t−3, t]",3,0.0037688442211055275,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_lag_5,throughput_ul(t−5),Mesure retardée de 5 relevés,"[t−5, t]",5,0.00628140703517588,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_lag_10,throughput_ul(t−10),Mesure retardée de 10 relevés,"[t−10, t]",10,0.01256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_lag_20,throughput_ul(t−20),Mesure retardée de 20 relevés,"[t−20, t]",20,0.02512562814070352,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_mean_5,mean(throughput_ul[t−4:t]),Moyenne sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,4,False,False,"|Pearson| ≥ 0,98 avec prb_ul_mean_5 sur l’entraînement","|Pearson| ≥ 0,98 avec prb_ul_mean_5 sur l’entraînement"
+throughput_ul_std_5,std(throughput_ul[t−4:t]),Écart-type sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_min_5,min(throughput_ul[t−4:t]),Minimum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_max_5,max(throughput_ul[t−4:t]),Maximum sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_median_5,median(throughput_ul[t−4:t]),Médiane sur 5 relevés,"[t−4, t]",4,0.005025125628140704,False,False,3,False,False,Hors présélection,Hors présélection
+throughput_ul_mean_10,mean(throughput_ul[t−9:t]),Moyenne sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,4,False,False,Hors présélection,Hors présélection
+throughput_ul_std_10,std(throughput_ul[t−9:t]),Écart-type sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,True,Hors présélection,Retenue
+throughput_ul_min_10,min(throughput_ul[t−9:t]),Minimum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_max_10,max(throughput_ul[t−9:t]),Maximum sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_median_10,median(throughput_ul[t−9:t]),Médiane sur 10 relevés,"[t−9, t]",9,0.011306532663316583,False,False,4,False,False,Hors présélection,Hors présélection
+throughput_ul_mean_20,mean(throughput_ul[t−19:t]),Moyenne sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,False,Hors présélection,Hors présélection
+throughput_ul_std_20,std(throughput_ul[t−19:t]),Écart-type sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_min_20,min(throughput_ul[t−19:t]),Minimum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_max_20,max(throughput_ul[t−19:t]),Maximum sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_median_20,median(throughput_ul[t−19:t]),Médiane sur 20 relevés,"[t−19, t]",19,0.02386934673366834,False,False,2,False,False,Hors présélection,Hors présélection
+throughput_ul_delta_1,throughput_ul(t) − throughput_ul(t−1),Variation nette en unité source,"[t−1, t]",1,0.001256281407035176,False,False,1,False,False,Hors présélection,Hors présélection
+throughput_ul_delta_5,throughput_ul(t) − throughput_ul(t−5),Variation nette en unité source,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+throughput_ul_slope_5,(throughput_ul(t) − throughput_ul(t−5)) / (temps(t) − temps(t−5)),Variation moyenne nette par seconde,"[t−5, t]",5,0.00628140703517588,False,False,3,False,False,Hors présélection,Hors présélection
+throughput_per_prb_dl,throughput_dl(t) / prb_dl(t) si PRB > 0,Ratio empirique en unités source,t,0,0.0,False,True,0,False,False,Hors présélection,"Ratio empirique, réservé au diagnostic"
+throughput_per_prb_ul,throughput_ul(t) / prb_ul(t) si PRB > 0,Ratio empirique en unités source,t,0,0.0,False,True,0,False,False,Hors présélection,"Ratio empirique, réservé au diagnostic"

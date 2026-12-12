@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="453.6pt" viewBox="0 0 792 453.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T13:13:54.118711</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 453.6 
+L 792 453.6 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 56.591116 93.910397 
+L 385.281825 93.910397 
+Q 393.14182 93.910397 393.14182 86.691293 
+L 393.14182 53.220902 
+Q 393.14182 46.001798 385.281825 46.001798 
+L 56.591116 46.001798 
+Q 48.731121 46.001798 48.731121 53.220902 
+L 48.731121 86.691293 
+Q 48.731121 93.910397 56.591116 93.910397 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 501.39539 93.910397 
+L 740.767971 93.910397 
+Q 748.627966 93.910397 748.627966 86.691293 
+L 748.627966 53.220902 
+Q 748.627966 46.001798 740.767971 46.001798 
+L 501.39539 46.001798 
+Q 493.535395 46.001798 493.535395 53.220902 
+L 493.535395 86.691293 
+Q 493.535395 93.910397 501.39539 93.910397 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #64748b"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 56.591116 169.382847 
+L 385.281825 169.382847 
+Q 393.14182 169.382847 393.14182 162.163743 
+L 393.14182 128.693352 
+Q 393.14182 121.474248 385.281825 121.474248 
+L 56.591116 121.474248 
+Q 48.731121 121.474248 48.731121 128.693352 
+L 48.731121 162.163743 
+Q 48.731121 169.382847 56.591116 169.382847 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 501.39539 169.382847 
+L 740.767971 169.382847 
+Q 748.627966 169.382847 748.627966 162.163743 
+L 748.627966 128.693352 
+Q 748.627966 121.474248 740.767971 121.474248 
+L 501.39539 121.474248 
+Q 493.535395 121.474248 493.535395 128.693352 
+L 493.535395 162.163743 
+Q 493.535395 169.382847 501.39539 169.382847 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #7c3aed"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 56.591116 244.855298 
+L 385.281825 244.855298 
+Q 393.14182 244.855298 393.14182 237.636194 
+L 393.14182 204.165803 
+Q 393.14182 196.946699 385.281825 196.946699 
+L 56.591116 196.946699 
+Q 48.731121 196.946699 48.731121 204.165803 
+L 48.731121 237.636194 
+Q 48.731121 244.855298 56.591116 244.855298 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 501.39539 244.855298 
+L 740.767971 244.855298 
+Q 748.627966 244.855298 748.627966 237.636194 
+L 748.627966 204.165803 
+Q 748.627966 196.946699 740.767971 196.946699 
+L 501.39539 196.946699 
+Q 493.535395 196.946699 493.535395 204.165803 
+L 493.535395 237.636194 
+Q 493.535395 244.855298 501.39539 244.855298 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #dc2626"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 56.591116 320.327748 
+L 385.281825 320.327748 
+Q 393.14182 320.327748 393.14182 313.108644 
+L 393.14182 279.638253 
+Q 393.14182 272.419149 385.281825 272.419149 
+L 56.591116 272.419149 
+Q 48.731121 272.419149 48.731121 279.638253 
+L 48.731121 313.108644 
+Q 48.731121 320.327748 56.591116 320.327748 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #14213d"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 501.39539 320.327748 
+L 740.767971 320.327748 
+Q 748.627966 320.327748 748.627966 313.108644 
+L 748.627966 279.638253 
+Q 748.627966 272.419149 740.767971 272.419149 
+L 501.39539 272.419149 
+Q 493.535395 272.419149 493.535395 279.638253 
+L 493.535395 313.108644 
+Q 493.535395 320.327748 501.39539 320.327748 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #f59e0b"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 56.591116 395.800198 
+L 385.281825 395.800198 
+Q 393.14182 395.800198 393.14182 388.581094 
+L 393.14182 355.110703 
+Q 393.14182 347.891599 385.281825 347.891599 
+L 56.591116 347.891599 
+Q 48.731121 347.891599 48.731121 355.110703 
+L 48.731121 388.581094 
+Q 48.731121 395.800198 56.591116 395.800198 
+z
+" clip-path="url(#p4ae988ec47)" style="fill: #059669"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="220.936471" y="72.802777" transform="rotate(-0 220.936471 72.802777)">Données et inférences requises valides ?</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="621.081681" y="72.802777" transform="rotate(-0 621.081681 72.802777)">Indisponible</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 396.572718 69.956097 
+Q 443.160257 69.956097 488.182549 69.956097 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 483.382549 67.556097 
+L 488.182549 69.956097 
+L 483.382549 72.356097 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="443.159971" y="61.424429" transform="rotate(-0 443.159971 61.424429)">Non</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 220.936471 97.549751 
+Q 220.936471 107.364237 220.936471 115.613475 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 223.336471 110.813475 
+L 220.936471 115.613475 
+L 218.536471 110.813475 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #14213d" x="231.654646" y="106.707899" transform="rotate(-0 231.654646 106.707899)">Oui</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="220.936471" y="148.275227" transform="rotate(-0 220.936471 148.275227)">PRB UL observés ≥ 8 005 ?</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="621.081681" y="148.275227" transform="rotate(-0 621.081681 148.275227)">Forte utilisation observée</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 396.572718 145.428548 
+Q 443.160257 145.428548 488.182549 145.428548 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 483.382549 143.028548 
+L 488.182549 145.428548 
+L 483.382549 147.828548 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="443.159971" y="136.896879" transform="rotate(-0 443.159971 136.896879)">Oui</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 220.936471 173.022201 
+Q 220.936471 182.836687 220.936471 191.085925 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 223.336471 186.285925 
+L 220.936471 191.085925 
+L 218.536471 186.285925 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #14213d" x="231.654646" y="182.18035" transform="rotate(-0 231.654646 182.18035)">Non</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="220.936471" y="223.747678" transform="rotate(-0 220.936471 223.747678)">Score de classification ≥ 0,40 ?</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="621.081681" y="223.747678" transform="rotate(-0 621.081681 223.747678)">Alerte préventive</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 396.572718 220.900998 
+Q 443.160257 220.900998 488.182549 220.900998 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 483.382549 218.500998 
+L 488.182549 220.900998 
+L 483.382549 223.300998 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="443.159971" y="212.36933" transform="rotate(-0 443.159971 212.36933)">Oui</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 220.936471 248.494651 
+Q 220.936471 258.309137 220.936471 266.558376 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 223.336471 261.758376 
+L 220.936471 266.558376 
+L 218.536471 261.758376 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #14213d" x="231.654646" y="257.6528" transform="rotate(-0 231.654646 257.6528)">Non</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="220.936471" y="299.220128" transform="rotate(-0 220.936471 299.220128)">Prévision ponctuelle à t+5 ≥ 8 005 ?</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="621.081681" y="299.220021" transform="rotate(-0 621.081681 299.220021)">Vigilance</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 396.572718 296.373448 
+Q 443.160257 296.373448 488.182549 296.373448 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 483.382549 293.973448 
+L 488.182549 296.373448 
+L 483.382549 298.773448 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="443.159971" y="287.84178" transform="rotate(-0 443.159971 287.84178)">Oui</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 220.936471 323.967102 
+Q 220.936471 333.781588 220.936471 342.030826 
+" style="fill: none; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+    <path d="M 223.336471 337.230826 
+L 220.936471 342.030826 
+L 218.536471 337.230826 
+z
+" style="fill: #14213d; stroke: #14213d; stroke-width: 1.4; stroke-linecap: round"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: start; fill: #14213d" x="231.654646" y="333.12525" transform="rotate(-0 231.654646 333.12525)">Non</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="220.936471" y="374.692578" transform="rotate(-0 220.936471 374.692578)">Surveillance normale</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 16px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', 'Bitstream Vera Sans', sans-serif; text-anchor: middle; fill: #14213d" x="396" y="14.648677" transform="rotate(-0 396 14.648677)">Ordre de priorité des états opérationnels</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4ae988ec47">
+   <rect x="3.00024" y="24.016345" width="785.99952" height="426.583415"/>
+  </clipPath>
+ </defs>
+</svg>

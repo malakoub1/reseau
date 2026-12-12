@@ -1,0 +1,10 @@
+{
+  "version": "AI-WiNet-1.0",
+  "seuil_radio": 8005,
+  "seuil_decision": 0.4,
+  "horizon_releves": 5,
+  "historique_releves": 21,
+  "cadence_min_s_exclue": 0.5,
+  "cadence_max_s_exclue": 1.5,
+  "regroupement": "Un incident regroupe des décisions ALERTE PRÉVENTIVE aux rangs bruts strictement consécutifs. Un autre état ou un saut de rang le clôt au dernier rang d’alerte. Un incident en cours à la fin de la trace reste ouvert."
+}

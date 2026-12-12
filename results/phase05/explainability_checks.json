@@ -1,0 +1,70 @@
+{
+  "controles": {
+    "empreintes_sources_auditees_phase04": true,
+    "classification_empreinte_et_schema": true,
+    "regression_empreinte_et_schema": true,
+    "classification_populations_origine": true,
+    "classification_predictions_phase04_et_additivite": true,
+    "regression_populations_origine": true,
+    "regression_predictions_phase04_et_additivite": true,
+    "methode_et_comptage_des_episodes_phase04": true,
+    "episodes_entierement_manques_identifies": true,
+    "module_local_identique_au_lot_sur_historique_disponible": true,
+    "classification_empreinte_inchangee": true,
+    "classification_refuse_les_colonnes_retrospectives": true,
+    "classification_ordre_entree_normalise": true,
+    "regression_empreinte_inchangee": true,
+    "regression_refuse_les_colonnes_retrospectives": true,
+    "regression_ordre_entree_normalise": true
+  },
+  "additivite": {
+    "classification_train": {
+      "n": 610,
+      "base_min": -0.11710406094789505,
+      "base_max": -0.11710406094789505,
+      "erreur_max_sortie_additive": 2.7185305953025818e-06,
+      "erreur_max_prediction": 1.5834172772954958e-07,
+      "tolerance_echelle_additive": 1e-05,
+      "tolerance_prediction": 2e-06
+    },
+    "classification_test": {
+      "n": 123,
+      "base_min": -0.11710406094789505,
+      "base_max": -0.11710406094789505,
+      "erreur_max_sortie_additive": 1.991633325815201e-06,
+      "erreur_max_prediction": 1.6535637148429316e-07,
+      "tolerance_echelle_additive": 1e-05,
+      "tolerance_prediction": 2e-06
+    },
+    "regression_train": {
+      "n": 771,
+      "base_min": 6174.2607421875,
+      "base_max": 6174.2607421875,
+      "erreur_max_sortie_additive": 0.004781484603881836,
+      "erreur_max_prediction": 0.004781484603881836,
+      "tolerance_echelle_additive": 0.015,
+      "tolerance_prediction": 0.015
+    },
+    "regression_test": {
+      "n": 166,
+      "base_min": 6174.2607421875,
+      "base_max": 6174.2607421875,
+      "erreur_max_sortie_additive": 0.005112171173095703,
+      "erreur_max_prediction": 0.005112171173095703,
+      "tolerance_echelle_additive": 0.015,
+      "tolerance_prediction": 0.015
+    }
+  },
+  "controle_croise_shap": {
+    "classification": {
+      "valide": true,
+      "n": 123,
+      "ecart_max": 0.0
+    },
+    "regression": {
+      "valide": true,
+      "n": 166,
+      "ecart_max": 0.0
+    }
+  }
+}

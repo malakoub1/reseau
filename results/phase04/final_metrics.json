@@ -1,0 +1,1506 @@
+{
+  "schema_version": 1,
+  "protocole": {
+    "jeu": "test chronologique réservé",
+    "rang_debut_inclus": 967,
+    "rang_fin_inclus": 1137,
+    "debut_utc": "2025-03-21T09:46:04.861390+00:00",
+    "fin_utc": "2025-03-21T09:48:54.861330+00:00",
+    "horizon_releves": 5,
+    "seuil_radio": 8005.0,
+    "seuil_decision": 0.4,
+    "aucun_reentrainement": true,
+    "aucune_selection_sur_test": true
+  },
+  "classification": {
+    "modele_principal": "XGBoost · 0,40",
+    "reference": "Tendance",
+    "n_origines": 123,
+    "n_positifs": 73,
+    "scores_recalibres": false,
+    "metriques_par_modele": [
+      {
+        "modele": "Majorité",
+        "seuil_decision": null,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.40650406504065,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 73,
+        "tp": 0,
+        "temps_inference_ms_par_origine": 7.317128887e-06,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier_score": null
+      },
+      {
+        "modele": "Persistance",
+        "seuil_decision": null,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.40650406504065,
+        "balanced_accuracy": 0.5,
+        "precision": 0.0,
+        "recall": 0.0,
+        "specificity": 1.0,
+        "f1": 0.0,
+        "tn": 50,
+        "fp": 0,
+        "fn": 73,
+        "tp": 0,
+        "temps_inference_ms_par_origine": 1.0569186169e-05,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier_score": null
+      },
+      {
+        "modele": "Toujours positive",
+        "seuil_decision": null,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.59349593495935,
+        "balanced_accuracy": 0.5,
+        "precision": 0.59349593495935,
+        "recall": 1.0,
+        "specificity": 0.0,
+        "f1": 0.744897959183674,
+        "tn": 0,
+        "fp": 50,
+        "fn": 0,
+        "tp": 73,
+        "temps_inference_ms_par_origine": 8.130143207e-06,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier_score": null
+      },
+      {
+        "modele": "Tendance",
+        "seuil_decision": null,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.495934959349594,
+        "balanced_accuracy": 0.575342465753425,
+        "precision": 1.0,
+        "recall": 0.150684931506849,
+        "specificity": 1.0,
+        "f1": 0.261904761904762,
+        "tn": 50,
+        "fp": 0,
+        "fn": 62,
+        "tp": 11,
+        "temps_inference_ms_par_origine": 4.5528565344e-05,
+        "roc_auc": null,
+        "average_precision": null,
+        "brier_score": null
+      },
+      {
+        "modele": "XGBoost · 0,40",
+        "seuil_decision": 0.4,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.83739837398374,
+        "balanced_accuracy": 0.840958904109589,
+        "precision": 0.895522388059702,
+        "recall": 0.821917808219178,
+        "specificity": 0.86,
+        "f1": 0.857142857142857,
+        "tn": 43,
+        "fp": 7,
+        "fn": 13,
+        "tp": 60,
+        "temps_inference_ms_par_origine": 0.012760975765352,
+        "roc_auc": 0.937260273972603,
+        "average_precision": 0.935818294429278,
+        "brier_score": 0.113368451595306
+      },
+      {
+        "modele": "XGBoost · 0,50",
+        "seuil_decision": 0.5,
+        "n": 123,
+        "n_positifs": 73,
+        "accuracy": 0.83739837398374,
+        "balanced_accuracy": 0.85041095890411,
+        "precision": 0.934426229508197,
+        "recall": 0.780821917808219,
+        "specificity": 0.92,
+        "f1": 0.850746268656716,
+        "tn": 46,
+        "fp": 4,
+        "fn": 16,
+        "tp": 57,
+        "temps_inference_ms_par_origine": 0.012621138248653,
+        "roc_auc": 0.937260273972603,
+        "average_precision": 0.935818294429278,
+        "brier_score": 0.113368451595306
+      }
+    ],
+    "evenements_par_modele": [
+      {
+        "modele": "Majorité",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 0,
+        "episodes_manques": 23,
+        "rappel_episode": 0.0,
+        "delai_median_s": null,
+        "delai_min_s": null,
+        "delai_max_s": null,
+        "fausses_alertes": 0,
+        "incidents_fausse_alerte": 0,
+        "delai_moyen_s": null
+      },
+      {
+        "modele": "Persistance",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 0,
+        "episodes_manques": 23,
+        "rappel_episode": 0.0,
+        "delai_median_s": null,
+        "delai_min_s": null,
+        "delai_max_s": null,
+        "fausses_alertes": 0,
+        "incidents_fausse_alerte": 0,
+        "delai_moyen_s": null
+      },
+      {
+        "modele": "Toujours positive",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 23,
+        "episodes_manques": 0,
+        "rappel_episode": 1.0,
+        "delai_median_s": 3.000080000000025,
+        "delai_min_s": 1.999839999999949,
+        "delai_max_s": 5.000520000000051,
+        "fausses_alertes": 50,
+        "incidents_fausse_alerte": 6,
+        "delai_moyen_s": 3.173963478260886
+      },
+      {
+        "modele": "Tendance",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 8,
+        "episodes_manques": 15,
+        "rappel_episode": 0.347826086956522,
+        "delai_median_s": 1.500080000000025,
+        "delai_min_s": 0.999829999999974,
+        "delai_max_s": 3.999959999999987,
+        "fausses_alertes": 0,
+        "incidents_fausse_alerte": 0,
+        "delai_moyen_s": 1.874995000000027
+      },
+      {
+        "modele": "XGBoost · 0,40",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 21,
+        "episodes_manques": 2,
+        "rappel_episode": 0.91304347826087,
+        "delai_median_s": 3.000029999999924,
+        "delai_min_s": 1.999839999999949,
+        "delai_max_s": 4.999970000000076,
+        "fausses_alertes": 7,
+        "incidents_fausse_alerte": 5,
+        "delai_moyen_s": 2.952430476190487
+      },
+      {
+        "modele": "XGBoost · 0,50",
+        "episodes_eligibles": 23,
+        "episodes_anticipes": 21,
+        "episodes_manques": 2,
+        "rappel_episode": 0.91304347826087,
+        "delai_median_s": 2.999880000000076,
+        "delai_min_s": 1.999669999999924,
+        "delai_max_s": 4.999970000000076,
+        "fausses_alertes": 4,
+        "incidents_fausse_alerte": 3,
+        "delai_moyen_s": 2.857174285714298
+      }
+    ],
+    "predictions": {
+      "fichier": "classification_test_predictions.csv",
+      "instant_decision": "timestamp_origine",
+      "disponible_a_la_decision": [
+        "rang_origine",
+        "timestamp_origine",
+        "temps_ecoule_s",
+        "prb_ul_actuels",
+        "score_xgboost",
+        "seuil_decision",
+        "alerte_predite"
+      ],
+      "retrospectif": [
+        "retro_cible_reelle",
+        "retro_episode_id",
+        "retro_debut_episode_utc",
+        "retro_delai_anticipation_s",
+        "retro_type_resultat"
+      ],
+      "instant_de_devoilement": "audit_disponible_a_partir_utc",
+      "regle": "Les champs rétrospectifs restent masqués avant la clôture effective de la fenêtre."
+    }
+  },
+  "regression": {
+    "modele_principal": "XGBoost",
+    "reference": "Persistance",
+    "n_origines": 166,
+    "n_pics": 48,
+    "metriques_par_modele": [
+      {
+        "modele": "Persistance",
+        "n": 166,
+        "n_pics": 48,
+        "mae": 2314.3373493975905,
+        "rmse": 2892.595357739215,
+        "r2": -0.260852655462434,
+        "erreur_absolue_mediane": 1950.5,
+        "biais": -129.6265060240964,
+        "mae_pics": 3174.3333333333335,
+        "biais_pics": -2320.5833333333335,
+        "gain_mae_vs_persistance_pct": 0.0,
+        "temps_inference_ms_par_origine": 3.012071128e-06
+      },
+      {
+        "modele": "Moyenne mobile",
+        "n": 166,
+        "n_pics": 48,
+        "mae": 2325.9,
+        "rmse": 2973.4449614133127,
+        "r2": -0.332320701206624,
+        "erreur_absolue_mediane": 1948.0999999999995,
+        "biais": -175.7240963855422,
+        "mae_pics": 2931.941666666667,
+        "biais_pics": -2590.391666666667,
+        "gain_mae_vs_persistance_pct": -0.499609558019676,
+        "temps_inference_ms_par_origine": 3.614310029e-06
+      },
+      {
+        "modele": "Tendance",
+        "n": 166,
+        "n_pics": 48,
+        "mae": 2500.3802710843374,
+        "rmse": 3164.159789676348,
+        "r2": -0.508710045664706,
+        "erreur_absolue_mediane": 2315.0625,
+        "biais": -66.04593373493977,
+        "mae_pics": 3186.9583333333335,
+        "biais_pics": -1643.6822916666667,
+        "gain_mae_vs_persistance_pct": -8.038712322348896,
+        "temps_inference_ms_par_origine": 1.9277079895e-05
+      },
+      {
+        "modele": "XGBoost",
+        "n": 166,
+        "n_pics": 48,
+        "mae": 1019.715087890625,
+        "rmse": 1536.829833984375,
+        "r2": 0.644089698791504,
+        "erreur_absolue_mediane": 584.998046875,
+        "biais": -216.4335260965738,
+        "mae_pics": 1636.96240234375,
+        "biais_pics": -1406.6298522949219,
+        "gain_mae_vs_persistance_pct": 55.939220003684795,
+        "temps_inference_ms_par_origine": 0.009199397509401
+      }
+    ],
+    "predictions": {
+      "fichier": "regression_test_predictions.csv",
+      "instant_decision": "timestamp_origine",
+      "disponible_a_la_decision": [
+        "rang_origine",
+        "timestamp_origine",
+        "temps_ecoule_s",
+        "prb_ul_actuels",
+        "rang_cible",
+        "horizon_releves",
+        "prevision_xgboost",
+        "prevision_persistance",
+        "prevision_moyenne_mobile",
+        "prevision_tendance"
+      ],
+      "retrospectif": [
+        "retro_timestamp_cible",
+        "retro_prb_ul_t_plus_5",
+        "retro_residu",
+        "retro_erreur_absolue",
+        "retro_pic"
+      ],
+      "instant_de_devoilement": "retro_timestamp_cible",
+      "regle": "Les champs rétrospectifs restent masqués avant la clôture effective de la fenêtre."
+    }
+  },
+  "comparaison_validation_test": [
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "accuracy",
+      "validation": 0.872,
+      "test": 0.83739837398374,
+      "ecart_test_moins_validation": -0.03460162601626
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "balanced_accuracy",
+      "validation": 0.87596500257334,
+      "test": 0.840958904109589,
+      "ecart_test_moins_validation": -0.035006098463751
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "precision",
+      "validation": 0.818181818181818,
+      "test": 0.895522388059702,
+      "ecart_test_moins_validation": 0.077340569877883
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "recall",
+      "validation": 0.931034482758621,
+      "test": 0.821917808219178,
+      "ecart_test_moins_validation": -0.109116674539443
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "specificity",
+      "validation": 0.82089552238806,
+      "test": 0.86,
+      "ecart_test_moins_validation": 0.03910447761194
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "f1",
+      "validation": 0.870967741935484,
+      "test": 0.857142857142857,
+      "ecart_test_moins_validation": -0.013824884792627
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "fp",
+      "validation": 12.0,
+      "test": 7.0,
+      "ecart_test_moins_validation": -5.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "fn",
+      "validation": 4.0,
+      "test": 13.0,
+      "ecart_test_moins_validation": 9.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "roc_auc",
+      "validation": 0.942099845599588,
+      "test": 0.937260273972603,
+      "ecart_test_moins_validation": -0.004839571626986
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "average_precision",
+      "validation": 0.934285606846419,
+      "test": 0.935818294429278,
+      "ecart_test_moins_validation": 0.001532687582859
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,40",
+      "metrique": "brier_score",
+      "validation": 0.09481817483902,
+      "test": 0.113368451595306,
+      "ecart_test_moins_validation": 0.018550276756287
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "accuracy",
+      "validation": 0.872,
+      "test": 0.83739837398374,
+      "ecart_test_moins_validation": -0.03460162601626
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "balanced_accuracy",
+      "validation": 0.871332990221307,
+      "test": 0.85041095890411,
+      "ecart_test_moins_validation": -0.020922031317198
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "precision",
+      "validation": 0.862068965517241,
+      "test": 0.934426229508197,
+      "ecart_test_moins_validation": 0.072357263990955
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "recall",
+      "validation": 0.862068965517241,
+      "test": 0.780821917808219,
+      "ecart_test_moins_validation": -0.081247047709022
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "specificity",
+      "validation": 0.880597014925373,
+      "test": 0.92,
+      "ecart_test_moins_validation": 0.039402985074627
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "f1",
+      "validation": 0.862068965517241,
+      "test": 0.850746268656716,
+      "ecart_test_moins_validation": -0.011322696860525
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "fp",
+      "validation": 8.0,
+      "test": 4.0,
+      "ecart_test_moins_validation": -4.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "fn",
+      "validation": 8.0,
+      "test": 16.0,
+      "ecart_test_moins_validation": 8.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "roc_auc",
+      "validation": 0.942099845599588,
+      "test": 0.937260273972603,
+      "ecart_test_moins_validation": -0.004839571626986
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "average_precision",
+      "validation": 0.934285606846419,
+      "test": 0.935818294429278,
+      "ecart_test_moins_validation": 0.001532687582859
+    },
+    {
+      "domaine": "classification",
+      "modele": "XGBoost · 0,50",
+      "metrique": "brier_score",
+      "validation": 0.09481817483902,
+      "test": 0.113368451595306,
+      "ecart_test_moins_validation": 0.018550276756287
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "accuracy",
+      "validation": 0.536,
+      "test": 0.40650406504065,
+      "ecart_test_moins_validation": -0.12949593495935
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "balanced_accuracy",
+      "validation": 0.5,
+      "test": 0.5,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "precision",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "recall",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "specificity",
+      "validation": 1.0,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "f1",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "fp",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "fn",
+      "validation": 58.0,
+      "test": 73.0,
+      "ecart_test_moins_validation": 15.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "roc_auc",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "average_precision",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Majorité",
+      "metrique": "brier_score",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "accuracy",
+      "validation": 0.536,
+      "test": 0.40650406504065,
+      "ecart_test_moins_validation": -0.12949593495935
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "balanced_accuracy",
+      "validation": 0.5,
+      "test": 0.5,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "precision",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "recall",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "specificity",
+      "validation": 1.0,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "f1",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "fp",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "fn",
+      "validation": 58.0,
+      "test": 73.0,
+      "ecart_test_moins_validation": 15.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "roc_auc",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "average_precision",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Persistance",
+      "metrique": "brier_score",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "accuracy",
+      "validation": 0.464,
+      "test": 0.59349593495935,
+      "ecart_test_moins_validation": 0.12949593495935
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "balanced_accuracy",
+      "validation": 0.5,
+      "test": 0.5,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "precision",
+      "validation": 0.464,
+      "test": 0.59349593495935,
+      "ecart_test_moins_validation": 0.12949593495935
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "recall",
+      "validation": 1.0,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "specificity",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "f1",
+      "validation": 0.633879781420765,
+      "test": 0.744897959183674,
+      "ecart_test_moins_validation": 0.111018177762908
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "fp",
+      "validation": 67.0,
+      "test": 50.0,
+      "ecart_test_moins_validation": -17.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "fn",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "roc_auc",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "average_precision",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Toujours positive",
+      "metrique": "brier_score",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "accuracy",
+      "validation": 0.616,
+      "test": 0.495934959349594,
+      "ecart_test_moins_validation": -0.120065040650407
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "balanced_accuracy",
+      "validation": 0.588522902727741,
+      "test": 0.575342465753425,
+      "ecart_test_moins_validation": -0.013180436974316
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "precision",
+      "validation": 0.857142857142857,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.142857142857143
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "recall",
+      "validation": 0.206896551724138,
+      "test": 0.150684931506849,
+      "ecart_test_moins_validation": -0.056211620217289
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "specificity",
+      "validation": 0.970149253731343,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.029850746268657
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "f1",
+      "validation": 0.333333333333333,
+      "test": 0.261904761904762,
+      "ecart_test_moins_validation": -0.071428571428571
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "fp",
+      "validation": 2.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "fn",
+      "validation": 46.0,
+      "test": 62.0,
+      "ecart_test_moins_validation": 16.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "n",
+      "validation": 125.0,
+      "test": 123.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "roc_auc",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "average_precision",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "classification",
+      "modele": "Tendance",
+      "metrique": "brier_score",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,40",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,40",
+      "metrique": "episodes_anticipes",
+      "validation": 17.0,
+      "test": 21.0,
+      "ecart_test_moins_validation": 4.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,40",
+      "metrique": "rappel_episode",
+      "validation": 1.0,
+      "test": 0.91304347826087,
+      "ecart_test_moins_validation": -0.08695652173913
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,40",
+      "metrique": "delai_median_s",
+      "validation": 3.0,
+      "test": 3.000029999999924,
+      "ecart_test_moins_validation": 2.9999999924e-05
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,40",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 7.0,
+      "test": 5.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,50",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,50",
+      "metrique": "episodes_anticipes",
+      "validation": 16.0,
+      "test": 21.0,
+      "ecart_test_moins_validation": 5.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,50",
+      "metrique": "rappel_episode",
+      "validation": 0.941176470588235,
+      "test": 0.91304347826087,
+      "ecart_test_moins_validation": -0.028132992327366
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,50",
+      "metrique": "delai_median_s",
+      "validation": 3.000054999999975,
+      "test": 2.999880000000076,
+      "ecart_test_moins_validation": -0.000174999999899
+    },
+    {
+      "domaine": "episodes",
+      "modele": "XGBoost · 0,50",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 6.0,
+      "test": 3.0,
+      "ecart_test_moins_validation": -3.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Majorité",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Majorité",
+      "metrique": "episodes_anticipes",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Majorité",
+      "metrique": "rappel_episode",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Majorité",
+      "metrique": "delai_median_s",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Majorité",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Persistance",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Persistance",
+      "metrique": "episodes_anticipes",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Persistance",
+      "metrique": "rappel_episode",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Persistance",
+      "metrique": "delai_median_s",
+      "validation": null,
+      "test": null,
+      "ecart_test_moins_validation": null
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Persistance",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Toujours positive",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Toujours positive",
+      "metrique": "episodes_anticipes",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Toujours positive",
+      "metrique": "rappel_episode",
+      "validation": 1.0,
+      "test": 1.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Toujours positive",
+      "metrique": "delai_median_s",
+      "validation": 3.00010999999995,
+      "test": 3.000080000000025,
+      "ecart_test_moins_validation": -2.9999999924e-05
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Toujours positive",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 6.0,
+      "test": 6.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Tendance",
+      "metrique": "episodes_eligibles",
+      "validation": 17.0,
+      "test": 23.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Tendance",
+      "metrique": "episodes_anticipes",
+      "validation": 8.0,
+      "test": 8.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Tendance",
+      "metrique": "rappel_episode",
+      "validation": 0.470588235294118,
+      "test": 0.347826086956522,
+      "ecart_test_moins_validation": -0.122762148337596
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Tendance",
+      "metrique": "delai_median_s",
+      "validation": 3.499895000000038,
+      "test": 1.500080000000025,
+      "ecart_test_moins_validation": -1.999815000000012
+    },
+    {
+      "domaine": "episodes",
+      "modele": "Tendance",
+      "metrique": "incidents_fausse_alerte",
+      "validation": 2.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": -2.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "mae",
+      "validation": 2342.632530120482,
+      "test": 2314.3373493975905,
+      "ecart_test_moins_validation": -28.295180722891473
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "rmse",
+      "validation": 3075.497249441999,
+      "test": 2892.595357739215,
+      "ecart_test_moins_validation": -182.90189170278381
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "r2",
+      "validation": -0.340375739815376,
+      "test": -0.260852655462434,
+      "ecart_test_moins_validation": 0.079523084352942
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "n_pics",
+      "validation": 42.0,
+      "test": 48.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "mae_pics",
+      "validation": 3042.9285714285716,
+      "test": 3174.3333333333335,
+      "ecart_test_moins_validation": 131.40476190476193
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "biais_pics",
+      "validation": -2047.0714285714287,
+      "test": -2320.5833333333335,
+      "ecart_test_moins_validation": -273.5119047619048
+    },
+    {
+      "domaine": "regression",
+      "modele": "Persistance",
+      "metrique": "gain_mae_vs_persistance_pct",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "mae",
+      "validation": 2515.1879518072287,
+      "test": 2325.9,
+      "ecart_test_moins_validation": -189.28795180722864
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "rmse",
+      "validation": 3230.5898168630565,
+      "test": 2973.4449614133127,
+      "ecart_test_moins_validation": -257.1448554497438
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "r2",
+      "validation": -0.478970503032847,
+      "test": -0.332320701206624,
+      "ecart_test_moins_validation": 0.146649801826223
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "n_pics",
+      "validation": 42.0,
+      "test": 48.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "mae_pics",
+      "validation": 3169.342857142857,
+      "test": 2931.941666666667,
+      "ecart_test_moins_validation": -237.4011904761901
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "biais_pics",
+      "validation": -2450.961904761905,
+      "test": -2590.391666666667,
+      "ecart_test_moins_validation": -139.42976190476202
+    },
+    {
+      "domaine": "regression",
+      "modele": "Moyenne mobile",
+      "metrique": "gain_mae_vs_persistance_pct",
+      "validation": -7.365876613942187,
+      "test": -0.499609558019676,
+      "ecart_test_moins_validation": 6.866267055922512
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "mae",
+      "validation": 2624.1875,
+      "test": 2500.3802710843374,
+      "ecart_test_moins_validation": -123.80722891566256
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "rmse",
+      "validation": 3372.531838988137,
+      "test": 3164.159789676348,
+      "ecart_test_moins_validation": -208.3720493117894
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "r2",
+      "validation": -0.611788265493635,
+      "test": -0.508710045664706,
+      "ecart_test_moins_validation": 0.103078219828929
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "n_pics",
+      "validation": 42.0,
+      "test": 48.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "mae_pics",
+      "validation": 3245.4226190476193,
+      "test": 3186.9583333333335,
+      "ecart_test_moins_validation": -58.46428571428578
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "biais_pics",
+      "validation": -1278.232142857143,
+      "test": -1643.6822916666667,
+      "ecart_test_moins_validation": -365.45014880952385
+    },
+    {
+      "domaine": "regression",
+      "modele": "Tendance",
+      "metrique": "gain_mae_vs_persistance_pct",
+      "validation": -12.01874243012572,
+      "test": -8.038712322348896,
+      "ecart_test_moins_validation": 3.980030107776823
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "mae",
+      "validation": 926.434326171875,
+      "test": 1019.715087890625,
+      "ecart_test_moins_validation": 93.28076171875
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "rmse",
+      "validation": 1319.2366943359375,
+      "test": 1536.829833984375,
+      "ecart_test_moins_validation": 217.5931396484375
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "r2",
+      "validation": 0.753372609615326,
+      "test": 0.644089698791504,
+      "ecart_test_moins_validation": -0.109282910823822
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "n_pics",
+      "validation": 42.0,
+      "test": 48.0,
+      "ecart_test_moins_validation": 6.0
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "mae_pics",
+      "validation": 1525.36376953125,
+      "test": 1636.96240234375,
+      "ecart_test_moins_validation": 111.5986328125
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "biais_pics",
+      "validation": -1325.6752232142858,
+      "test": -1406.6298522949219,
+      "ecart_test_moins_validation": -80.9546290806361
+    },
+    {
+      "domaine": "regression",
+      "modele": "XGBoost",
+      "metrique": "gain_mae_vs_persistance_pct",
+      "validation": 60.45328004882489,
+      "test": 55.939220003684795,
+      "ecart_test_moins_validation": -4.514060045140091
+    },
+    {
+      "domaine": "distribution",
+      "modele": null,
+      "metrique": "positifs_classification",
+      "validation": 58.0,
+      "test": 73.0,
+      "ecart_test_moins_validation": 15.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": null,
+      "metrique": "part_positive_classification",
+      "validation": 0.464,
+      "test": 0.59349593495935,
+      "ecart_test_moins_validation": 0.12949593495935
+    },
+    {
+      "domaine": "distribution",
+      "modele": "prb_dl",
+      "metrique": "mediane",
+      "validation": 126.0,
+      "test": 130.0,
+      "ecart_test_moins_validation": 4.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "prb_dl",
+      "metrique": "iqr",
+      "validation": 45.5,
+      "test": 43.0,
+      "ecart_test_moins_validation": -2.5
+    },
+    {
+      "domaine": "distribution",
+      "modele": "prb_ul",
+      "metrique": "mediane",
+      "validation": 6304.0,
+      "test": 6387.0,
+      "ecart_test_moins_validation": 83.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "prb_ul",
+      "metrique": "iqr",
+      "validation": 3509.0,
+      "test": 3233.5,
+      "ecart_test_moins_validation": -275.5
+    },
+    {
+      "domaine": "distribution",
+      "modele": "volume_dl",
+      "metrique": "mediane",
+      "validation": 7.0,
+      "test": 7.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "volume_dl",
+      "metrique": "iqr",
+      "validation": 5.0,
+      "test": 5.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "volume_ul",
+      "metrique": "mediane",
+      "validation": 1107.0,
+      "test": 1191.0,
+      "ecart_test_moins_validation": 84.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "volume_ul",
+      "metrique": "iqr",
+      "validation": 885.5,
+      "test": 797.5,
+      "ecart_test_moins_validation": -88.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "delay_dl",
+      "metrique": "mediane",
+      "validation": 8.81,
+      "test": 8.92,
+      "ecart_test_moins_validation": 0.109999999999999
+    },
+    {
+      "domaine": "distribution",
+      "modele": "delay_dl",
+      "metrique": "iqr",
+      "validation": 4.78,
+      "test": 4.770000000000001,
+      "ecart_test_moins_validation": -0.009999999999999
+    },
+    {
+      "domaine": "distribution",
+      "modele": "throughput_dl",
+      "metrique": "mediane",
+      "validation": 0.0,
+      "test": 0.0,
+      "ecart_test_moins_validation": 0.0
+    },
+    {
+      "domaine": "distribution",
+      "modele": "throughput_dl",
+      "metrique": "iqr",
+      "validation": 282.55,
+      "test": 193.6,
+      "ecart_test_moins_validation": -88.95000000000002
+    },
+    {
+      "domaine": "distribution",
+      "modele": "throughput_ul",
+      "metrique": "mediane",
+      "validation": 1130.34,
+      "test": 1204.23,
+      "ecart_test_moins_validation": 73.8900000000001
+    },
+    {
+      "domaine": "distribution",
+      "modele": "throughput_ul",
+      "metrique": "iqr",
+      "validation": 888.5800000000002,
+      "test": 791.4649999999999,
+      "ecart_test_moins_validation": -97.11500000000024
+    }
+  ],
+  "metriques_agregees_retrospectives": true
+}

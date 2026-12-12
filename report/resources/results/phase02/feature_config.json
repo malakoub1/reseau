@@ -1,0 +1,122 @@
+{
+  "source": "data/OAI_KPM_clean.csv",
+  "sha256_source": "a03aca892ae146a5c07de45454df17018e298227273414fc74cca612ff46067a",
+  "configuration_principale": {
+    "formulation": "B",
+    "quantile": 0.8,
+    "horizon_releves": 5,
+    "population": "charge_basse",
+    "ensemble": "compact",
+    "seuil_train": 8005.0,
+    "cible_csv": "target",
+    "eligibilite": "prb_ul(t) < seuil_train",
+    "definition": "1 si un PRB UL atteint le seuil entre t+1 et t+5 inclus",
+    "recul_max_des_variables": 9
+  },
+  "dictionnaire": "results/phase02/feature_dictionary.csv",
+  "ensembles": {
+    "compact": [
+      "prb_ul",
+      "prb_ul_lag_5",
+      "prb_ul_mean_5",
+      "prb_ul_delta_1",
+      "prb_ul_std_10",
+      "throughput_ul",
+      "prb_dl",
+      "delay_dl",
+      "throughput_dl"
+    ],
+    "enrichi": [
+      "prb_ul",
+      "prb_ul_lag_5",
+      "prb_ul_mean_5",
+      "prb_ul_delta_1",
+      "prb_ul_std_10",
+      "throughput_ul",
+      "prb_dl",
+      "delay_dl",
+      "throughput_dl",
+      "prb_ul_lag_1",
+      "prb_ul_lag_3",
+      "prb_ul_lag_10",
+      "prb_ul_lag_20",
+      "prb_ul_mean_10",
+      "prb_ul_mean_20",
+      "prb_ul_std_20",
+      "prb_ul_max_10",
+      "prb_ul_slope_5",
+      "throughput_ul_std_10",
+      "throughput_dl_mean_10",
+      "delay_dl_median_10",
+      "prb_dl_mean_10",
+      "volume_dl_mean_10"
+    ]
+  },
+  "colonnes_audit_hors_modele": [
+    "rang_origine",
+    "timestamp",
+    "elapsed_seconds",
+    "timestamp_fin_horizon"
+  ],
+  "historique_commun_releves": 20,
+  "seuils_train": {
+    "0.75": 7504.25,
+    "0.8": 8005.0,
+    "0.9": 9218.5
+  },
+  "horizons_candidats_releves": [
+    5,
+    10,
+    30
+  ],
+  "formulations_candidates": [
+    "A",
+    "B"
+  ],
+  "validation": "Origines avec historique commun et futures observations limitées à leur bloc",
+  "filtre_variables_train": {
+    "corr_abs_max_exclue": 0.98,
+    "taux_manquant_max": 0.05,
+    "ordre_compact": [
+      "prb_ul",
+      "prb_ul_lag_5",
+      "prb_ul_mean_5",
+      "prb_ul_delta_1",
+      "prb_ul_std_10",
+      "throughput_ul",
+      "throughput_ul_mean_5",
+      "prb_dl",
+      "delay_dl",
+      "throughput_dl",
+      "volume_ul"
+    ],
+    "ordre_enrichi": [
+      "prb_ul",
+      "prb_ul_lag_5",
+      "prb_ul_mean_5",
+      "prb_ul_delta_1",
+      "prb_ul_std_10",
+      "throughput_ul",
+      "throughput_ul_mean_5",
+      "prb_dl",
+      "delay_dl",
+      "throughput_dl",
+      "volume_ul",
+      "prb_ul_lag_1",
+      "prb_ul_lag_3",
+      "prb_ul_lag_10",
+      "prb_ul_lag_20",
+      "prb_ul_mean_10",
+      "prb_ul_mean_20",
+      "prb_ul_std_20",
+      "prb_ul_max_10",
+      "prb_ul_slope_5",
+      "throughput_ul_std_10",
+      "throughput_dl_mean_10",
+      "delay_dl_median_10",
+      "prb_dl_mean_10",
+      "volume_dl_mean_10"
+    ]
+  },
+  "test": "Étiquettes exportées avec la configuration fixée. Aucun score calculé."
+}

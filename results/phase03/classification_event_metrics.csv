@@ -1,0 +1,11 @@
+modele,famille,ensemble,regle_decision,seuil_decision,episodes_eligibles,episodes_anticipes,episodes_manques,rappel_episode,delai_median_s,delai_min_s,delai_max_s,fausses_alertes,incidents_fausse_alerte
+Majorité,Majorité,,déterministe,,17,0,17,0.0,,,,0,0
+Persistance,Persistance,,déterministe,,17,0,17,0.0,,,,0,0
+Tendance,Tendance,,déterministe,,17,8,9,0.47058823529411764,3.4998950000000377,0.9998699999999872,4.000310000000013,2,2
+Toujours positive,Toujours positive,,déterministe,,17,17,0,1.0,3.0001099999999497,1.0003499999999121,5.000400000000013,67,6
+"Logistique · 0,50",Logistique,enrichi,standard,0.5,17,16,1,0.9411764705882353,3.0000250000000506,1.0003499999999121,5.000400000000013,14,6
+Logistique · seuil interne,Logistique,enrichi,interne,0.6,17,15,2,0.8823529411764706,3.000060000000076,0.9997399999999743,5.000130000000013,7,5
+"Forêt aléatoire · 0,50",Forêt aléatoire,enrichi,standard,0.5,17,15,2,0.8823529411764706,3.0001099999999497,0.9996500000000879,5.000130000000013,10,5
+Forêt aléatoire · seuil interne,Forêt aléatoire,enrichi,interne,0.5,17,15,2,0.8823529411764706,3.0001099999999497,0.9996500000000879,5.000130000000013,10,5
+"XGBoost · 0,50",XGBoost,enrichi,standard,0.5,17,16,1,0.9411764705882353,3.000054999999975,0.9996500000000879,5.000130000000013,8,6
+XGBoost · seuil interne,XGBoost,enrichi,interne,0.4,17,17,0,1.0,3.0,0.9996500000000879,5.000400000000013,12,7
