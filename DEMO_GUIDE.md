@@ -1,40 +1,39 @@
-# AI-WiNet · Démonstration en 3 à 4 minutes
+# AI-WiNet 2.0 · Démonstration en 3 à 4 minutes
 
-## Avant la soutenance
-
-Depuis la racine du projet, dans PowerShell, lancer `.\launch_ai_winet.ps1` si les scripts sont autorisés. Si PowerShell bloque le fichier, utiliser directement la commande suivante sans changer la politique Windows.
+Depuis la racine du projet dans PowerShell, démarrer le serveur avec la commande suivante.
 
 ```powershell
-python -m streamlit run app/streamlit_app.py
+python -m streamlit run app/ai_winet.py
 ```
 
-Ouvrir l’URL locale indiquée par Streamlit, généralement `http://127.0.0.1:8501`. Si le port est occupé, utiliser celui annoncé au démarrage. Vérifier le statut **2/2 modèles disponibles**, l’absence de message d’erreur, puis tester un avancement manuel du Live Replay. Réinitialiser la session avant la présentation. Vérifier la lisibilité sur le projecteur à 1920 × 1080 ou 1366 × 768.
+Ouvrir l’adresse locale affichée par Streamlit, généralement `http://127.0.0.1:8501`. Vérifier les **2/2 modèles disponibles**, zoomer à **100 %** dans le navigateur, puis revenir à **Overview** après avoir essayé un relevé et réinitialisé la session. L’application charge ses ressources depuis le projet local et l’environnement Python installé.
 
-## Parcours conseillé
+## Parcours
 
 | Temps | Démonstration |
-|---|---|
-| 0:00–0:35 | **Command Center.** Présenter la trace OAI-KPM et suivre les deux branches XGBoost. Identifier les cartes comme résultats historiques du test. |
-| 0:35–1:05 | **Predictive Intelligence, rang 967.** Le score 0,940 indique un épisode dans la fenêtre des cinq prochains relevés. La prévision ponctuelle 6 818,2 reste sous le seuil de 8 005 au dernier relevé. |
-| 1:05–2:15 | **Live Replay.** Montrer le rang 967 et la notification d’ouverture. Rejouer jusqu’au rang 973, puis avancer d’un relevé pour montrer le retour à la surveillance normale. Présenter ensuite le cas de vigilance au rang 1083. Montrer que le résultat apparaît à échéance. |
-| 2:15–2:55 | **Explainable AI.** Choisir l’onglet local, puis le vrai positif au rang 998 ou la fausse alerte au rang 1006. Le rang 1117 illustre une sous-estimation de pic en régression. |
-| 2:55–3:35 | **Scientific Evaluation.** Présenter le découpage chronologique, le F1 de 85,7 %, les 21 épisodes anticipés sur 23, l’avance médiane de 3 s et le gain de MAE de 55,9 % face à la persistance. Mentionner aussi les 7 faux positifs et le biais sur les pics. |
+| --- | --- |
+| 0:00–0:28 | **Overview.** Situer le problème de supervision 5G. Montrer la trace UL et les quatre métriques du test réservé. |
+| 0:28–0:59 | **Network Analytics.** Présenter la série des PRB UL, puis **Relation PRB–débit**. Sur la trace complète, la corrélation de Pearson vaut 0,976 et varie avec la période sélectionnée. |
+| 0:59–1:20 | **Live Intelligence.** Lancer **Lecture** et mettre le replay en **Pause**. Retrouver l’alerte au rang 967 avec **Repères**. Le score de 0,940 concerne le début d’un épisode dans les cinq prochains relevés. La prévision ponctuelle de 6 818,2 PRB UL concerne uniquement le cinquième relevé. Montrer l’inspection recommandée. |
+| 1:20–1:49 | Cliquer sur **Pourquoi cette prédiction ?**. Les cinq barres TreeSHAP du classifieur sont exprimées en log-odds. Fermer avec **Échap**. |
+| 1:49–2:32 | Charger le rang 973 via **Repères**, puis cliquer sur **Un relevé** pour passer à 974. Présenter la forte utilisation observée et le retour à la surveillance normale. Le repère 1083 illustre la vigilance. |
+| 2:32–3:22 | **Results.** Comparer le classifieur à la tendance récente (21/23 épisodes anticipés contre 8/23, avec 7 contre 0 fausses alertes). Ouvrir **Régression** pour montrer le gain de MAE de 55,9 % face à la persistance. Rappeler la portée expérimentale. |
 
-### Repères du Live Replay
+| Repère | État | Point à montrer |
+| ---: | --- | --- |
+| 967 | Alerte préventive | Score 0,940, au-dessus du seuil de classification de 0,40. |
+| 973 | Forte utilisation observée | 10 582 PRB UL, au-dessus du seuil radio relatif de 8 005. Le classifieur est hors de son périmètre à cette origine. |
+| 974 | Surveillance normale | Charge observée, score et prévision sous leurs seuils respectifs. |
+| 1083 | Vigilance | Score de 0,253 et prévision à t+5 de 9 770,3 PRB UL. |
 
-| Rang | État | Point à montrer |
-|---:|---|---|
-| 967 | Alerte préventive | Le score déclenche l’alerte malgré une prévision ponctuelle sous le seuil. |
-| 973 | Forte utilisation observée | 10 582 PRB UL, classifieur non applicable. |
-| 974 | Surveillance normale | Charge, score et prévision sous leurs seuils. |
-| 1083 | Vigilance | Score de 0,253 et prévision ponctuelle de 9 770,3. |
+Le journal présente les résultats rétrospectifs après observation de la fin de la fenêtre. Pour l’illustrer, charger le rang 967, avancer cinq fois avec **Un relevé**, puis ouvrir **Journal** et choisir la décision 967. Le résultat de l’origine 967 apparaît à partir du rang 972. Le panneau **Incidents** retrace les notifications, au nombre d’une par ouverture d’incident.
 
-## Limites à rappeler
+## Portée scientifique
 
-Une seule trace courte, un seul UE et des observations temporellement dépendantes. Les unités physiques et la généralisation restent à confirmer. Une forte utilisation relative ne démontre pas une congestion. Les recommandations servent à guider l’inspection, et leur efficacité sur un réseau reste à évaluer.
+La trace couvre un seul UE pendant environ 19 minutes. Le seuil radio exprime une forte utilisation relative et le score du classifieur est non recalibré. Les recommandations servent à guider une inspection en mode historique. Les interventions et leur efficacité restent à valider sur le réseau.
 
 ## Secours
 
-Si l’interface ne répond plus, vérifier que le terminal Streamlit est ouvert, puis recharger l’URL exacte qu’il affiche. Si besoin, arrêter avec Ctrl+C et relancer la commande standard. Un nouveau chargement peut ouvrir une session vierge. Utiliser les repères pour retrouver le rang souhaité.
+Un rechargement peut ouvrir une session vierge. Utiliser **Repères** pour retrouver le rang souhaité. Pour relancer la version à six pages avec son thème d’origine, utiliser `./launch_ai_winet.ps1 -Legacy`.
 
-En cas d’impossibilité de relancer, ouvrir les [captures finales](results/phase08/screenshots/) hors ligne. Montrer les captures 972 et 973 pour la transition, puis Scientific Evaluation pour les résultats. Les [résultats définitifs](results/phase04/PHASE04_SUMMARY.md) et le [compte rendu du replay](results/phase06/PHASE06_SUMMARY.md) restent disponibles localement.
+Les [captures 2.0](results/frontend_redesign/screenshots/) sont disponibles pour une présentation hors ligne. Montrer Overview, la série réseau, les captures des rangs 967 et 973 avec le panneau TreeSHAP, puis les deux onglets de Results.

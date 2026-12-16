@@ -1,0 +1,120 @@
+[
+  {
+    "fichier": "01_data_analysis.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 01 · Analyse exploratoire",
+      "## 1. Inventaire du classeur",
+      "Le classeur local `OAI_KPM.xlsx.xlsx` contient **1 138 lignes KPM et 11 colonnes**. Dix champs sont nommés et complets. La feuille `iperf3 traffic` contient **840 lignes**, cinq colonnes et cinq itérations de 168 lignes. Son temps relatif va de 0 à 50 340 s avec un pas constant de 60 s. Le débit mesuré vaut en moyenne 1 490,69 kbps, soit 4,38 kbps de plus que la consigne moyenne. Cette différence moyenne peut masquer des écarts individuels.",
+      "`Latency` commence à **1 742 549 397 862 580** et ses incréments sont compris entre **999 310 et 1 000 800**. L’hypothèse Unix en microsecondes est cohérente avec une date en mars 2025 et un pas médian de **1,000000 s**. Le README appelle pourtant ce champ *Network latency*. L’identification comme horodatage est une inférence fondée sur les valeurs, la cadence et la date obtenue. La provenance de l’horloge reste à confirmer.",
+      "### Interprétation des distributions et associations",
+      "## 4. Figures scientifiques",
+      "## 5. Dépendances temporelles et forte charge relative",
+      "### Interprétation temporelle"
+    ],
+    "cellules_code": 7,
+    "compteurs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "sorties_erreur": 0
+  },
+  {
+    "fichier": "02_feature_engineering.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 02 · Variables temporelles et cible prédictive",
+      "## 1. Découpage et chronologie",
+      "## 2. Variables explicatives et diagnostic sur l’entraînement",
+      "## 3. Cibles candidates et baselines",
+      "## 4. Configuration principale et illustrations",
+      "## 5. Audit, exports et conclusions"
+    ],
+    "cellules_code": 5,
+    "compteurs": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "sorties_erreur": 0
+  },
+  {
+    "fichier": "03_model_training.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 03 · Entraînement et sélection",
+      "## 1. Données, audit et populations expérimentales",
+      "## 2. Validation temporelle et recherche limitée",
+      "## 3. Classification sur la validation externe",
+      "## 4. Régression et sélection avant le test",
+      "## 5. Figures scientifiques",
+      "## 6. Sauvegarde, contrôles et compte rendu"
+    ],
+    "cellules_code": 6,
+    "compteurs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "sorties_erreur": 0
+  },
+  {
+    "fichier": "04_final_evaluation.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 04 · Évaluation finale",
+      "## 1. Audit du protocole verrouillé",
+      "## 2. Prédictions, métriques et comparaison validation–test",
+      "## 3. Figures scientifiques",
+      "## 4. Exports et conclusions définitives"
+    ],
+    "cellules_code": 4,
+    "compteurs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sorties_erreur": 0
+  },
+  {
+    "fichier": "05_explainable_ai.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 05 · Intelligence artificielle explicable",
+      "## 1. Audit, échelles et additivité",
+      "## 2. Classements, cas locaux et sensibilité sur la validation",
+      "## 3. Figures d’explicabilité",
+      "## 4. Exports et interprétation scientifique"
+    ],
+    "cellules_code": 4,
+    "compteurs": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "sorties_erreur": 0
+  },
+  {
+    "fichier": "06_decision_engine.ipynb",
+    "sections": [
+      "# AI-WiNet — Phase 06 · Moteur d’aide à la décision",
+      "## 1. Audit et replay causal du test",
+      "## 2. Architecture, politique et visualisations",
+      "## 3. Livrables, résultats et réutilisation"
+    ],
+    "cellules_code": 3,
+    "compteurs": [
+      1,
+      2,
+      3
+    ],
+    "sorties_erreur": 0
+  }
+]

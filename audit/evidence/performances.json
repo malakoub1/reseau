@@ -1,0 +1,59 @@
+{
+  "machine": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+  "threads_logiques": 12,
+  "python": "3.15.2",
+  "streamlit": "1.68.0",
+  "xgboost": "3.4.1",
+  "methode": "perf_counter, processus local unique, répétitions sans garantie de cache froid, hors interface",
+  "mesures": {
+    "lecture_csv": {
+      "n": 20,
+      "mediane_ms": 1.1052000045310706,
+      "p95_ms": 1.5667650412069636,
+      "unite": "ms"
+    },
+    "chargement_moteur_avec_empreintes": {
+      "n": 8,
+      "mediane_ms": 10.06450003478676,
+      "p95_ms": 11.727365001570432,
+      "unite": "ms"
+    },
+    "variables_21_releves": {
+      "n": 40,
+      "mediane_ms": 3.9627499936614186,
+      "p95_ms": 4.587249999167397,
+      "unite": "ms"
+    },
+    "classification_prediction_1_origine": {
+      "n": 80,
+      "mediane_ms": 1.8869000195991248,
+      "p95_ms": 3.917684996849857,
+      "unite": "ms"
+    },
+    "classification_prediction_et_treeshap_1_origine": {
+      "n": 60,
+      "mediane_ms": 6.0202000313438475,
+      "p95_ms": 7.531504984945059,
+      "unite": "ms"
+    },
+    "regression_prediction_1_origine": {
+      "n": 80,
+      "mediane_ms": 2.05124999047257,
+      "p95_ms": 3.872865036828443,
+      "unite": "ms"
+    },
+    "regression_prediction_et_treeshap_1_origine": {
+      "n": 60,
+      "mediane_ms": 6.588499993085861,
+      "p95_ms": 8.463555001071654,
+      "unite": "ms"
+    },
+    "decision_complete_replay": {
+      "n": 171,
+      "mediane_ms": 21.114000002853572,
+      "p95_ms": 26.67835002648644,
+      "unite": "ms"
+    }
+  }
+}

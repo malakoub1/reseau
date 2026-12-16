@@ -1,0 +1,19 @@
+{
+  "fichiers_inventories": 421,
+  "modules_inspectes": 20,
+  "notebooks_inspectes": 6,
+  "archive_rapport_entrees": 197,
+  "empreintes_scientifiques": 24,
+  "predictions_concordantes": true,
+  "replay": {
+    "decisions": 171,
+    "etats": {
+      "ALERTE PRÉVENTIVE": 67,
+      "FORTE UTILISATION OBSERVÉE": 48,
+      "SURVEILLANCE NORMALE": 55,
+      "VIGILANCE": 1
+    },
+    "incidents": 26,
+    "episodes_anticipes": 21
+  }
+}

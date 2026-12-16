@@ -1,0 +1,11 @@
+{
+  "accent": "#5b5bd6",
+  "forecast": "#3974c9",
+  "ink": "#171717",
+  "muted": "#61616a",
+  "grid": "#eaebf2",
+  "wash": "rgba(91, 91, 214, 0.065)",
+  "threshold": "#936116",
+  "baseline": "#aab8cc",
+  "negative": "#62758a"
+}

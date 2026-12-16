@@ -1,0 +1,163 @@
+{
+  "pages": [
+    {
+      "route": "command",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 6.19,
+      "marqueur": "85,7 %"
+    },
+    {
+      "route": "analytics",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 1.301,
+      "marqueur": "relevés"
+    },
+    {
+      "route": "predictive",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 1.277,
+      "marqueur": "6 818,2"
+    },
+    {
+      "route": "xai",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 0.932,
+      "marqueur": "Importance globale"
+    },
+    {
+      "route": "replay",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 0.735,
+      "marqueur": "Prêt · 0/171"
+    },
+    {
+      "route": "evaluation",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "chargement_s": 1.394,
+      "marqueur": "796 relevés"
+    },
+    {
+      "route": "command",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 0.906,
+      "marqueur": "85,7 %"
+    },
+    {
+      "route": "analytics",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 1.484,
+      "marqueur": "relevés"
+    },
+    {
+      "route": "predictive",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 0.913,
+      "marqueur": "6 818,2"
+    },
+    {
+      "route": "xai",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 0.84,
+      "marqueur": "Importance globale"
+    },
+    {
+      "route": "replay",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 0.683,
+      "marqueur": "Prêt · 0/171"
+    },
+    {
+      "route": "evaluation",
+      "resolution": [
+        1366,
+        768
+      ],
+      "chargement_s": 1.232,
+      "marqueur": "796 relevés"
+    }
+  ],
+  "onglets": [
+    {
+      "page": "analytics",
+      "onglet": "Distributions",
+      "capture": "1920-analytics-onglet-1"
+    },
+    {
+      "page": "analytics",
+      "onglet": "Corrélations",
+      "capture": "1920-analytics-onglet-2"
+    },
+    {
+      "page": "analytics",
+      "onglet": "Statistiques",
+      "capture": "1920-analytics-onglet-3"
+    },
+    {
+      "page": "xai",
+      "onglet": "Explication locale",
+      "capture": "1920-xai-onglet-1"
+    },
+    {
+      "page": "evaluation",
+      "onglet": "Classification",
+      "capture": "1920-evaluation-onglet-1"
+    },
+    {
+      "page": "evaluation",
+      "onglet": "Régression",
+      "capture": "1920-evaluation-onglet-2"
+    },
+    {
+      "page": "evaluation",
+      "onglet": "Validation–test",
+      "capture": "1920-evaluation-onglet-3"
+    },
+    {
+      "page": "evaluation",
+      "onglet": "Figures et comptes rendus",
+      "capture": "1920-evaluation-onglet-4"
+    }
+  ],
+  "transition": {
+    "1920-972": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00\nALERTE PRÉVENTIVE\n\nLe score atteint le seuil pour un événement dans les cinq prochains relevés.\n\nPRB UL\n7 121\nUnité source\nPRB DL\n136\nUnité source\nDébit UL\n1 370,6\nUnité source\nDébit DL\n549,0\nUnité source\nDélai RLC DL\n9,10\nUnité source\nPrévision UL à t+5\n8 217,4\nUnité source\nScore XGBoost\n0,926\nNon recalibré\nObservations disponibles\n950\n955\n960\n965\n970\n975\n0\n2000\n4000\n6000\n8000\nPRB UL observés\nPrévision à t+5\nRang temporel\nPRB UL · unité source\nSeuil radio\nRecommandations d’inspection\nInspecter les ressources radio UL.\nExaminer la demande de trafic et sa variabilité.\nVérifier les indicateurs QoS disponibles.\nEnvisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.\nExaminer la variabilité des PRB UL sur la fenêtre indiquée.\n\nÉcart-type PRB UL sur 20 diminue la sortie du modèle (-1.29 log-odds).\n\nCinq contributions TreeSHAP\n\nIncident en cours · INC-AI-WiNet-1.0-967\n\nPolitique AI-WiNet-1.0",
+    "1920-973": "En pause · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00\nFORTE UTILISATION OBSERVÉE\n\nLes PRB UL observés atteignent le seuil relatif. Le classifieur est hors périmètre.\n\nPRB UL\n10 582\nUnité source\nPRB DL\n60\nUnité source\nDébit UL\n2 171,9\nUnité source\nDébit DL\n633,0\nUnité source\nDélai RLC DL\n1,18\nUnité source\nPrévision UL à t+5\n3 748,5\nUnité source\nScore XGBoost\nNon applicable\nApplicabilité\nObservations disponibles\n950\n955\n960\n965\n970\n975\n0\n5k\n10k\nPRB UL observés\nPrévision à t+5\nRang temporel\nPRB UL · unité source\nSeuil radio\nRecommandations d’inspection\nExaminer les ressources radio effectivement disponibles.\nVérifier les performances réseau.\nInspecter les files d’attente si les mesures sont accessibles.\nÉtudier une éventuelle adaptation de la politique RRM.\nExaminer la variabilité des PRB UL sur la fenêtre indiquée.\n\nÉcart-type PRB UL sur 20 diminue la sortie du modèle (-2.29e+03 unité source PRB UL).\n\nCinq contributions TreeSHAP\n\nPolitique AI-WiNet-1.0",
+    "1366-972": "En pause · 6/171 relevés · Rang 972 · 972,00 s · 2025-03-21T09:46:09.861380+00:00\nALERTE PRÉVENTIVE\n\nLe score atteint le seuil pour un événement dans les cinq prochains relevés.\n\nPRB UL\n7 121\nUnité source\nPRB DL\n136\nUnité source\nDébit UL\n1 370,6\nUnité source\nDébit DL\n549,0\nUnité source\nDélai RLC DL\n9,10\nUnité source\nPrévision UL à t+5\n8 217,4\nUnité source\nScore XGBoost\n0,926\nNon recalibré\nObservations disponibles\n950\n955\n960\n965\n970\n975\n0\n2000\n4000\n6000\n8000\nPRB UL observés\nPrévision à t+5\nRang temporel\nPRB UL · unité source\nSeuil radio\nRecommandations d’inspection\nInspecter les ressources radio UL.\nExaminer la demande de trafic et sa variabilité.\nVérifier les indicateurs QoS disponibles.\nEnvisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.\nExaminer la variabilité des PRB UL sur la fenêtre indiquée.\n\nÉcart-type PRB UL sur 20 diminue la sortie du modèle (-1.29 log-odds).\n\nCinq contributions TreeSHAP\n\nIncident en cours · INC-AI-WiNet-1.0-967\n\nPolitique AI-WiNet-1.0",
+    "1366-973": "En pause · 7/171 relevés · Rang 973 · 973,00 s · 2025-03-21T09:46:10.861320+00:00\nFORTE UTILISATION OBSERVÉE\n\nLes PRB UL observés atteignent le seuil relatif. Le classifieur est hors périmètre.\n\nPRB UL\n10 582\nUnité source\nPRB DL\n60\nUnité source\nDébit UL\n2 171,9\nUnité source\nDébit DL\n633,0\nUnité source\nDélai RLC DL\n1,18\nUnité source\nPrévision UL à t+5\n3 748,5\nUnité source\nScore XGBoost\nNon applicable\nApplicabilité\nObservations disponibles\n950\n955\n960\n965\n970\n975\n980\n0\n5k\n10k\nPRB UL observés\nPrévision à t+5\nRang temporel\nPRB UL · unité source\nSeuil radio\nRecommandations d’inspection\nExaminer les ressources radio effectivement disponibles.\nVérifier les performances réseau.\nInspecter les files d’attente si les mesures sont accessibles.\nÉtudier une éventuelle adaptation de la politique RRM.\nExaminer la variabilité des PRB UL sur la fenêtre indiquée.\n\nÉcart-type PRB UL sur 20 diminue la sortie du modèle (-2.29e+03 unité source PRB UL).\n\nCinq contributions TreeSHAP\n\nPolitique AI-WiNet-1.0"
+  },
+  "http": 200,
+  "demarrage_http_s": 2.2407,
+  "requetes_distantes": []
+}

@@ -1,0 +1,46 @@
+2026-12-16 00:18:37.462 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-16 00:18:37.463 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-16 00:18:37.463 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-16 00:18:37.463 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_all_six_pages_and_charts (test_app_integration.AppIntegrationTests.test_all_six_pages_and_charts) ... 2026-12-16 00:18:38.454 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_analytics_filters_and_download (test_app_integration.AppIntegrationTests.test_analytics_filters_and_download) ... 2026-12-16 00:18:40.073 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_locked_model_hashes (test_app_integration.AppIntegrationTests.test_locked_model_hashes) ... 2026-12-16 00:18:41.041 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_prediction_high_and_retro_mode (test_app_integration.AppIntegrationTests.test_prediction_high_and_retro_mode) ... 2026-12-16 00:18:41.333 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_replay_play_pause_resume_buttons (test_app_integration.AppIntegrationTests.test_replay_play_pause_resume_buttons) ... 2026-12-16 00:18:41.803 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_replay_step_refresh_and_reset (test_app_integration.AppIntegrationTests.test_replay_step_refresh_and_reset) ... 2026-12-16 00:18:42.320 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_xai_case_navigation (test_app_integration.AppIntegrationTests.test_xai_case_navigation) ... 2026-12-16 00:18:42.775 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_all_phase04_predictions_and_model_hashes (test_decision_engine.ReplayTests.test_all_phase04_predictions_and_model_hashes) ... ok
+test_causality_and_json_serialization (test_decision_engine.ReplayTests.test_causality_and_json_serialization) ... ok
+test_forecast_failure_is_unavailable (test_decision_engine.ReplayTests.test_forecast_failure_is_unavailable) ... ok
+test_high_skips_classification (test_decision_engine.ReplayTests.test_high_skips_classification) ... ok
+test_incident_closes_on_state_change (test_decision_engine.ReplayTests.test_incident_closes_on_state_change) ... ok
+test_incoherent_time (test_decision_engine.ReplayTests.test_incoherent_time) ... ok
+test_incomplete_missing_and_nonfinite (test_decision_engine.ReplayTests.test_incomplete_missing_and_nonfinite) ... ok
+test_journal_and_incident_grouping (test_decision_engine.ReplayTests.test_journal_and_incident_grouping) ... ok
+test_missing_model (test_decision_engine.ReplayTests.test_missing_model) ... ok
+test_revelation_waits_for_full_horizon (test_decision_engine.ReplayTests.test_revelation_waits_for_full_horizon) ... ok
+test_four_states_and_exact_thresholds (test_decision_engine.RuleTests.test_four_states_and_exact_thresholds) ... ok
+test_navigation_pauses_and_keeps_the_same_journal (test_final_replay.ReplayFrameTests.test_navigation_pauses_and_keeps_the_same_journal) ... 2026-12-16 00:18:48.280 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_snapshot_is_stable_across_the_transition_and_publication (test_final_replay.ReplayFrameTests.test_snapshot_is_stable_across_the_transition_and_publication) ... ok
+test_snapshot_retains_no_future_observation (test_final_replay.ReplayFrameTests.test_snapshot_retains_no_future_observation) ... ok
+test_transition_pause_and_resume_at_each_speed (test_final_replay.ReplayFrameTests.test_transition_pause_and_resume_at_each_speed) ... ok
+test_journal_reveals_results_only_at_observation_and_identifies_tail (test_frontend_redesign.RedesignSnapshotTests.test_journal_reveals_results_only_at_observation_and_identifies_tail) ... ok
+test_observation_forecast_and_explanation_share_the_origin (test_frontend_redesign.RedesignSnapshotTests.test_observation_forecast_and_explanation_share_the_origin) ... ok
+test_unavailable_frame_preserves_observation_and_no_forecast (test_frontend_redesign.RedesignSnapshotTests.test_unavailable_frame_preserves_observation_and_no_forecast) ... ok
+test_complete_replay_and_notifications (test_replay_session.ReplaySessionTests.test_complete_replay_and_notifications) ... ok
+test_no_future_model_inputs_or_outcomes (test_replay_session.ReplaySessionTests.test_no_future_model_inputs_or_outcomes) ... ok
+test_pause_resume_and_exact_speed (test_replay_session.ReplaySessionTests.test_pause_resume_and_exact_speed) ... ok
+test_seek_replays_origin_and_reset_isolates_sessions (test_replay_session.ReplaySessionTests.test_seek_replays_origin_and_reset_isolates_sessions) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 19.886s
+
+OK

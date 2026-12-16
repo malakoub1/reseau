@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-labelledby="title">
+  <title id="title">AI-WiNet</title>
+  <rect width="36" height="36" rx="9.5" fill="#5b5bd6"/>
+  <path d="m7.5 12 4.7 12.25L17 16l4.3 4.9 3.4-6.25" fill="none" stroke="#fff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="9.25" r="2.3" fill="#c6e3ff"/>
+</svg>

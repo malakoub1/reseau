@@ -1,0 +1,1023 @@
+{
+  "app/components/charts.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "styled",
+        "ligne": 17,
+        "signature": "fig, height=320, x=None, y=None, legend=True",
+        "doc": null
+      },
+      {
+        "nom": "chart",
+        "ligne": 30,
+        "signature": "fig, key",
+        "doc": null
+      },
+      {
+        "nom": "history_chart",
+        "ligne": 35,
+        "signature": "frame, forecast=None, origin_rank=None, horizon=None, threshold=None, height=307, title_x='Rang temporel'",
+        "doc": "Une prévision ponctuelle est un marqueur sans liaison à l’historique."
+      },
+      {
+        "nom": "contribution_chart",
+        "ligne": 53,
+        "signature": "contributions, scale",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import plotly.graph_objects as go",
+      "import streamlit as st",
+      "from app.components.layout import COLORS"
+    ]
+  },
+  "app/components/layout.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "stylesheet",
+        "ligne": 25,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "goto",
+        "ligne": 29,
+        "signature": "page",
+        "doc": null
+      },
+      {
+        "nom": "sidebar",
+        "ligne": 36,
+        "signature": "health",
+        "doc": null
+      },
+      {
+        "nom": "heading",
+        "ligne": 61,
+        "signature": "title, subtitle, label, home=False",
+        "doc": null
+      },
+      {
+        "nom": "section",
+        "ligne": 67,
+        "signature": "title",
+        "doc": null
+      },
+      {
+        "nom": "cards_html",
+        "ligne": 71,
+        "signature": "items, cols=None",
+        "doc": null
+      },
+      {
+        "nom": "cards",
+        "ligne": 81,
+        "signature": "items, cols=None",
+        "doc": null
+      },
+      {
+        "nom": "state_html",
+        "ligne": 85,
+        "signature": "decision",
+        "doc": null
+      },
+      {
+        "nom": "state_banner",
+        "ligne": 90,
+        "signature": "decision",
+        "doc": null
+      },
+      {
+        "nom": "number",
+        "ligne": 94,
+        "signature": "value, places=0",
+        "doc": null
+      },
+      {
+        "nom": "percent",
+        "ligne": 100,
+        "signature": "value, places=1",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from base64 import b64encode",
+      "from html import escape",
+      "import streamlit as st",
+      "from app.services.data_loader import ASSETS",
+      "from models.decision_engine import ALERT, HIGH, NORMAL, UNAVAILABLE, WATCH"
+    ]
+  },
+  "app/components/replay_frame.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "_component",
+        "ligne": 17,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "_plotly_bundle",
+        "ligne": 24,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "_measure",
+        "ligne": 28,
+        "signature": "value, precision=0",
+        "doc": null
+      },
+      {
+        "nom": "frame_payload",
+        "ligne": 32,
+        "signature": "frame",
+        "doc": "Générer HTML et graphique à partir d’un seul instantané."
+      },
+      {
+        "nom": "render_frame",
+        "ligne": 83,
+        "signature": "frame",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from html import escape",
+      "import math",
+      "import pandas as pd",
+      "from plotly.offline import get_plotlyjs",
+      "import streamlit as st",
+      "from app.components.charts import history_chart",
+      "from app.components.layout import cards_html, number, state_html",
+      "from app.services.data_loader import ASSETS",
+      "from models.decision_engine import ALERT"
+    ]
+  },
+  "app/services/data_loader.py": {
+    "classes": [
+      "ArtifactError"
+    ],
+    "fonctions": [
+      {
+        "nom": "artifact",
+        "ligne": 19,
+        "signature": "relative",
+        "doc": null
+      },
+      {
+        "nom": "read_json",
+        "ligne": 27,
+        "signature": "relative",
+        "doc": null
+      },
+      {
+        "nom": "read_csv",
+        "ligne": 35,
+        "signature": "relative",
+        "doc": null
+      },
+      {
+        "nom": "measures",
+        "ligne": 43,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "prediction_export",
+        "ligne": 50,
+        "signature": "task",
+        "doc": null
+      },
+      {
+        "nom": "final_metrics",
+        "ligne": 54,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "primary_metrics",
+        "ligne": 58,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import json",
+      "from pathlib import Path",
+      "import pandas as pd",
+      "import streamlit as st"
+    ]
+  },
+  "app/services/model_service.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "_explainer",
+        "ligne": 12,
+        "signature": "task, fingerprint, revision",
+        "doc": null
+      },
+      {
+        "nom": "get_explainer",
+        "ligne": 19,
+        "signature": "task",
+        "doc": null
+      },
+      {
+        "nom": "model_health",
+        "ligne": 26,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "decision_at",
+        "ligne": 38,
+        "signature": "data, rank",
+        "doc": "Évaluer un instant isolé avec le moteur partagé par le replay."
+      },
+      {
+        "nom": "explain_at",
+        "ligne": 45,
+        "signature": "data, rank, task",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import streamlit as st",
+      "from app.services.data_loader import ROOT, read_json",
+      "from models.decision_engine import DecisionEngine",
+      "from models.explainability import LockedExplainer",
+      "from models.phase03_features import build_features"
+    ]
+  },
+  "app/services/replay_service.py": {
+    "classes": [
+      "ReplaySnapshot",
+      "ReplaySession"
+    ],
+    "fonctions": [
+      {
+        "nom": "current",
+        "ligne": 29,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "count",
+        "ligne": 33,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "total",
+        "ligne": 37,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "__init__",
+        "ligne": 44,
+        "signature": "self, engine, first, last, interval_seconds=1.0",
+        "doc": null
+      },
+      {
+        "nom": "reset",
+        "ligne": 54,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "count",
+        "ligne": 62,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "total",
+        "ligne": 66,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "finished",
+        "ligne": 70,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "resume",
+        "ligne": 73,
+        "signature": "self, now=None",
+        "doc": null
+      },
+      {
+        "nom": "pause",
+        "ligne": 79,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "set_speed",
+        "ligne": 84,
+        "signature": "self, speed, now=None",
+        "doc": null
+      },
+      {
+        "nom": "step",
+        "ligne": 92,
+        "signature": "self, data",
+        "doc": null
+      },
+      {
+        "nom": "tick",
+        "ligne": 103,
+        "signature": "self, data, now=None",
+        "doc": "Traiter un lot borné d’instants dus, sans attente bloquante."
+      },
+      {
+        "nom": "seek",
+        "ligne": 120,
+        "signature": "self, data, rank",
+        "doc": "Reconstruire depuis le début afin de conserver les incidents exacts."
+      },
+      {
+        "nom": "snapshot",
+        "ligne": 128,
+        "signature": "self, data",
+        "doc": "Lier journal, état, mesures et graphique au rang réellement décidé."
+      }
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from time import monotonic",
+      "from models.decision_engine import Decision, Incident",
+      "from models.phase03_features import METRICS"
+    ]
+  },
+  "app/streamlit_app.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "main",
+        "ligne": 18,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from pathlib import Path",
+      "import sys",
+      "import streamlit as st",
+      "from app.components.layout import sidebar, stylesheet",
+      "from app.services.data_loader import ArtifactError",
+      "from app.services.model_service import model_health",
+      "from app.views import command_center, explainable_ai, live_replay, network_analytics, predictive_intelligence, scientific_evaluation"
+    ]
+  },
+  "app/views/command_center.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "pipeline_diagram",
+        "ligne": 21,
+        "signature": "active",
+        "doc": null
+      },
+      {
+        "nom": "render",
+        "ligne": 39,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "node",
+        "ligne": 22,
+        "signature": "name",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import streamlit as st",
+      "from app.components.charts import chart, history_chart",
+      "from app.components.layout import cards, goto, heading, number, percent, section",
+      "from app.services.data_loader import final_metrics, measures, primary_metrics, read_json",
+      "from app.services.model_service import model_health"
+    ]
+  },
+  "app/views/explainable_ai.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "choose_case",
+        "ligne": 20,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "render",
+        "ligne": 27,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import plotly.graph_objects as go",
+      "import streamlit as st",
+      "from app.components.charts import chart, contribution_chart, styled",
+      "from app.components.layout import COLORS, cards, heading, number, section",
+      "from app.services.data_loader import XAI, final_metrics, measures, read_csv, read_json",
+      "from app.services.model_service import explain_at"
+    ]
+  },
+  "app/views/live_replay.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "decisions_table",
+        "ligne": 21,
+        "signature": "decisions",
+        "doc": null
+      },
+      {
+        "nom": "show_journal",
+        "ligne": 33,
+        "signature": "items",
+        "doc": null
+      },
+      {
+        "nom": "show_incidents",
+        "ligne": 63,
+        "signature": "source",
+        "doc": null
+      },
+      {
+        "nom": "show_outcomes",
+        "ligne": 75,
+        "signature": "frame, results",
+        "doc": null
+      },
+      {
+        "nom": "show_summary",
+        "ligne": 100,
+        "signature": "frame",
+        "doc": null
+      },
+      {
+        "nom": "render",
+        "ligne": 111,
+        "signature": "",
+        "doc": null
+      },
+      {
+        "nom": "panel",
+        "ligne": 144,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from collections import Counter",
+      "import json",
+      "import pandas as pd",
+      "import streamlit as st",
+      "from app.components.layout import STATE_COLORS, cards, heading, number, section",
+      "from app.components.replay_frame import render_frame",
+      "from app.services.data_loader import ROOT, final_metrics, measures, prediction_export, read_json",
+      "from app.services.replay_service import SPEEDS, ReplaySession",
+      "from models.decision_engine import DecisionEngine"
+    ]
+  },
+  "app/views/network_analytics.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "render",
+        "ligne": 14,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from html import escape",
+      "import plotly.graph_objects as go",
+      "from plotly.subplots import make_subplots",
+      "import streamlit as st",
+      "from app.components.charts import LABELS, SERIES_COLORS, chart, styled",
+      "from app.components.layout import COLORS, cards, heading, number, section",
+      "from app.services.data_loader import final_metrics, measures"
+    ]
+  },
+  "app/views/predictive_intelligence.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "render",
+        "ligne": 11,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import streamlit as st",
+      "from app.components.charts import chart, history_chart",
+      "from app.components.layout import cards, heading, number, section, state_banner",
+      "from app.services.data_loader import final_metrics, measures, prediction_export",
+      "from app.services.model_service import decision_at"
+    ]
+  },
+  "app/views/scientific_evaluation.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "show_classification",
+        "ligne": 32,
+        "signature": "metrics",
+        "doc": null
+      },
+      {
+        "nom": "show_regression",
+        "ligne": 81,
+        "signature": "metrics",
+        "doc": null
+      },
+      {
+        "nom": "render",
+        "ligne": 106,
+        "signature": "",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import pandas as pd",
+      "import plotly.graph_objects as go",
+      "from plotly.subplots import make_subplots",
+      "import streamlit as st",
+      "from sklearn.metrics import precision_recall_curve, roc_curve",
+      "from app.components.charts import chart, styled",
+      "from app.components.layout import COLORS, cards, heading, number, percent, section",
+      "from app.services.data_loader import ROOT, artifact, final_metrics, prediction_export, primary_metrics, read_csv, read_json"
+    ]
+  },
+  "models/decision_engine.py": {
+    "classes": [
+      "Policy",
+      "Contribution",
+      "Forecast",
+      "Decision",
+      "Incident",
+      "DecisionEngine"
+    ],
+    "fonctions": [
+      {
+        "nom": "operational_state",
+        "ligne": 106,
+        "signature": "current, score, forecast, policy",
+        "doc": "Appliquer la priorité charge observée, alerte, vigilance, puis normal."
+      },
+      {
+        "nom": "_running_forecast",
+        "ligne": 121,
+        "signature": "explainer, observation",
+        "doc": null
+      },
+      {
+        "nom": "_adaptive",
+        "ligne": 138,
+        "signature": "forecast",
+        "doc": "Choisir une piste d’inspection, avec le sens de l’attribution locale."
+      },
+      {
+        "nom": "to_dict",
+        "ligne": 85,
+        "signature": "self",
+        "doc": "Sérialiser les données disponibles à la décision."
+      },
+      {
+        "nom": "to_dict",
+        "ligne": 102,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "__init__",
+        "ligne": 165,
+        "signature": "self, policy, columns, explainers, model_errors",
+        "doc": null
+      },
+      {
+        "nom": "load",
+        "ligne": 173,
+        "signature": "cls, models_dir=None",
+        "doc": "Charger la politique versionnée et les modèles locaux vérifiés."
+      },
+      {
+        "nom": "reset",
+        "ligne": 193,
+        "signature": "self",
+        "doc": "Effacer le journal, les incidents et l’horloge de l’instance."
+      },
+      {
+        "nom": "journal",
+        "ligne": 202,
+        "signature": "self",
+        "doc": "Renvoyer les décisions immuables dans l’ordre du replay."
+      },
+      {
+        "nom": "incidents",
+        "ligne": 206,
+        "signature": "self",
+        "doc": "Renvoyer les incidents opérationnels, avec l’incident ouvert éventuel."
+      },
+      {
+        "nom": "_history",
+        "ligne": 210,
+        "signature": "self, history",
+        "doc": null
+      },
+      {
+        "nom": "_record",
+        "ligne": 236,
+        "signature": "self, decision",
+        "doc": null
+      },
+      {
+        "nom": "decide",
+        "ligne": 257,
+        "signature": "self, history: pd.DataFrame, *, origin_rank: int",
+        "doc": "Décider au dernier relevé. Le rang externe doit avancer à chaque appel."
+      },
+      {
+        "nom": "revealed_outcomes",
+        "ligne": 320,
+        "signature": "self, records",
+        "doc": "Dévoiler séparément les résultats d’un export quand t+h est observé.\n\nCette fonction ne change jamais l’état du moteur ni ses incidents.\nUne source rétrospective doit utiliser les rangs bruts du replay."
+      }
+    ],
+    "imports": [
+      "from dataclasses import asdict, dataclass, replace",
+      "import json",
+      "import math",
+      "from numbers import Integral",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import pandas as pd",
+      "from .explainability import LockedExplainer",
+      "from .phase03_features import METRICS, build_features"
+    ]
+  },
+  "models/explainability.py": {
+    "classes": [
+      "TreeExplanation",
+      "LockedExplainer"
+    ],
+    "fonctions": [
+      {
+        "nom": "__init__",
+        "ligne": 55,
+        "signature": "self, task, models_dir=None",
+        "doc": null
+      },
+      {
+        "nom": "explain_batch",
+        "ligne": 74,
+        "signature": "self, rows",
+        "doc": "Accepter exactement les 23 variables finies, dans un ordre quelconque."
+      },
+      {
+        "nom": "explain",
+        "ligne": 94,
+        "signature": "self, observation",
+        "doc": "Expliquer une observation et renvoyer un résultat sérialisable en JSON."
+      }
+    ],
+    "imports": [
+      "from dataclasses import dataclass",
+      "from hashlib import sha256",
+      "import json",
+      "from pathlib import Path",
+      "import joblib",
+      "import numpy as np",
+      "import pandas as pd",
+      "from xgboost import DMatrix"
+    ]
+  },
+  "models/phase03_features.py": {
+    "classes": [],
+    "fonctions": [
+      {
+        "nom": "build_features",
+        "ligne": 16,
+        "signature": "frame, names",
+        "doc": "Calculer les entrées dans l’ordre demandé, à partir d’un historique contigu.\n\nFournir les observations en ordre chronologique, jusqu’au relevé courant\ninclus. Les premières lignes sans historique suffisant restent manquantes.\nLes pentes utilisent le temps écoulé en secondes de l’historique fourni."
+      },
+      {
+        "nom": "episode_table",
+        "ligne": 47,
+        "signature": "ul, start, stop, threshold",
+        "doc": "Repérer les suites contiguës au seuil et les débuts censurés."
+      },
+      {
+        "nom": "episode_scores",
+        "ligne": 57,
+        "signature": "origins, prediction, episodes, elapsed, horizon",
+        "doc": "Attribuer les alertes à charge basse à leur premier début futur.\n\nUne avance par épisode est calculée entre la première alerte utile\net le premier haut relevé. Un incident faux regroupe uniquement\nles faux positifs consécutifs en rang chronologique original."
+      }
+    ],
+    "imports": [
+      "import re",
+      "import numpy as np",
+      "import pandas as pd"
+    ]
+  },
+  "tests/test_app_integration.py": {
+    "classes": [
+      "AppIntegrationTests"
+    ],
+    "fonctions": [
+      {
+        "nom": "app",
+        "ligne": 16,
+        "signature": "self, page",
+        "doc": null
+      },
+      {
+        "nom": "check_ui",
+        "ligne": 21,
+        "signature": "self, ui",
+        "doc": null
+      },
+      {
+        "nom": "test_all_six_pages_and_charts",
+        "ligne": 25,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_analytics_filters_and_download",
+        "ligne": 35,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_prediction_high_and_retro_mode",
+        "ligne": 46,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_xai_case_navigation",
+        "ligne": 55,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_replay_step_refresh_and_reset",
+        "ligne": 62,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_replay_play_pause_resume_buttons",
+        "ligne": 77,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_locked_model_hashes",
+        "ligne": 92,
+        "signature": "self",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from hashlib import sha256",
+      "import unittest",
+      "from streamlit.testing.v1 import AppTest",
+      "from app.components.layout import PAGES",
+      "from app.services.data_loader import ROOT, read_json"
+    ]
+  },
+  "tests/test_decision_engine.py": {
+    "classes": [
+      "RuleTests",
+      "ReplayTests"
+    ],
+    "fonctions": [
+      {
+        "nom": "setUp",
+        "ligne": 22,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_four_states_and_exact_thresholds",
+        "ligne": 25,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "setUpClass",
+        "ligne": 39,
+        "signature": "cls",
+        "doc": null
+      },
+      {
+        "nom": "setUp",
+        "ligne": 46,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "history",
+        "ligne": 49,
+        "signature": "self, rank",
+        "doc": null
+      },
+      {
+        "nom": "test_incomplete_missing_and_nonfinite",
+        "ligne": 52,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_incoherent_time",
+        "ligne": 60,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_forecast_failure_is_unavailable",
+        "ligne": 67,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_missing_model",
+        "ligne": 73,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_high_skips_classification",
+        "ligne": 78,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_causality_and_json_serialization",
+        "ligne": 87,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_journal_and_incident_grouping",
+        "ligne": 98,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_incident_closes_on_state_change",
+        "ligne": 111,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_revelation_waits_for_full_horizon",
+        "ligne": 116,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_all_phase04_predictions_and_model_hashes",
+        "ligne": 129,
+        "signature": "self",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from hashlib import sha256",
+      "import json",
+      "from pathlib import Path",
+      "import unittest",
+      "from unittest.mock import patch",
+      "import numpy as np",
+      "import pandas as pd",
+      "from models.decision_engine import ALERT, HIGH, NORMAL, UNAVAILABLE, WATCH, DecisionEngine, Policy, operational_state"
+    ]
+  },
+  "tests/test_final_replay.py": {
+    "classes": [
+      "ReplayFrameTests"
+    ],
+    "fonctions": [
+      {
+        "nom": "setUpClass",
+        "ligne": 17,
+        "signature": "cls",
+        "doc": null
+      },
+      {
+        "nom": "setUp",
+        "ligne": 20,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "assert_frame",
+        "ligne": 23,
+        "signature": "self, snapshot, rank, state, prb, score, forecast, recommendation",
+        "doc": null
+      },
+      {
+        "nom": "test_snapshot_is_stable_across_the_transition_and_publication",
+        "ligne": 47,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_transition_pause_and_resume_at_each_speed",
+        "ligne": 59,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_snapshot_retains_no_future_observation",
+        "ligne": 75,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_navigation_pauses_and_keeps_the_same_journal",
+        "ligne": 83,
+        "signature": "self",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "import json",
+      "import unittest",
+      "import pandas as pd",
+      "from streamlit.testing.v1 import AppTest",
+      "from app.components.replay_frame import frame_payload",
+      "from app.services.data_loader import ROOT",
+      "from app.services.replay_service import SPEEDS, ReplaySession",
+      "from models.decision_engine import ALERT, HIGH, DecisionEngine"
+    ]
+  },
+  "tests/test_replay_session.py": {
+    "classes": [
+      "ReplaySessionTests"
+    ],
+    "fonctions": [
+      {
+        "nom": "setUpClass",
+        "ligne": 16,
+        "signature": "cls",
+        "doc": null
+      },
+      {
+        "nom": "setUp",
+        "ligne": 21,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_pause_resume_and_exact_speed",
+        "ligne": 24,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_complete_replay_and_notifications",
+        "ligne": 40,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_seek_replays_origin_and_reset_isolates_sessions",
+        "ligne": 61,
+        "signature": "self",
+        "doc": null
+      },
+      {
+        "nom": "test_no_future_model_inputs_or_outcomes",
+        "ligne": 77,
+        "signature": "self",
+        "doc": null
+      }
+    ],
+    "imports": [
+      "from collections import Counter",
+      "import json",
+      "import unittest",
+      "import pandas as pd",
+      "from app.services.data_loader import ROOT",
+      "from app.services.replay_service import ReplaySession",
+      "from models.decision_engine import DecisionEngine"
+    ]
+  }
+}

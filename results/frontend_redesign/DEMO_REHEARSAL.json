@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "resolution": [
+    1366,
+    768
+  ],
+  "seconds": {
+    "overview": 0,
+    "serie": 28.3,
+    "relation": 43.3,
+    "alerte": 61.2,
+    "treeshap_local": 80.2,
+    "forte_utilisation": 109.4,
+    "surveillance_normale": 126.2,
+    "vigilance": 138.2,
+    "classification": 152.3,
+    "regression": 177.0,
+    "fin": 202.0
+  },
+  "method": "Parcours Chrome avec pauses de lecture programmées, sans narration enregistrée."
+}

@@ -1,0 +1,1510 @@
+{
+  "967": {
+    "identifiant": "AI-WiNet-1.0-967",
+    "rang_origine": 967,
+    "timestamp_origine": "2025-03-21T09:46:04.861390+00:00",
+    "prb_ul_actuels": 6064.0,
+    "rang_cible_planifie": 972,
+    "etat": "ALERTE PRÉVENTIVE",
+    "justification": "Le score atteint le seuil pour un événement dans les cinq prochains relevés.",
+    "recommandations": [
+      "Inspecter les ressources radio UL.",
+      "Examiner la demande de trafic et sa variabilité.",
+      "Vérifier les indicateurs QoS disponibles.",
+      "Envisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.",
+      "Comparer la charge actuelle au relevé historique signalé."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.9404348134994507,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": 2.759270191192627,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 2930.0,
+          "contribution": 1.3325132131576538,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 6893.3,
+          "contribution": 0.7161762714385986,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1028.14,
+          "contribution": 0.6098093390464783,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2059.992367768181,
+          "contribution": 0.6023468375205994,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -425.00255001529365,
+          "contribution": -0.4917900860309601,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 6818.20654296875,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 6818.20654296875,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2059.992367768181,
+          "contribution": 431.1210632324219,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -425.00255001529365,
+          "contribution": -377.8950500488281,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 2930.0,
+          "contribution": 281.4048156738281,
+          "effet": "augmente"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.3,
+          "contribution": -192.7869415283203,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_dl_mean_10",
+          "libelle": "Moyenne PRB DL sur 10",
+          "valeur": 107.5,
+          "contribution": 163.367431640625,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "explication_adaptative": "PRB UL retard 20 augmente la sortie du modèle (+1.33 log-odds).",
+    "incident_id": "INC-AI-WiNet-1.0-967",
+    "nouvelle_notification": true,
+    "historique": [
+      947,
+      967
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:04.861390+00:00",
+        "temps_ecoule_s": 966.99881,
+        "prb_ul_actuels": 6064,
+        "score_xgboost": 0.9404348,
+        "seuil_decision": 0.4,
+        "alerte_predite": 1,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:46:09.861380+00:00",
+        "retro_cible_reelle": 0,
+        "retro_episode_id": null,
+        "retro_debut_episode_utc": null,
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FP"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:04.861390+00:00",
+        "temps_ecoule_s": 966.99881,
+        "prb_ul_actuels": 6064,
+        "rang_cible": 972,
+        "horizon_releves": 5,
+        "prevision_xgboost": 6818.2065,
+        "prevision_persistance": 6064,
+        "prevision_moyenne_mobile": 6485.0,
+        "prevision_tendance": 6093.375,
+        "retro_timestamp_cible": "2025-03-21 09:46:09.861380+00:00",
+        "retro_prb_ul_t_plus_5": 7121,
+        "retro_residu": -302.7934570312,
+        "retro_erreur_absolue": 302.7934570312,
+        "retro_pic": false
+      }
+    }
+  },
+  "973": {
+    "identifiant": "AI-WiNet-1.0-973",
+    "rang_origine": 973,
+    "timestamp_origine": "2025-03-21T09:46:10.861320+00:00",
+    "prb_ul_actuels": 10582.0,
+    "rang_cible_planifie": 978,
+    "etat": "FORTE UTILISATION OBSERVÉE",
+    "justification": "Les PRB UL observés atteignent le seuil relatif. Le classifieur est hors périmètre.",
+    "recommandations": [
+      "Examiner les ressources radio effectivement disponibles.",
+      "Vérifier les performances réseau.",
+      "Inspecter les files d’attente si les mesures sont accessibles.",
+      "Étudier une éventuelle adaptation de la politique RRM.",
+      "Examiner la variabilité des PRB UL sur la fenêtre indiquée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "non_applicable",
+    "classification": null,
+    "regression": {
+      "prediction": 3748.45458984375,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 3748.45458984375,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1307.6009883511263,
+          "contribution": -2294.4375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 2171.94,
+          "contribution": 475.1468200683594,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl",
+          "libelle": "Délai RLC DL actuel",
+          "valeur": 1.18,
+          "contribution": -314.4056396484375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.3,
+          "contribution": -265.1280517578125,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 3918.0,
+          "contribution": -176.25355529785156,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": "Écart-type PRB UL sur 20 diminue la sortie du modèle (-2.29e+03 unité source PRB UL).",
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      953,
+      973
+    ],
+    "verite_archivee": {
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:10.861320+00:00",
+        "temps_ecoule_s": 972.99874,
+        "prb_ul_actuels": 10582,
+        "rang_cible": 978,
+        "horizon_releves": 5,
+        "prevision_xgboost": 3748.4546,
+        "prevision_persistance": 10582,
+        "prevision_moyenne_mobile": 7804.2,
+        "prevision_tendance": 12639.5,
+        "retro_timestamp_cible": "2025-03-21 09:46:15.861560+00:00",
+        "retro_prb_ul_t_plus_5": 4491,
+        "retro_residu": -742.5454101562,
+        "retro_erreur_absolue": 742.5454101562,
+        "retro_pic": false
+      }
+    }
+  },
+  "974": {
+    "identifiant": "AI-WiNet-1.0-974",
+    "rang_origine": 974,
+    "timestamp_origine": "2025-03-21T09:46:11.861300+00:00",
+    "prb_ul_actuels": 7078.0,
+    "rang_cible_planifie": 979,
+    "etat": "SURVEILLANCE NORMALE",
+    "justification": "Charge actuelle, score du classifieur et prévision ponctuelle sous leurs seuils.",
+    "recommandations": [
+      "Maintenir la surveillance habituelle.",
+      "Poursuivre la collecte des KPI.",
+      "Aucune intervention immédiate proposée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.36282089352607727,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": -0.5631413459777832,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1300.0608275242964,
+          "contribution": -1.1089316606521606,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 7302.0,
+          "contribution": 0.5993055105209351,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1257.82,
+          "contribution": 0.48711076378822327,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 6866.55,
+          "contribution": -0.4703669548034668,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -42.4017808747961,
+          "contribution": 0.36931583285331726,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 3785.73291015625,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 3785.73291015625,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1300.0608275242964,
+          "contribution": -2211.17138671875,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.2,
+          "contribution": -191.94110107421875,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 6190.0,
+          "contribution": -172.39434814453125,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 7078.0,
+          "contribution": 166.97674560546875,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1257.82,
+          "contribution": 165.65182495117188,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "explication_adaptative": null,
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      954,
+      974
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:11.861300+00:00",
+        "temps_ecoule_s": 973.99872,
+        "prb_ul_actuels": 7078,
+        "score_xgboost": 0.3628209,
+        "seuil_decision": 0.4,
+        "alerte_predite": 0,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:46:16.861250+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 977.0,
+        "retro_debut_episode_utc": "2025-03-21 09:46:14.861410+00:00",
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FN"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:11.861300+00:00",
+        "temps_ecoule_s": 973.99872,
+        "prb_ul_actuels": 7078,
+        "rang_cible": 979,
+        "horizon_releves": 5,
+        "prevision_xgboost": 3785.733,
+        "prevision_persistance": 7078,
+        "prevision_moyenne_mobile": 7761.8,
+        "prevision_tendance": 6899.875,
+        "retro_timestamp_cible": "2025-03-21 09:46:16.861250+00:00",
+        "retro_prb_ul_t_plus_5": 4007,
+        "retro_residu": -221.2670898438,
+        "retro_erreur_absolue": 221.2670898438,
+        "retro_pic": false
+      }
+    }
+  },
+  "975": {
+    "identifiant": "AI-WiNet-1.0-975",
+    "rang_origine": 975,
+    "timestamp_origine": "2025-03-21T09:46:12.861230+00:00",
+    "prb_ul_actuels": 6251.0,
+    "rang_cible_planifie": 980,
+    "etat": "SURVEILLANCE NORMALE",
+    "justification": "Charge actuelle, score du classifieur et prévision ponctuelle sous leurs seuils.",
+    "recommandations": [
+      "Maintenir la surveillance habituelle.",
+      "Poursuivre la collecte des KPI.",
+      "Aucune intervention immédiate proposée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.11306330561637878,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": -2.0598256587982178,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1226.8519878127108,
+          "contribution": -1.4166598320007324,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 6933.3,
+          "contribution": -1.0180542469024658,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -222.40578255034688,
+          "contribution": -0.4463939368724823,
+          "effet": "diminue"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1143.82,
+          "contribution": 0.296097069978714,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 7177.5,
+          "contribution": 0.2603645920753479,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 3456.5908203125,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 3456.5908203125,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1226.8519878127108,
+          "contribution": -2209.043701171875,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 6933.3,
+          "contribution": -309.7061462402344,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 6251.0,
+          "contribution": 225.60780334472656,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 4916.0,
+          "contribution": -224.9017333984375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.5,
+          "contribution": -122.40425109863281,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": null,
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      955,
+      975
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:12.861230+00:00",
+        "temps_ecoule_s": 974.99865,
+        "prb_ul_actuels": 6251,
+        "score_xgboost": 0.113063306,
+        "seuil_decision": 0.4,
+        "alerte_predite": 0,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:46:17.861530+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 977.0,
+        "retro_debut_episode_utc": "2025-03-21 09:46:14.861410+00:00",
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FN"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:12.861230+00:00",
+        "temps_ecoule_s": 974.99865,
+        "prb_ul_actuels": 6251,
+        "rang_cible": 980,
+        "horizon_releves": 5,
+        "prevision_xgboost": 3456.5908,
+        "prevision_persistance": 6251,
+        "prevision_moyenne_mobile": 7539.4,
+        "prevision_tendance": 5992.25,
+        "retro_timestamp_cible": "2025-03-21 09:46:17.861530+00:00",
+        "retro_prb_ul_t_plus_5": 3654,
+        "retro_residu": -197.4091796875,
+        "retro_erreur_absolue": 197.4091796875,
+        "retro_pic": false
+      }
+    }
+  },
+  "998": {
+    "identifiant": "AI-WiNet-1.0-998",
+    "rang_origine": 998,
+    "timestamp_origine": "2025-03-21T09:46:35.861190+00:00",
+    "prb_ul_actuels": 6971.0,
+    "rang_cible_planifie": 1003,
+    "etat": "ALERTE PRÉVENTIVE",
+    "justification": "Le score atteint le seuil pour un événement dans les cinq prochains relevés.",
+    "recommandations": [
+      "Inspecter les ressources radio UL.",
+      "Examiner la demande de trafic et sa variabilité.",
+      "Vérifier les indicateurs QoS disponibles.",
+      "Envisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.",
+      "Comparer ce signal aux mesures disponibles de demande de trafic montant."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.989406406879425,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": 4.536859512329102,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1369.0,
+          "contribution": 1.1532400846481323,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 6805.0,
+          "contribution": 0.7776057124137878,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2161.4788066457986,
+          "contribution": 0.5871812105178833,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 4491.0,
+          "contribution": 0.5410458445549011,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 5087.0,
+          "contribution": 0.5073694586753845,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 7153.759765625,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 7153.759765625,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2161.4788066457986,
+          "contribution": 407.0837707519531,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 5087.0,
+          "contribution": 296.2420959472656,
+          "effet": "augmente"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.6,
+          "contribution": -249.9100341796875,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 61.00085401195678,
+          "contribution": 210.98106384277344,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl_median_10",
+          "libelle": "Médiane délai RLC DL sur 10",
+          "valeur": 8.795,
+          "contribution": -185.9226837158203,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": "Débit UL actuel augmente la sortie du modèle (+1.15 log-odds).",
+    "incident_id": "INC-AI-WiNet-1.0-997",
+    "nouvelle_notification": false,
+    "historique": [
+      978,
+      998
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:35.861190+00:00",
+        "temps_ecoule_s": 997.99861,
+        "prb_ul_actuels": 6971,
+        "score_xgboost": 0.9894064,
+        "seuil_decision": 0.4,
+        "alerte_predite": 1,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:46:40.861420+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 999.0,
+        "retro_debut_episode_utc": "2025-03-21 09:46:36.861440+00:00",
+        "retro_delai_anticipation_s": 1.00025,
+        "retro_type_resultat": "VP"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:35.861190+00:00",
+        "temps_ecoule_s": 997.99861,
+        "prb_ul_actuels": 6971,
+        "rang_cible": 1003,
+        "horizon_releves": 5,
+        "prevision_xgboost": 7153.76,
+        "prevision_persistance": 6971,
+        "prevision_moyenne_mobile": 7259.4,
+        "prevision_tendance": 7539.75,
+        "retro_timestamp_cible": "2025-03-21 09:46:40.861420+00:00",
+        "retro_prb_ul_t_plus_5": 8234,
+        "retro_residu": -1080.240234375,
+        "retro_erreur_absolue": 1080.240234375,
+        "retro_pic": true
+      }
+    }
+  },
+  "1006": {
+    "identifiant": "AI-WiNet-1.0-1006",
+    "rang_origine": 1006,
+    "timestamp_origine": "2025-03-21T09:46:43.861370+00:00",
+    "prb_ul_actuels": 6400.0,
+    "rang_cible_planifie": 1011,
+    "etat": "ALERTE PRÉVENTIVE",
+    "justification": "Le score atteint le seuil pour un événement dans les cinq prochains relevés.",
+    "recommandations": [
+      "Inspecter les ressources radio UL.",
+      "Examiner la demande de trafic et sa variabilité.",
+      "Vérifier les indicateurs QoS disponibles.",
+      "Envisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.",
+      "Comparer la charge actuelle au relevé historique signalé."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.9626109600067139,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": 3.24827241897583,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 3449.0,
+          "contribution": 1.1457009315490723,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 7453.1,
+          "contribution": 0.7210050225257874,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1242.26,
+          "contribution": 0.7172344923019409,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1552.1520883158191,
+          "contribution": 0.41388407349586487,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 9.999840002559909,
+          "contribution": 0.31327056884765625,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 7621.05810546875,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 7621.05810546875,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 3449.0,
+          "contribution": 700.0435791015625,
+          "effet": "augmente"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 6.1,
+          "contribution": 519.6183471679688,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 9.999840002559909,
+          "contribution": 257.64056396484375,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1552.1520883158191,
+          "contribution": -224.00389099121094,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 6400.0,
+          "contribution": 182.01206970214844,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "explication_adaptative": "PRB UL retard 20 augmente la sortie du modèle (+1.15 log-odds).",
+    "incident_id": "INC-AI-WiNet-1.0-1005",
+    "nouvelle_notification": false,
+    "historique": [
+      986,
+      1006
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:43.861370+00:00",
+        "temps_ecoule_s": 1005.99879,
+        "prb_ul_actuels": 6400,
+        "score_xgboost": 0.96261096,
+        "seuil_decision": 0.4,
+        "alerte_predite": 1,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:46:48.861460+00:00",
+        "retro_cible_reelle": 0,
+        "retro_episode_id": null,
+        "retro_debut_episode_utc": null,
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FP"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:43.861370+00:00",
+        "temps_ecoule_s": 1005.99879,
+        "prb_ul_actuels": 6400,
+        "rang_cible": 1011,
+        "horizon_releves": 5,
+        "prevision_xgboost": 7621.058,
+        "prevision_persistance": 6400,
+        "prevision_moyenne_mobile": 7367.4,
+        "prevision_tendance": 6260.625,
+        "retro_timestamp_cible": "2025-03-21 09:46:48.861460+00:00",
+        "retro_prb_ul_t_plus_5": 4916,
+        "retro_residu": 2705.0581054688,
+        "retro_erreur_absolue": 2705.0581054688,
+        "retro_pic": false
+      }
+    }
+  },
+  "1022": {
+    "identifiant": "AI-WiNet-1.0-1022",
+    "rang_origine": 1022,
+    "timestamp_origine": "2025-03-21T09:46:59.861430+00:00",
+    "prb_ul_actuels": 5080.0,
+    "rang_cible_planifie": 1027,
+    "etat": "ALERTE PRÉVENTIVE",
+    "justification": "Le score atteint le seuil pour un événement dans les cinq prochains relevés.",
+    "recommandations": [
+      "Inspecter les ressources radio UL.",
+      "Examiner la demande de trafic et sa variabilité.",
+      "Vérifier les indicateurs QoS disponibles.",
+      "Envisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.",
+      "Comparer ce signal aux mesures disponibles de demande de trafic montant."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.8199761509895325,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": 1.5161858797073364,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 5014.9,
+          "contribution": 0.6099796295166016,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 859.9,
+          "contribution": 0.4383534789085388,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_dl_mean_10",
+          "libelle": "Moyenne débit DL sur 10",
+          "valeur": 248.615,
+          "contribution": -0.3648216426372528,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 412.79422088091286,
+          "contribution": 0.30898386240005493,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_10",
+          "libelle": "Moyenne PRB UL sur 10",
+          "valeur": 3442.7,
+          "contribution": -0.2648757994174957,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 7818.7412109375,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 7818.7412109375,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 6.0,
+          "contribution": 566.3217163085938,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 412.79422088091286,
+          "contribution": 506.8382568359375,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl_median_10",
+          "libelle": "Médiane délai RLC DL sur 10",
+          "valeur": 8.99,
+          "contribution": 455.4315490722656,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2057.9761110577087,
+          "contribution": 395.2298583984375,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 5014.9,
+          "contribution": 263.70269775390625,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "explication_adaptative": "Débit UL actuel augmente la sortie du modèle (+0.438 log-odds).",
+    "incident_id": "INC-AI-WiNet-1.0-1021",
+    "nouvelle_notification": false,
+    "historique": [
+      1002,
+      1022
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:46:59.861430+00:00",
+        "temps_ecoule_s": 1021.99885,
+        "prb_ul_actuels": 5080,
+        "score_xgboost": 0.81997615,
+        "seuil_decision": 0.4,
+        "alerte_predite": 1,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:47:04.861400+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 1027.0,
+        "retro_debut_episode_utc": "2025-03-21 09:47:04.861400+00:00",
+        "retro_delai_anticipation_s": 4.99997,
+        "retro_type_resultat": "VP"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:46:59.861430+00:00",
+        "temps_ecoule_s": 1021.99885,
+        "prb_ul_actuels": 5080,
+        "rang_cible": 1027,
+        "horizon_releves": 5,
+        "prevision_xgboost": 7818.741,
+        "prevision_persistance": 5080,
+        "prevision_moyenne_mobile": 4255.8,
+        "prevision_tendance": 6188.125,
+        "retro_timestamp_cible": "2025-03-21 09:47:04.861400+00:00",
+        "retro_prb_ul_t_plus_5": 8025,
+        "retro_residu": -206.2587890625,
+        "retro_erreur_absolue": 206.2587890625,
+        "retro_pic": true
+      }
+    }
+  },
+  "1075": {
+    "identifiant": "AI-WiNet-1.0-1075",
+    "rang_origine": 1075,
+    "timestamp_origine": "2025-03-21T09:47:52.861270+00:00",
+    "prb_ul_actuels": 7773.0,
+    "rang_cible_planifie": 1080,
+    "etat": "SURVEILLANCE NORMALE",
+    "justification": "Charge actuelle, score du classifieur et prévision ponctuelle sous leurs seuils.",
+    "recommandations": [
+      "Maintenir la surveillance habituelle.",
+      "Poursuivre la collecte des KPI.",
+      "Aucune intervention immédiate proposée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.3706789016723633,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": -0.5293054580688477,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 7321.6,
+          "contribution": -1.7482889890670776,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1267.8243859794661,
+          "contribution": -1.0803049802780151,
+          "effet": "diminue"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1497.79,
+          "contribution": 0.725185751914978,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 66.60333016650901,
+          "contribution": 0.4615422189235687,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_delta_1",
+          "libelle": "Variation PRB UL sur 1",
+          "valeur": 374.0,
+          "contribution": 0.3126172125339508,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 4155.6904296875,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 4155.6904296875,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1267.8243859794661,
+          "contribution": -2660.90673828125,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 6.1,
+          "contribution": 366.1795654296875,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl_median_10",
+          "libelle": "Médiane délai RLC DL sur 10",
+          "valeur": 8.985,
+          "contribution": 322.5591735839844,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 1497.79,
+          "contribution": 288.189697265625,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 7321.6,
+          "contribution": -272.5503845214844,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": null,
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      1055,
+      1075
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:47:52.861270+00:00",
+        "temps_ecoule_s": 1074.99869,
+        "prb_ul_actuels": 7773,
+        "score_xgboost": 0.3706789,
+        "seuil_decision": 0.4,
+        "alerte_predite": 0,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:47:57.861270+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 1076.0,
+        "retro_debut_episode_utc": "2025-03-21 09:47:53.861230+00:00",
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FN"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:47:52.861270+00:00",
+        "temps_ecoule_s": 1074.99869,
+        "prb_ul_actuels": 7773,
+        "rang_cible": 1080,
+        "horizon_releves": 5,
+        "prevision_xgboost": 4155.6904,
+        "prevision_persistance": 7773,
+        "prevision_moyenne_mobile": 7643.0,
+        "prevision_tendance": 8273.625,
+        "retro_timestamp_cible": "2025-03-21 09:47:57.861270+00:00",
+        "retro_prb_ul_t_plus_5": 4841,
+        "retro_residu": -685.3095703125,
+        "retro_erreur_absolue": 685.3095703125,
+        "retro_pic": false
+      }
+    }
+  },
+  "1081": {
+    "identifiant": "AI-WiNet-1.0-1081",
+    "rang_origine": 1081,
+    "timestamp_origine": "2025-03-21T09:47:58.861250+00:00",
+    "prb_ul_actuels": 3467.0,
+    "rang_cible_planifie": 1086,
+    "etat": "SURVEILLANCE NORMALE",
+    "justification": "Charge actuelle, score du classifieur et prévision ponctuelle sous leurs seuils.",
+    "recommandations": [
+      "Maintenir la surveillance habituelle.",
+      "Poursuivre la collecte des KPI.",
+      "Aucune intervention immédiate proposée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.012664180248975754,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": -4.356232643127441,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 298.43,
+          "contribution": -1.6750515699386597,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -998.1960072159812,
+          "contribution": -1.0816290378570557,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_lag_20",
+          "libelle": "PRB UL retard 20",
+          "valeur": 8824.0,
+          "contribution": -0.38973426818847656,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 3467.0,
+          "contribution": -0.3213929235935211,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_max_10",
+          "libelle": "Maximum PRB UL sur 10",
+          "valeur": 8498.0,
+          "contribution": -0.2646998167037964,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 3927.641845703125,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 3927.641845703125,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -998.1960072159812,
+          "contribution": -927.50927734375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 298.43,
+          "contribution": -488.6009216308594,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 3467.0,
+          "contribution": -336.097412109375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_dl_mean_10",
+          "libelle": "Moyenne PRB DL sur 10",
+          "valeur": 140.7,
+          "contribution": -250.552734375,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 5.3,
+          "contribution": -169.62733459472656,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": null,
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      1061,
+      1081
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:47:58.861250+00:00",
+        "temps_ecoule_s": 1080.99867,
+        "prb_ul_actuels": 3467,
+        "score_xgboost": 0.01266418,
+        "seuil_decision": 0.4,
+        "alerte_predite": 0,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:48:03.861550+00:00",
+        "retro_cible_reelle": 0,
+        "retro_episode_id": null,
+        "retro_debut_episode_utc": null,
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "VN"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:47:58.861250+00:00",
+        "temps_ecoule_s": 1080.99867,
+        "prb_ul_actuels": 3467,
+        "rang_cible": 1086,
+        "horizon_releves": 5,
+        "prevision_xgboost": 3927.6418,
+        "prevision_persistance": 3467,
+        "prevision_moyenne_mobile": 4485.8,
+        "prevision_tendance": 2178.25,
+        "retro_timestamp_cible": "2025-03-21 09:48:03.861550+00:00",
+        "retro_prb_ul_t_plus_5": 5030,
+        "retro_residu": -1102.3581542969,
+        "retro_erreur_absolue": 1102.3581542969,
+        "retro_pic": false
+      }
+    }
+  },
+  "1083": {
+    "identifiant": "AI-WiNet-1.0-1083",
+    "rang_origine": 1083,
+    "timestamp_origine": "2025-03-21T09:48:00.861270+00:00",
+    "prb_ul_actuels": 3758.0,
+    "rang_cible_planifie": 1088,
+    "etat": "VIGILANCE",
+    "justification": "Vigilance issue de la prévision à t+5. Le score du classifieur est sous son seuil.",
+    "recommandations": [
+      "Renforcer temporairement la surveillance.",
+      "Examiner l’évolution récente de la charge UL.",
+      "Contrôler les indicateurs de débit et de délai.",
+      "Examiner la variabilité des PRB UL sur la fenêtre indiquée."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.2532944679260254,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": -1.081118106842041,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 345.9,
+          "contribution": -1.7750498056411743,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 3758.0,
+          "contribution": -0.4710061848163605,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_dl_mean_10",
+          "libelle": "Moyenne PRB DL sur 10",
+          "valeur": 163.4,
+          "contribution": 0.2985798120498657,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_max_10",
+          "libelle": "Maximum PRB UL sur 10",
+          "valeur": 8458.0,
+          "contribution": -0.2807452082633972,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": -152.20578381979132,
+          "contribution": 0.2072548270225525,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 9770.298828125,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 9770.298828125,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_dl_mean_10",
+          "libelle": "Moyenne PRB DL sur 10",
+          "valeur": 163.4,
+          "contribution": 1326.90283203125,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 1979.0648615737157,
+          "contribution": 768.6500854492188,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 345.9,
+          "contribution": -434.4521179199219,
+          "effet": "diminue"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 6.0,
+          "contribution": 430.7760314941406,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl_median_10",
+          "libelle": "Médiane délai RLC DL sur 10",
+          "valeur": 9.08,
+          "contribution": 376.68310546875,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "explication_adaptative": "Écart-type PRB UL sur 20 augmente la sortie du modèle (+769 unité source PRB UL).",
+    "incident_id": null,
+    "nouvelle_notification": false,
+    "historique": [
+      1063,
+      1083
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:48:00.861270+00:00",
+        "temps_ecoule_s": 1082.99869,
+        "prb_ul_actuels": 3758,
+        "score_xgboost": 0.25329447,
+        "seuil_decision": 0.4,
+        "alerte_predite": 0,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:48:05.861240+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 1088.0,
+        "retro_debut_episode_utc": "2025-03-21 09:48:05.861240+00:00",
+        "retro_delai_anticipation_s": null,
+        "retro_type_resultat": "FN"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:48:00.861270+00:00",
+        "temps_ecoule_s": 1082.99869,
+        "prb_ul_actuels": 3758,
+        "rang_cible": 1088,
+        "horizon_releves": 5,
+        "prevision_xgboost": 9770.299,
+        "prevision_persistance": 3758,
+        "prevision_moyenne_mobile": 3963.0,
+        "prevision_tendance": 3561.125,
+        "retro_timestamp_cible": "2025-03-21 09:48:05.861240+00:00",
+        "retro_prb_ul_t_plus_5": 8098,
+        "retro_residu": 1672.298828125,
+        "retro_erreur_absolue": 1672.298828125,
+        "retro_pic": true
+      }
+    }
+  },
+  "1117": {
+    "identifiant": "AI-WiNet-1.0-1117",
+    "rang_origine": 1117,
+    "timestamp_origine": "2025-03-21T09:48:34.861290+00:00",
+    "prb_ul_actuels": 3856.0,
+    "rang_cible_planifie": 1122,
+    "etat": "ALERTE PRÉVENTIVE",
+    "justification": "Le score atteint le seuil pour un événement dans les cinq prochains relevés.",
+    "recommandations": [
+      "Inspecter les ressources radio UL.",
+      "Examiner la demande de trafic et sa variabilité.",
+      "Vérifier les indicateurs QoS disponibles.",
+      "Envisager une adaptation sous réserve de connaître les capacités et contraintes du réseau.",
+      "Comparer ce signal aux mesures disponibles de demande de trafic montant."
+    ],
+    "version_politique": "AI-WiNet-1.0",
+    "statut_classifieur": "applicable",
+    "classification": {
+      "prediction": 0.5748815536499023,
+      "valeur_base": -0.11710406094789505,
+      "sortie_additive": 0.30179622769355774,
+      "echelle": "log-odds",
+      "contributions": [
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 560.85,
+          "contribution": -0.8007845878601074,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 24.599901600392727,
+          "contribution": 0.772118330001831,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_mean_20",
+          "libelle": "Moyenne PRB UL sur 20",
+          "valeur": 6904.6,
+          "contribution": -0.6076369881629944,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul",
+          "libelle": "PRB UL actuels",
+          "valeur": 3856.0,
+          "contribution": -0.36484065651893616,
+          "effet": "diminue"
+        },
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2651.7875083561426,
+          "contribution": 0.3647843301296234,
+          "effet": "augmente"
+        }
+      ]
+    },
+    "regression": {
+      "prediction": 8109.689453125,
+      "valeur_base": 6174.2607421875,
+      "sortie_additive": 8109.689453125,
+      "echelle": "unité source PRB UL",
+      "contributions": [
+        {
+          "variable": "prb_ul_std_20",
+          "libelle": "Écart-type PRB UL sur 20",
+          "valeur": 2651.7875083561426,
+          "contribution": 821.9817504882812,
+          "effet": "augmente"
+        },
+        {
+          "variable": "volume_dl_mean_10",
+          "libelle": "Moyenne volume DL sur 10",
+          "valeur": 6.1,
+          "contribution": 624.8349609375,
+          "effet": "augmente"
+        },
+        {
+          "variable": "delay_dl_median_10",
+          "libelle": "Médiane délai RLC DL sur 10",
+          "valeur": 9.05,
+          "contribution": 501.23516845703125,
+          "effet": "augmente"
+        },
+        {
+          "variable": "prb_ul_slope_5",
+          "libelle": "Pente PRB UL sur 5",
+          "valeur": 24.599901600392727,
+          "contribution": 497.66192626953125,
+          "effet": "augmente"
+        },
+        {
+          "variable": "throughput_ul",
+          "libelle": "Débit UL actuel",
+          "valeur": 560.85,
+          "contribution": -342.9992980957031,
+          "effet": "diminue"
+        }
+      ]
+    },
+    "explication_adaptative": "Débit UL actuel diminue la sortie du modèle (-0.801 log-odds).",
+    "incident_id": "INC-AI-WiNet-1.0-1117",
+    "nouvelle_notification": true,
+    "historique": [
+      1097,
+      1117
+    ],
+    "verite_archivee": {
+      "classification": {
+        "timestamp_origine": "2025-03-21 09:48:34.861290+00:00",
+        "temps_ecoule_s": 1116.99871,
+        "prb_ul_actuels": 3856,
+        "score_xgboost": 0.57488155,
+        "seuil_decision": 0.4,
+        "alerte_predite": 1,
+        "audit_disponible_a_partir_utc": "2025-03-21 09:48:39.861250+00:00",
+        "retro_cible_reelle": 1,
+        "retro_episode_id": 1121.0,
+        "retro_debut_episode_utc": "2025-03-21 09:48:38.861580+00:00",
+        "retro_delai_anticipation_s": 4.00029,
+        "retro_type_resultat": "VP"
+      },
+      "regression": {
+        "timestamp_origine": "2025-03-21 09:48:34.861290+00:00",
+        "temps_ecoule_s": 1116.99871,
+        "prb_ul_actuels": 3856,
+        "rang_cible": 1122,
+        "horizon_releves": 5,
+        "prevision_xgboost": 8109.6895,
+        "prevision_persistance": 3856,
+        "prevision_moyenne_mobile": 3938.0,
+        "prevision_tendance": 3966.0,
+        "retro_timestamp_cible": "2025-03-21 09:48:39.861250+00:00",
+        "retro_prb_ul_t_plus_5": 14015,
+        "retro_residu": -5905.310546875,
+        "retro_erreur_absolue": 5905.310546875,
+        "retro_pic": true
+      }
+    }
+  }
+}
