@@ -1,0 +1,697 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo))
+(preambule.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babel-fr
+ench.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.ldf
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french3.ldf
+))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdftex
+.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def)))
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
+Include code introduced on 2026-09-12
+) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-co
+mmon.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-la
+tex.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.cod
+e.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.c
+ode.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslib
+raryfiltered.code.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg)
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-p
+dftex.def
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-c
+ommon-pdf.def)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysso
+ftpath.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyspr
+otocol.code.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.c
+ode.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.cod
+e.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.c
+ode.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.basic.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.trigonometric.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.random.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.comparison.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.base.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.round.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.misc.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.integerarithmetics.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.cod
+e.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.co
+de.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex
+)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepo
+ints.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thconstruct.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thusage.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresc
+opes.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregr
+aphicstate.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansformations.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequ
+ick.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreob
+jects.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thprocessing.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorear
+rows.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresh
+ade.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreim
+age.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreex
+ternal.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorela
+yers.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansparency.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+tterns.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerd
+f.code.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulesha
+pes.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplo
+t.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-0-65.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-1-18.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.cod
+e.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\t
+ikz.code.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+plothandlers.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulemat
+rix.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+arrows.meta.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarypositioning.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekey
+s.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.st
+y
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty)
+)) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitles
+tring.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty)))
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.st
+y))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilech
+eck.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecoun
+ter.sty)))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex
+.def)
+No file main.aux.
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base
+.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg)
+) (chapitres/garde.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd) [1{C:/Users/
+hp/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/hp/AppData/Local/
+Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./logos/institution-000.png (PNG
+ copy)> <./logos/institution-001.png (PNG copy)> <./logos/institution-002.png (
+PNG copy)> <./logos/ai-winet.pdf>]) (chapitres/resume.tex) [1{C:/Users/hp/AppDa
+ta/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/hp/AppData/Loca
+l/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
+No file main.toc.
+[2]
+No file main.lof.
+[3]
+No file main.lot.
+[4] (chapitres/01-introduction.tex
+Chapitre 1.
+
+LaTeX Warning: Reference `tab:questions' on page 1 undefined on input line 11.
+
+
+LaTeX Warning: Reference `ch:radio' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:oran' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:data' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:protocole' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:resultats' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:xai' on page 1 undefined on input line 24.
+
+
+LaTeX Warning: Reference `ch:plateforme' on page 1 undefined on input line 24.
+
+) (chapitres/02-reseaux.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter
+            {Fondements des réseaux sans fil 5G} [1]
+Chapitre 2.
+
+LaTeX Warning: Citation `core' on page 2 undefined on input line 3.
+
+
+LaTeX Warning: Citation `nr' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Reference `fig:grille' on page 2 undefined on input line 6.
+
+
+LaTeX Warning: Citation `core' on page 2 undefined on input line 25.
+
+
+LaTeX Warning: Reference `tab:rrmqos' on page 2 undefined on input line 25.
+
+) (chapitres/03-oran.tex [2{C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/enc
+/dvips/lm/lm-mathsy.enc}]
+Chapitre 3.
+
+LaTeX Warning: Citation `oran' on page 3 undefined on input line 3.
+
+
+LaTeX Warning: Citation `osc' on page 3 undefined on input line 3.
+
+
+LaTeX Warning: Citation `oran' on page 3 undefined on input line 6.
+
+
+LaTeX Warning: Citation `osc' on page 3 undefined on input line 6.
+
+
+LaTeX Warning: Reference `fig:oran' on page 3 undefined on input line 8.
+
+
+LaTeX Warning: Reference `tab:reactif' on page 3 undefined on input line 26.
+
+
+LaTeX Warning: Citation `gym' on page 3 undefined on input line 38.
+
+
+LaTeX Warning: Reference `ch:data' on page 3 undefined on input line 38.
+
+
+LaTeX Warning: Citation `kpm' on page 3 undefined on input line 38.
+
+) (chapitres/04-donnees.tex [3]
+Chapitre 4.
+
+LaTeX Warning: Citation `kpm' on page 4 undefined on input line 6.
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
+
+LaTeX Warning: Reference `tab:descr' on page 4 undefined on input line 22.
+
+(chapitres/table-descriptif.tex)
+
+LaTeX Warning: Reference `fig:prb-dist' on page 4 undefined on input line 25.
+
+
+LaTeX Warning: Reference `fig:thp-dist' on page 4 undefined on input line 25.
+
+
+LaTeX Warning: Reference `fig:boites' on page 4 undefined on input line 25.
+
+[4{C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+[5 <./figures/scientifiques/eda/04_distribution_prb.pdf> <./figures/scientifiqu
+es/eda/05_distribution_debits.pdf>]
+
+LaTeX Warning: Reference `fig:pearson' on page 6 undefined on input line 31.
+
+
+LaTeX Warning: Reference `fig:spearman' on page 6 undefined on input line 31.
+
+
+LaTeX Warning: Reference `fig:scatter' on page 6 undefined on input line 31.
+
+
+LaTeX Warning: Reference `fig:prb-temps' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Reference `fig:thp-temps' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Reference `fig:delai-temps' on page 6 undefined on input line 36
+.
+
+
+LaTeX Warning: Reference `fig:lissage' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Reference `fig:acf' on page 6 undefined on input line 36.
+
+
+LaTeX Warning: Reference `fig:q90' on page 6 undefined on input line 40.
+
+
+LaTeX Warning: Reference `ch:protocole' on page 6 undefined on input line 40.
+
+) (chapitres/05-protocole.tex [6 <./figures/scientifiques/eda/06_boites_kpi.pdf
+> <./figures/scientifiques/eda/07_correlation_pearson.pdf>] [7 <./figures/scien
+tifiques/eda/08_correlation_spearman.pdf> <./figures/scientifiques/eda/09_prb_d
+ebit_ul.pdf>] [8 <./figures/scientifiques/eda/01_prb_temps.pdf> <./figures/scie
+ntifiques/eda/02_debits_temps.pdf> <./figures/scientifiques/eda/03_delai_temps.
+pdf>] [9 <./figures/scientifiques/eda/10_moyennes_mobiles.pdf> <./figures/scien
+tifiques/eda/11_autocorrelation.pdf> <./figures/scientifiques/eda/12_forte_char
+ge_ul.pdf>]
+Chapitre 5.
+
+LaTeX Warning: Reference `fig:split' on page 10 undefined on input line 6.
+
+
+LaTeX Warning: Reference `tab:split' on page 10 undefined on input line 6.
+
+
+LaTeX Warning: Reference `fig:historique' on page 10 undefined on input line 24
+.
+
+
+LaTeX Warning: Reference `fig:redondance' on page 10 undefined on input line 27
+.
+
+
+LaTeX Warning: Reference `tab:variables' on page 10 undefined on input line 27.
+
+
+(chapitres/table-variables.tex [10 <./figures/scientifiques/feature_engineering
+/01_decoupage.pdf>]
+chapitres/table-variables.tex:29: ignored error: Infinite glue shrinkage found 
+in box being split [11 <./figures/scientifiques/feature_engineering/03_historiq
+ue.pdf> <./figures/scientifiques/feature_engineering/09_redondance.pdf>])
+
+LaTeX Warning: Reference `fig:cibles' on page 12 undefined on input line 36.
+
+
+LaTeX Warning: Reference `fig:seuils' on page 12 undefined on input line 40.
+
+
+LaTeX Warning: Reference `fig:classes' on page 12 undefined on input line 40.
+
+
+LaTeX Warning: Reference `fig:anticipation' on page 12 undefined on input line 
+40.
+
+) (chapitres/06-modeles.tex [12] [13 <./figures/scientifiques/feature_engineeri
+ng/06_formulations.pdf> <./figures/scientifiques/feature_engineering/02_seuils.
+pdf>] [14 <./figures/scientifiques/feature_engineering/04_classes.pdf> <./figur
+es/scientifiques/feature_engineering/10_anticipation.pdf>]
+Chapitre 6.
+
+LaTeX Warning: Citation `rf' on page 15 undefined on input line 13.
+
+
+LaTeX Warning: Reference `fig:arbres' on page 15 undefined on input line 13.
+
+
+LaTeX Warning: Citation `xgb' on page 15 undefined on input line 32.
+
+[15]
+
+LaTeX Warning: Reference `fig:ensembles' on page 16 undefined on input line 41.
+
+
+
+LaTeX Warning: Reference `fig:compromis' on page 16 undefined on input line 41.
+
+
+
+LaTeX Warning: Reference `tab:params' on page 16 undefined on input line 45.
+
+[16 <./figures/scientifiques/model_training/classification/05_ensembles.pdf> <.
+/figures/scientifiques/model_training/classification/04_seuil.pdf>])
+(chapitres/07-resultats.tex [17]
+Chapitre 7.
+
+LaTeX Warning: Reference `fig:cvclass' on page 18 undefined on input line 6.
+
+
+LaTeX Warning: Reference `tab:cvclass' on page 18 undefined on input line 6.
+
+
+LaTeX Warning: Reference `fig:cvreg' on page 18 undefined on input line 6.
+
+
+LaTeX Warning: Reference `tab:cvreg' on page 18 undefined on input line 6.
+
+(chapitres/table-validation.tex)
+
+LaTeX Warning: Reference `tab:testclass' on page 18 undefined on input line 12.
+
+
+
+LaTeX Warning: Reference `tab:conf' on page 18 undefined on input line 12.
+
+
+LaTeX Warning: Reference `fig:confusions' on page 18 undefined on input line 12
+.
+
+
+LaTeX Warning: Reference `fig:roc' on page 18 undefined on input line 32.
+
+[18] [19 <./figures/scientifiques/model_training/classification/01_scores.pdf> 
+<./figures/scientifiques/model_training/regression/02_erreurs.pdf>]
+
+LaTeX Warning: Reference `fig:events' on page 20 undefined on input line 35.
+
+
+LaTeX Warning: Reference `fig:alertes' on page 20 undefined on input line 35.
+
+
+LaTeX Warning: Reference `tab:testreg' on page 20 undefined on input line 40.
+
+
+LaTeX Warning: Reference `fig:serie-reg' on page 20 undefined on input line 40.
+
+
+
+LaTeX Warning: Reference `fig:err-reg' on page 20 undefined on input line 40.
+
+
+LaTeX Warning: Reference `fig:residus' on page 20 undefined on input line 40.
+
+[20 <./figures/scientifiques/final_evaluation/classification/02_confusion.pdf> 
+<./figures/scientifiques/final_evaluation/classification/03_discrimination.pdf>
+]
+
+LaTeX Warning: Reference `tab:stabilite' on page 21 undefined on input line 56.
+
+
+
+LaTeX Warning: Reference `fig:stabilite' on page 21 undefined on input line 56.
+
+
+
+LaTeX Warning: Reference `fig:synthese' on page 21 undefined on input line 56.
+
+[21 <./figures/scientifiques/final_evaluation/classification/04_evenements.pdf>
+ <./figures/scientifiques/final_evaluation/classification/05_chronologie.pdf>]
+[22 <./figures/scientifiques/final_evaluation/regression/01_series.pdf> <./figu
+res/scientifiques/final_evaluation/regression/02_erreurs.pdf> <./figures/scient
+ifiques/final_evaluation/regression/03_residus.pdf>])
+(chapitres/08-treeshap.tex [23 <./figures/scientifiques/final_evaluation/summar
+y/01_validation_test.pdf> <./figures/scientifiques/final_evaluation/summary/02_
+synthese.pdf>]
+Chapitre 8.
+
+LaTeX Warning: Citation `shap' on page 24 undefined on input line 6.
+
+
+LaTeX Warning: Citation `tree' on page 24 undefined on input line 6.
+
+
+LaTeX Warning: Citation `xgbapi' on page 24 undefined on input line 11.
+
+
+LaTeX Warning: Reference `tab:add' on page 24 undefined on input line 11.
+
+
+LaTeX Warning: Reference `fig:glob-class' on page 24 undefined on input line 22
+.
+
+
+LaTeX Warning: Reference `fig:glob-reg' on page 24 undefined on input line 22.
+
+
+LaTeX Warning: Reference `fig:shap-rangs' on page 24 undefined on input line 22
+.
+
+
+LaTeX Warning: Reference `fig:shap-signe' on page 24 undefined on input line 27
+.
+
+
+LaTeX Warning: Reference `fig:shap-bons' on page 24 undefined on input line 31.
+
+
+
+LaTeX Warning: Reference `fig:shap-erreurs' on page 24 undefined on input line 
+31.
+
+[24] [25 <./figures/scientifiques/explainability/classification/01_importance.p
+df> <./figures/scientifiques/explainability/regression/01_importance.pdf>]
+
+LaTeX Warning: Reference `fig:shap-reg' on page 26 undefined on input line 35.
+
+) (chapitres/09-decision.tex [26 <./figures/scientifiques/explainability/summar
+y/01_comparaison.pdf> <./figures/scientifiques/explainability/classification/02
+_distribution.pdf>] [27 <./figures/scientifiques/explainability/classification/
+03_decisions.pdf> <./figures/scientifiques/explainability/classification/04_err
+eurs.pdf> <./figures/scientifiques/explainability/regression/02_cas_regression.
+pdf>]
+Chapitre 9.
+
+LaTeX Warning: Reference `fig:moteur' on page 28 undefined on input line 3.
+
+
+LaTeX Warning: Reference `tab:politique' on page 28 undefined on input line 7.
+
+
+LaTeX Warning: Reference `fig:priorites' on page 28 undefined on input line 7.
+
+[28 <./figures/scientifiques/decision_engine/01_architecture.pdf>]
+
+LaTeX Warning: Reference `fig:chronodec' on page 29 undefined on input line 26.
+
+
+
+LaTeX Warning: Reference `fig:etats' on page 29 undefined on input line 26.
+
+) (chapitres/10-plateforme.tex [29 <./figures/scientifiques/decision_engine/02_
+politique.pdf> <./figures/scientifiques/decision_engine/03_chronologie.pdf> <./
+figures/scientifiques/decision_engine/04_repartition.pdf>]
+Chapitre 10.
+
+LaTeX Warning: Reference `tab:logiciel' on page 30 undefined on input line 7.
+
+[30]
+
+LaTeX Warning: Reference `fig:appoverview' on page 31 undefined on input line 3
+2.
+
+
+LaTeX Warning: Reference `fig:appanalytics' on page 31 undefined on input line 
+36.
+
+
+LaTeX Warning: Reference `fig:appresult' on page 31 undefined on input line 40.
+
+
+
+LaTeX Warning: Reference `fig:appreg' on page 31 undefined on input line 43.
+
+
+LaTeX Warning: Reference `ch:resultats' on page 31 undefined on input line 44.
+
+[31 <./figures/application/overview-1920x1080.png (PNG copy)>] [32 <./figures/a
+pplication/analytics-1920x1080.png (PNG copy)> <./figures/application/results-c
+lassification-1920x1080.png (PNG copy)> <./figures/application/results-regressi
+on-1920x1080.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:app969' on page 33 undefined on input line 51.
+
+
+LaTeX Warning: Reference `fig:appshap' on page 33 undefined on input line 55.
+
+
+LaTeX Warning: Reference `fig:chainerrm' on page 33 undefined on input line 58.
+
+
+
+LaTeX Warning: Reference `tab:cas-app' on page 33 undefined on input line 74.
+
+
+LaTeX Warning: Reference `fig:app973' on page 33 undefined on input line 88.
+
+[33 <./figures/application/replay-969-1920x1080.png (PNG copy)>] [34 <./figures
+/application/treeshap-969-1920x1080.png (PNG copy)>]
+
+LaTeX Warning: Reference `fig:etats' on page 35 undefined on input line 96.
+
+
+LaTeX Warning: Reference `ch:decision' on page 35 undefined on input line 96.
+
+
+LaTeX Warning: Reference `ch:discussion' on page 35 undefined on input line 99.
+
+
+) (chapitres/11-discussion.tex [35 <./figures/application/replay-973-1920x1080.
+png (PNG copy)>]
+Chapitre 11.
+
+LaTeX Warning: Reference `tab:trl' on page 36 undefined on input line 8.
+
+
+LaTeX Warning: Citation `trl' on page 36 undefined on input line 8.
+
+) (chapitres/12-conclusion.tex [36]
+Chapitre 12.
+) (bibliographie.tex) (chapitres/annexe.tex [37]
+Annexe A.
+
+LaTeX Warning: Reference `tab:repro' on page 38 undefined on input line 3.
+
+) [38] (main.aux)
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `main.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+ )
+(see the transcript file for additional information)<C:/Users/hp/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/hp/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/hp/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/hp/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/hp/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmmi8.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/lm/lmmib10.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/lm/lmr10.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmr12.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmr6.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmr7.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr
+8.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.p
+fb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb>
+<C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:
+/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/
+Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Use
+rs/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/h
+p/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (43 pages, 3659678 bytes).
+Transcript written on main.log.

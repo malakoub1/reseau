@@ -1,0 +1,30 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+\markboth{Résumé}{}
+
+AI-WiNet étudie deux usages de l’apprentissage automatique pour la supervision radio 5G. Le premier consiste à anticiper un épisode de forte utilisation relative des ressources montantes dans les cinq relevés suivants. Le second estime la valeur de ces ressources au cinquième relevé. L’étude repose sur 1\,138 mesures OAI-KPM d’un seul équipement utilisateur. La séparation chronologique de l’entraînement, de la validation et du test est accompagnée d’une purge des origines dont la cible traverse une frontière.
+
+Sur le test réservé, le classifieur XGBoost atteint un F1 de \num{0.857} et anticipe 21 des 23 épisodes éligibles, contre 8 pour la tendance récente. Le régresseur réduit de \qty{55.9}{\percent} l’erreur absolue moyenne de la persistance. Les contributions TreeSHAP contextualisent les sorties des modèles. Un moteur de décision transforme les prédictions en états opérationnels et recommandations d’inspection. L’interface Streamlit organise le prototype en quatre vues, \emph{Overview}, \emph{Network Analytics}, \emph{Live Intelligence} et \emph{Results}. Le rejeu dévoile les observations dans l’ordre temporel et restitue les décisions à partir de l’information disponible à chaque origine.
+
+Ces résultats concernent la prédiction sur une trace historique courte. La qualification de congestion physique et l’effet d’une intervention sur la qualité de service nécessitent des mesures de capacité et un protocole expérimental distinct.
+
+\noindent\textbf{Mots-clés}\enspace 5G, RRM, QoS, PRB, O-RAN, XGBoost, TreeSHAP, séries temporelles.
+
+\section*{Acronymes}
+\begin{center}\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\entete Acronyme & Signification \\
+\midrule
+UE & Équipement utilisateur (\emph{User Equipment}) \\
+RAN & Réseau d’accès radio (\emph{Radio Access Network}) \\
+UL / DL & Lien montant / lien descendant \\
+PRB & Bloc physique de ressources (\emph{Physical Resource Block}) \\
+RRM & Gestion des ressources radio (\emph{Radio Resource Management}) \\
+QoS & Qualité de service (\emph{Quality of Service}) \\
+KPM & Mesure de performance (\emph{Key Performance Measurement}) \\
+RIC & Contrôleur intelligent du réseau d’accès radio \\
+RLC / PDCP & \emph{Radio Link Control} / \emph{Packet Data Convergence Protocol} \\
+MAE / RMSE & Erreur absolue moyenne / racine de l’erreur quadratique moyenne \\
+SHAP & \emph{SHapley Additive exPlanations} \\
+\bottomrule
+\end{tabularx}\end{center}

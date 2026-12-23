@@ -1,0 +1,34 @@
+\chapter{Fondements des réseaux sans fil 5G}
+\label{ch:radio}
+Le réseau d’accès relie l’équipement utilisateur (UE) au cœur 5G par une station de base gNB. Le lien montant transporte les données du terminal vers le réseau et le lien descendant suit le sens inverse. Le cœur gère notamment les sessions et l’acheminement du trafic. Ces fonctions permettent de situer un compteur mesuré au niveau radio dans la chaîne de service~\cite{core}.
+
+\section{Interface radio et grille temps–fréquence}
+La transmission NR repose notamment sur l’OFDM. L’espacement des sous-porteuses suit la numérologie $\Delta f = 15\times 2^\mu$ kHz. Un bloc de ressources regroupe douze sous-porteuses consécutives, soit $12\Delta f$ en fréquence. La dimension temporelle de l’allocation dépend des symboles et de l’ordonnancement~\cite{nr}. La figure~\ref{fig:grille} sépare ces deux dimensions. La périodicité du rapport KPM intervient dans l’interprétation d’un compteur agrégé de PRB.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.53cm,y=0.35cm]
+\fill[tableau] (0,0) rectangle (13,6);
+\fill[indigo!30] (2,2) rectangle (6,5);
+\fill[indigo!12] (8,2) rectangle (11,5);
+\draw[step=1,ligne] (0,0) grid (13,6);
+\draw[flux] (0,0)--(13.8,0) node[below,font=\small]{Temps};
+\draw[flux] (0,0)--(0,6.7) node[above,font=\small]{Fréquence};
+\node[font=\small] at (4,3.5) {Allocation A};
+\node[font=\small] at (9.5,3.5) {Allocation B};
+\end{tikzpicture}
+\caption{Grille NR et positions relatives de deux allocations. Schéma pédagogique hors échelle.}\label{fig:grille}
+\end{figure}
+
+\section{RRM et indicateurs de QoS}
+Le RRM couvre l’allocation de PRB, l’ordonnancement des utilisateurs et la gestion de la puissance. L’ordonnanceur arbitre entre qualité radio, priorités, trafic en attente et ressources disponibles. Un historique de charge peut aider à anticiper une inspection. Une augmentation de PRB accompagnée d’un débit plus élevé peut également traduire une allocation adaptée à la demande présente.
+
+La QoS caractérise le service rendu, notamment par le débit, la latence, la fiabilité et la variabilité du délai. Les flux 5G peuvent être associés à des caractéristiques de service telles que le 5QI~\cite{core}. Le tableau~\ref{tab:rrmqos} précise les variables utilisables dans l’expérience. Le délai RLC DL renseigne une couche et une direction définies. Une analyse de la gigue, des pertes ou du délai de bout en bout demanderait des données supplémentaires.
+
+\begin{table}[htbp]\centering
+\caption{Notions du module et périmètre des observations}\label{tab:rrmqos}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\entete Notion & Mesures employées & Informations complémentaires nécessaires \\\midrule
+RRM & PRB UL et DL et historique causal & Capacité, ordonnancement et contraintes multi-UE \\
+QoS & Débits UL/DL et délai RLC DL & Exigence de service, latence bout en bout, gigue et pertes \\
+Trafic & Volumes PDCP UL/DL & Demande non satisfaite et état des files \\
+\bottomrule\end{tabularx}\end{table}

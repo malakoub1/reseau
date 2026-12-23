@@ -1,0 +1,62 @@
+\babel@toc {french}{}\relax 
+\contentsline {chapter}{Résumé}{i}{chapter*.1}%
+\contentsline {chapter}{\numberline {1}Introduction générale}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Problématique et périmètre}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objectifs et contributions}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Organisation du rapport}{1}{section.1.3}%
+\contentsline {chapter}{\numberline {2}Fondements des réseaux sans fil 5G}{2}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Interface radio et grille temps–fréquence}{2}{section.2.1}%
+\contentsline {section}{\numberline {2.2}RRM et indicateurs de QoS}{2}{section.2.2}%
+\contentsline {chapter}{\numberline {3}Architectures intelligentes et état de l’art}{3}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Réseau d’accès ouvert et boucles de contrôle}{3}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Gestion réactive et supervision prédictive}{3}{section.3.2}%
+\contentsline {chapter}{\numberline {4}Données et analyse exploratoire}{4}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Provenance, horloge et qualité des mesures}{4}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Distribution et dispersion des KPI}{4}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Dépendances et dynamique temporelle}{6}{section.4.3}%
+\contentsline {chapter}{\numberline {5}Formulation mathématique et construction des variables}{10}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Découpage et règle de purge}{10}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Historique causal et dictionnaire des variables}{10}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Cibles de classification et de régression}{12}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Choix du seuil et de l’horizon}{12}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Contrôles d’absence de fuite}{12}{section.5.5}%
+\contentsline {chapter}{\numberline {6}Modèles d’apprentissage et sélection}{15}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Références de prévision}{15}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Modèles linéaires et arbres}{15}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Gradient boosting et XGBoost}{15}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Sélection temporelle et configuration verrouillée}{16}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Mesures de performance}{17}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Résultats expérimentaux}{18}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Comparaison sur la validation}{18}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Classification sur le test réservé}{18}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Régression à cinq relevés}{20}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Stabilité et portée}{21}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Intelligence artificielle explicable}{24}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Valeurs de Shapley et convention TreeSHAP}{24}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Importance globale et contributions signées}{24}{section.8.2}%
+\contentsline {section}{\numberline {8.3}Cas locaux et lecture radio}{24}{section.8.3}%
+\contentsline {chapter}{\numberline {9}Moteur d’aide à la décision}{28}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Priorités et recommandations}{28}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Incidents et évaluation rétrospective}{29}{section.9.2}%
+\contentsline {chapter}{\numberline {10}Conception et réalisation de la plateforme AI-WiNet}{30}{chapter.10}%
+\contentsline {section}{\numberline {10.1}Objectifs et principes de conception}{30}{section.10.1}%
+\contentsline {section}{\numberline {10.2}Architecture logicielle de la plateforme}{30}{section.10.2}%
+\contentsline {section}{\numberline {10.3}Technologies et environnement}{30}{section.10.3}%
+\contentsline {section}{\numberline {10.4}Conception de l’interface utilisateur}{31}{section.10.4}%
+\contentsline {section}{\numberline {10.5}Accueil, exploration et résultats expérimentaux}{31}{section.10.5}%
+\contentsline {subsection}{\numberline {10.5.1}Overview}{31}{subsection.10.5.1}%
+\contentsline {subsection}{\numberline {10.5.2}Network Analytics}{31}{subsection.10.5.2}%
+\contentsline {subsection}{\numberline {10.5.3}Results}{31}{subsection.10.5.3}%
+\contentsline {section}{\numberline {10.6}Supervision prédictive et mécanisme de replay}{33}{section.10.6}%
+\contentsline {section}{\numberline {10.7}Explicabilité et aide à la décision}{33}{section.10.7}%
+\contentsline {section}{\numberline {10.8}Scénarios expérimentaux et études de cas}{33}{section.10.8}%
+\contentsline {section}{\numberline {10.9}Validation fonctionnelle et tests}{35}{section.10.9}%
+\contentsline {section}{\numberline {10.10}Limites et perspectives d’intégration}{35}{section.10.10}%
+\contentsline {chapter}{\numberline {11}Discussion et perspectives}{36}{chapter.11}%
+\contentsline {section}{\numberline {11.1}Portée des gains et maturité technique}{36}{section.11.1}%
+\contentsline {section}{\numberline {11.2}Perspectives expérimentales}{36}{section.11.2}%
+\contentsline {chapter}{\numberline {12}Conclusion générale}{37}{chapter.12}%
+\contentsline {chapter}{Références}{37}{section*.76}%
+\contentsline {chapter}{\numberline {A}Reproductibilité et ressources}{38}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Lancement et tests}{38}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Compilation du rapport}{38}{section.A.2}%

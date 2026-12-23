@@ -1,0 +1,28 @@
+\chapter{Moteur d’aide à la décision}
+\label{ch:decision}
+Le moteur applique une politique explicite à l’observation et aux deux sorties prédictives. La politique \code{AI-WiNet-1.0} et ses seuils sont enregistrés dans \code{models/decision_policy.json}. La figure~\ref{fig:moteur} relie la validation des entrées, les modèles, les explications et le journal.
+\science[.83]{decision_engine/01_architecture}{fig:moteur}{Architecture du moteur d’aide à la décision et journalisation de ses sorties.}
+
+\section{Priorités et recommandations}
+Le tableau~\ref{tab:politique} donne l’ordre des contrôles. Le moteur valide le préfixe temporel, la cadence, l’UE, les variables et les sorties requises. Lorsque $u_t\ge\tau$, le classifieur est hors de sa population d’inférence et la prévision de régression reste disponible si ses entrées sont valides. Lorsque $u_t<\tau$, le score permet de distinguer alerte et vigilance. La figure~\ref{fig:priorites} présente la priorité des états.
+
+\begin{table}[htbp]\centering
+\caption{Politique de décision et inspection principale}\label{tab:politique}
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}YY@{}}\toprule
+\entete État & Condition, par priorité & Recommandation principale \\\midrule
+Indisponible & Entrées ou sorties requises invalides & Vérifier la collecte et les modèles \\
+Forte utilisation & $u_t\ge 8\,005$ & Examiner les ressources effectivement disponibles \\
+Alerte préventive & $u_t<8\,005$ et $p_t\ge0{,}40$ & Inspecter les ressources radio UL \\
+Vigilance & Score sous le seuil et $\hat z_t\ge8\,005$ & Renforcer temporairement la surveillance \\
+Surveillance normale & Cas valide restant & Maintenir la surveillance habituelle \\
+\bottomrule\end{tabularx}\end{table}
+\science[.63]{decision_engine/02_politique}{fig:priorites}{Ordre d’application des règles et traitement de l’état indisponible.}
+
+Les recommandations nomment une piste d’inspection associée à l’état. Selon les contributions disponibles, le moteur peut ajouter une proposition liée à une variable et au sens de sa contribution. Une recommandation décrit un contrôle possible des ressources, du trafic ou des KPI de QoS. Une action réseau dépendrait d’un opérateur, des autorisations et des conditions de service.
+
+\section{Incidents et évaluation rétrospective}
+Un incident opérationnel regroupe les alertes préventives à des rangs bruts consécutifs. Le moteur notifie à l’ouverture. Le journal distingue le dernier rang d’alerte du rang déclenchant la clôture lors d’un changement d’état ou d’un saut. Les incidents de fausse alerte sont calculés à partir des faux positifs contigus après observation des cibles.
+
+La chronologie de la figure~\ref{fig:chronodec} couvre les 171 décisions des rangs 967–1137. Les cinq dernières prévisions ont une cible hors trace. L’évaluation rétrospective attend la fenêtre complète. La figure~\ref{fig:etats} détaille les états et le nombre de notifications à l’ouverture des incidents.
+\science[.74]{decision_engine/03_chronologie}{fig:chronodec}{Chronologie causale des observations, prévisions et états pendant le replay.}
+\science[.66]{decision_engine/04_repartition}{fig:etats}{Répartition des états et des notifications sur le bloc du replay.}

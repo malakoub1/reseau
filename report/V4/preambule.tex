@@ -1,0 +1,102 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=26mm,right=24mm,top=23mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array,booktabs,tabularx,longtable,siunitx}
+\usepackage{caption,fancyhdr,placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[final]{hyperref}
+
+\definecolor{nuit}{HTML}{17233C}
+\definecolor{indigo}{HTML}{3E419B}
+\definecolor{texte}{HTML}{20232A}
+\definecolor{ligne}{HTML}{DCE1EB}
+\definecolor{tableau}{HTML}{F1F3F8}
+\hypersetup{colorlinks=true,linkcolor=indigo,citecolor=indigo,urlcolor=indigo,
+  bookmarksnumbered=true,pdftitle={Intelligence artificielle et réseaux sans fil — AI-WiNet},
+  pdfauthor={Malak Oubaha, Ayman Ouarrak, Nadia Bel mahjoub, Fatima zahrae El kostit},
+  pdflang={fr-MA}}
+\urlstyle{same}
+\color{texte}
+\linespread{1.055}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{0.89}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.70}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\captionsetup{font=small,labelfont={bf,color=nuit},skip=7pt}
+\captionsetup[table]{position=top}
+\sisetup{locale=FR,group-minimum-digits=4,detect-weight=true,table-number-alignment=center}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\entete}{\rowcolor{tableau}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\sourceunit}{unité source}
+
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{indigo}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\sffamily\color{nuit}AI-WiNet}
+\fancyfoot[L]{\small\sffamily Réseaux émergents sans fil}
+\fancyfoot[C]{\small\sffamily\thepage}
+\fancyfoot[R]{\small\sffamily 2026–2027}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhead[L]{}\fancyhead[R]{\small\sffamily\color{nuit}AI-WiNet}}
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\enspace #1}{}}
+
+\makeatletter
+\renewcommand\@makechapterhead[1]{%
+  \vspace*{8pt}%
+  {\parindent\z@\raggedright\normalfont
+    \ifnum\c@secnumdepth>\m@ne
+      {\Large\sffamily\bfseries\color{indigo}\thechapter}\par\nobreak\vskip 5pt
+    \fi
+    \interlinepenalty\@M
+    {\huge\sffamily\bfseries\color{nuit}#1}\par\nobreak\vskip 17pt}}
+\renewcommand\@makeschapterhead[1]{%
+  \vspace*{8pt}{\parindent\z@\raggedright\normalfont
+    \interlinepenalty\@M {\huge\sffamily\bfseries\color{nuit}#1}\par\nobreak\vskip 16pt}}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.5ex minus -.2ex}{.8ex plus .2ex}{\large\sffamily\bfseries\color{nuit}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.3ex minus -.2ex}{.55ex plus .1ex}{\normalsize\sffamily\bfseries\color{indigo}}}
+\makeatother
+
+\newcommand{\science}[4][.91]{%
+ \begin{figure}[htbp]\centering
+  \includegraphics[width=#1\linewidth,height=.46\textheight,keepaspectratio]{figures/scientifiques/#2.pdf}
+  \caption{#4}\label{#3}
+ \end{figure}}
+\newcommand{\appshot}[4]{%
+ \begin{figure}[htbp]\centering
+  \setlength{\fboxsep}{0pt}\colorlet{cadre}{ligne}
+  \fcolorbox{cadre}{white}{\includegraphics[width=.987\linewidth,trim=0 310 0 0,clip]{figures/application/#1-1920x1080.png}}
+  \caption{#3}\label{#2}\smallskip
+  \begin{minipage}{.96\linewidth}\small #4\end{minipage}
+ \end{figure}}
+\newcommand{\appdetail}[5]{%
+ \begin{figure}[htbp]\centering
+  \setlength{\fboxsep}{0pt}
+  \fcolorbox{ligne}{white}{\includegraphics[width=.86\linewidth,trim=#2,clip]{figures/application/#1-1920x1080.png}}
+  \caption{#4}\label{#3}\smallskip
+  \begin{minipage}{.86\linewidth}\small #5\end{minipage}
+ \end{figure}}
+\tikzset{bloc/.style={draw=ligne,fill=tableau,rounded corners=2pt,align=center,inner sep=5pt,font=\small\sffamily,text=nuit},
+ flux/.style={-{Stealth[length=2mm]},thick,draw=indigo}}

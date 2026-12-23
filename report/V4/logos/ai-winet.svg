@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="151" height="36" viewBox="0 0 151 36" role="img" aria-labelledby="title">
+  <title id="title">AI-WiNet</title>
+  <rect width="36" height="36" rx="9.5" fill="#5b5bd6"/>
+  <path d="m7.5 12 4.7 12.25L17 16l4.3 4.9 3.4-6.25" fill="none" stroke="#fff" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="28" cy="9.25" r="2.3" fill="#c6e3ff"/>
+  <g transform="translate(45 8.75)" fill="none" stroke="#171717" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1.7 17.5 7.8 1.5l6.1 16m-10.15-5.4h8.1M19 1.5v16M24.3 10.4h5.3"/>
+    <path d="m34.7 1.5 4.25 16L43.7 7l4.75 10.5 4.25-16M57.65 7.15V17.5"/>
+    <path d="M64 17.5v-16l10.65 16v-16m6.1 11.35h9.6v-.7c0-2.97-1.9-5.2-4.63-5.2-2.86 0-5.05 2.27-5.05 5.45 0 3.17 2.13 5.4 5.27 5.4 1.6 0 2.91-.55 3.92-1.57m6.82-12.45v10.5c0 2.2 1.04 3.42 2.9 3.42.68 0 1.37-.16 1.89-.45m-7.12-10.1h7.06"/>
+    <circle cx="57.65" cy="2.9" r="1.28" fill="#171717" stroke="none"/>
+  </g>
+</svg>

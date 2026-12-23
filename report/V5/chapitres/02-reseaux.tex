@@ -1,0 +1,56 @@
+\chapter{Fondements des réseaux sans fil 5G}
+\label{ch:radio}
+Le réseau d’accès relie l’équipement utilisateur (UE) au cœur 5G par une station de base gNB. Le lien montant transporte les données du terminal vers le réseau et le lien descendant suit le sens inverse. Le cœur gère notamment les sessions et l’acheminement du trafic. Ces fonctions permettent de situer un compteur mesuré au niveau radio dans la chaîne de service~\cite{core}.
+
+\section{Interface radio et grille temps–fréquence}
+La transmission NR repose notamment sur l’OFDM. L’espacement des sous-porteuses suit la numérologie $\Delta f = 15\times 2^\mu$ kHz. Un bloc de ressources regroupe douze sous-porteuses consécutives, soit $12\Delta f$ en fréquence. La dimension temporelle de l’allocation dépend des symboles et de l’ordonnancement~\cite{nr}. La figure~\ref{fig:grille} sépare ces deux dimensions. La périodicité du rapport KPM intervient dans l’interprétation d’un compteur agrégé de PRB.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.53cm,y=0.35cm]
+\fill[tableau] (0,0) rectangle (13,6);
+\fill[indigo!30] (2,2) rectangle (6,5);
+\fill[indigo!12] (8,2) rectangle (11,5);
+\draw[step=1,ligne] (0,0) grid (13,6);
+\draw[flux] (0,0)--(13.8,0) node[below,font=\small]{Temps};
+\draw[flux] (0,0)--(0,6.7) node[above,font=\small]{Fréquence};
+\node[font=\small] at (4,3.5) {Allocation A};
+\node[font=\small] at (9.5,3.5) {Allocation B};
+\end{tikzpicture}
+\caption{Grille NR et positions relatives de deux allocations. Schéma pédagogique hors échelle.}\label{fig:grille}
+\end{figure}
+
+\section{Gestion des ressources radio (RRM)}
+Le RRM regroupe les mécanismes qui répartissent les ressources radio sous des contraintes de spectre, de puissance et de service. Au niveau du gNB, l’ordonnanceur décide pour chaque transmission quels UE servir et sur quelles ressources temps–fréquence. Une allocation tient compte de l’état du canal, du trafic en attente et des priorités des flux. En montée, le terminal peut signaler le volume en attente et la marge de puissance disponible. Le gNB exploite ces indications pour attribuer des ressources compatibles avec les capacités du terminal. Le contrôle de puissance influe sur la qualité de réception et les interférences entre transmissions~\cite{ngran}.
+
+La capacité utile dépend du nombre de ressources disponibles, de la configuration du lien et des conditions radio. Ainsi, une même quantité de PRB peut transporter des volumes différents. Lorsque la demande augmente, l’ordonnanceur peut attribuer davantage de ressources et maintenir le service si la capacité restante le permet. Si la demande soutenue dépasse ce que le lien peut servir, les files peuvent s’allonger. La latence et les pertes risquent alors d’augmenter. L’interprétation d’un compteur agrégé demande donc le contexte de la capacité et du service.
+
+\section{Qualité de service (QoS)}
+La QoS rapporte le service obtenu aux exigences du flux. Le débit mesure la quantité de données transférée par unité de temps. La latence désigne le temps de transfert pour un périmètre donné et la gigue sa variation entre paquets. Le taux de perte rapporte les paquets perdus aux paquets envoyés. La fiabilité s’apprécie aussi par la capacité à livrer les paquets selon les conditions de délai du service. Un débit élevé peut coexister avec une latence variable lorsque le trafic arrive par rafales.
+
+Le 5QI est un identifiant des caractéristiques de traitement d’un flux QoS dans le système 5G. Il renvoie notamment à un type de ressource, un niveau de priorité, un budget de délai et un taux d’erreur de paquet. Ces paramètres aident à traduire les exigences du service en règles de traitement et d’ordonnancement~\cite{core,ngran}. Dans cette expérience, le délai RLC DL renseigne une couche et une direction. La gigue, les pertes et le délai de bout en bout nécessiteraient des mesures supplémentaires. Le tableau~\ref{tab:rrmqos} délimite les observations disponibles.
+
+\begin{table}[htbp]\centering
+\caption{Notions du module et périmètre des observations}\label{tab:rrmqos}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\entete Notion & Mesures employées & Informations complémentaires nécessaires \\\midrule
+RRM & PRB UL et DL et historique causal & Capacité, ordonnancement et contraintes multi-UE \\
+QoS & Débits UL/DL et délai RLC DL & Exigence de service, latence bout en bout, gigue et pertes \\
+Trafic & Volumes PDCP UL/DL & Demande non satisfaite et état des files \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Articulation entre RRM, QoS et intelligence artificielle}
+Les KPM renseignent l’usage observé des ressources et certains aspects du service. Les sorties de prévision ajoutent une information sur l’évolution possible de la charge. Une alerte peut conduire un ingénieur à examiner les files, la capacité restante ou le profil de trafic, puis à décider si une intervention est justifiée. L’effet d’un changement d’ordonnancement sur la QoS dépendrait des flux, du canal et de la charge des autres utilisateurs. La figure~\ref{fig:rrm-qos} situe les opérations vérifiées et les étapes à instrumenter.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 6mm,every node/.append style={text width=39mm,minimum height=11mm}]
+\node[bloc,fill=white] (a) {Demande de trafic};
+\node[bloc,fill=white,right=of a] (b) {Utilisation des PRB};
+\node[bloc,right=of b] (c) {Surveillance KPM\\en rejeu};
+\node[bloc,below=of c] (d) {Prévisions XGBoost};
+\node[bloc,left=of d] (e) {Aide à la décision RRM\\par recommandation};
+\node[bloc,dashed,fill=white,left=of e] (f) {Intervention éventuelle\\et effet QoS à évaluer};
+\draw[flux] (a)--(b); \draw[flux] (b)--(c); \draw[flux] (c)--(d);
+\draw[flux] (d)--(e); \draw[flux,dashed] (e)--(f);
+\end{tikzpicture}
+\caption{Demande, ressources et service. Les blocs teintés sont implémentés dans AI-WiNet. Le bloc en pointillés relève d’une évaluation future.}\label{fig:rrm-qos}
+\end{figure}

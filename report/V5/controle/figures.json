@@ -1,0 +1,29 @@
+{
+  "sources_examinees": 53,
+  "figures_localisees": 23,
+  "fichiers_svg": [
+    "decision_engine/03_chronologie.svg",
+    "decision_engine/04_repartition.svg",
+    "eda/07_correlation_pearson.svg",
+    "eda/08_correlation_spearman.svg",
+    "eda/10_moyennes_mobiles.svg",
+    "eda/11_autocorrelation.svg",
+    "explainability/classification/01_importance.svg",
+    "explainability/classification/02_distribution.svg",
+    "explainability/classification/03_decisions.svg",
+    "explainability/classification/04_erreurs.svg",
+    "explainability/summary/01_comparaison.svg",
+    "feature_engineering/02_seuils.svg",
+    "feature_engineering/07_baselines.svg",
+    "feature_engineering/09_redondance.svg",
+    "final_evaluation/classification/01_scores.svg",
+    "final_evaluation/classification/03_discrimination.svg",
+    "final_evaluation/summary/01_validation_test.svg",
+    "final_evaluation/summary/02_synthese.svg",
+    "model_training/classification/01_scores.svg",
+    "model_training/classification/02_confusions.svg",
+    "model_training/classification/03_probabilites.svg",
+    "model_training/classification/04_seuil.svg",
+    "model_training/classification/05_ensembles.svg"
+  ]
+}

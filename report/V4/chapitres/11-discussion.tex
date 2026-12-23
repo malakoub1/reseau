@@ -1,0 +1,20 @@
+\chapter{Discussion et perspectives}
+\label{ch:discussion}
+L’apprentissage supervisé améliore les références principales dans le cadre étudié. Cette amélioration doit se lire avec la durée de la trace, l’unicité de l’UE, la dépendance temporelle et l’incertitude sur les unités. Un test chronologique interne à une trace renseigne la stabilité dans cette trace. Un test indépendant multi-UE est nécessaire pour évaluer la généralisation. L’avance médiane de trois secondes renseigne les épisodes anticipés. Le temps d’inférence ne couvre qu’une partie de la chaîne qui va du relevé à l’inspection humaine, puis à une éventuelle action réseau.
+
+\section{Portée des gains et maturité technique}
+Les faux positifs sollicitent l’attention d’un opérateur. Les faux négatifs peuvent faire manquer une inspection. Les réglages devraient tenir compte de ces coûts et de la capacité à examiner les alertes. La sous-estimation des pics en régression motive un contrôle spécifique lorsque la charge se rapproche des hauts niveaux. TreeSHAP aide à examiner les entrées mobilisées et suggère des diagnostics, qui demandent ensuite des observations réseau pour attribuer une cause.
+
+Le tableau~\ref{tab:trl} distingue faisabilité, intégration et évaluation représentative. La maturité proche du niveau 4 de la NASA est proposée à titre indicatif, à partir de l’intégration logicielle vérifiée sur trace de laboratoire~\cite{trl}. L’évaluation d’un composant dans un réseau représentatif demanderait une chaîne de mesure, de décision et d’action instrumentée.
+
+\begin{table}[htbp]\centering
+\caption{Lecture indicative de la maturité technologique du prototype}\label{tab:trl}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\entete Niveau & Éléments observés & Condition d’un niveau supérieur \\\midrule
+TRL 2–3 & Concept, références et validation de la prédiction & Intégrer les composants dans un prototype \\
+TRL 4, indicatif & Prototype intégré et vérifié localement sur trace & Évaluer une chaîne d’acquisition et d’intervention \\
+TRL 5 et au-delà & Évaluation à conduire & Banc représentatif, multi-UE et actions contrôlées \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Perspectives expérimentales}
+Un protocole d’intervention devrait réunir des configurations de charge variées, des mesures de capacité et des indicateurs de service dont la définition est vérifiée. La congestion pourrait être identifiée à partir de demande non satisfaite, de files, de pertes ou de délai de service. Une comparaison entre politique réactive et politique prédictive, à conditions égales, permettrait de mesurer le coût des fausses alertes, la stabilité des interventions et les effets sur la QoS. Des traces indépendantes seraient également nécessaires pour étudier la calibration, vérifier la robustesse aux variations de charge et quantifier la sous-estimation des pics.

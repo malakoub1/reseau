@@ -1,0 +1,209 @@
+{
+  "1920x1080": {
+    "identity": {
+      "logo_alt": "AI-WiNet",
+      "logo_source": [
+        151,
+        36
+      ],
+      "overview_mark": [
+        36,
+        36
+      ],
+      "favicon": [
+        91,
+        91,
+        214,
+        255
+      ],
+      "active_background": "rgb(237, 238, 255)",
+      "action_background": "rgb(91, 91, 214)"
+    },
+    "replay": {
+      "969": {
+        "rank": 969,
+        "count": 3,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 969,
+        "observed": 7290,
+        "target": 974,
+        "forecast": 6832.01318359375,
+        "mode": "markers",
+        "score": "0,943",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "972": {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 972,
+        "observed": 7121,
+        "target": 977,
+        "forecast": 8217.3935546875,
+        "mode": "markers",
+        "score": "0,926",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "973": {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "lastHistory": 973,
+        "observed": 10582,
+        "target": 978,
+        "forecast": 3748.45458984375,
+        "mode": "markers",
+        "score": "Non applicable",
+        "advice": "Examiner les ressources radio effectivement disponibles."
+      },
+      "974": {
+        "rank": 974,
+        "count": 8,
+        "state": "SURVEILLANCE NORMALE",
+        "lastHistory": 974,
+        "observed": 7078,
+        "target": 979,
+        "forecast": 3785.73291015625,
+        "mode": "markers",
+        "score": "0,363",
+        "advice": "Maintenir la surveillance habituelle."
+      },
+      "1006": {
+        "rank": 1006,
+        "count": 40,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 1006,
+        "observed": 6400,
+        "target": 1011,
+        "forecast": 7621.05810546875,
+        "mode": "markers",
+        "score": "0,963",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "1083": {
+        "rank": 1083,
+        "count": 117,
+        "state": "VIGILANCE",
+        "lastHistory": 1083,
+        "observed": 3758,
+        "target": 1088,
+        "forecast": 9770.298828125,
+        "mode": "markers",
+        "score": "0,253",
+        "advice": "Renforcer temporairement la surveillance."
+      }
+    },
+    "rang_capture_en_lecture": 969,
+    "replay_viewport": {
+      ".ai-live-controls": 179,
+      ".ai-progress": 205,
+      ".ai-metrics": 320,
+      "[data-ai-plot]": 647,
+      ".ai-advice-primary": 401
+    }
+  },
+  "1366x768": {
+    "identity": {
+      "logo_alt": "AI-WiNet",
+      "logo_source": [
+        151,
+        36
+      ],
+      "overview_mark": [
+        36,
+        36
+      ],
+      "favicon": [
+        91,
+        91,
+        214,
+        255
+      ],
+      "active_background": "rgb(237, 238, 255)",
+      "action_background": "rgb(91, 91, 214)"
+    },
+    "replay": {
+      "969": {
+        "rank": 969,
+        "count": 3,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 969,
+        "observed": 7290,
+        "target": 974,
+        "forecast": 6832.01318359375,
+        "mode": "markers",
+        "score": "0,943",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "972": {
+        "rank": 972,
+        "count": 6,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 972,
+        "observed": 7121,
+        "target": 977,
+        "forecast": 8217.3935546875,
+        "mode": "markers",
+        "score": "0,926",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "973": {
+        "rank": 973,
+        "count": 7,
+        "state": "FORTE UTILISATION OBSERVÉE",
+        "lastHistory": 973,
+        "observed": 10582,
+        "target": 978,
+        "forecast": 3748.45458984375,
+        "mode": "markers",
+        "score": "Non applicable",
+        "advice": "Examiner les ressources radio effectivement disponibles."
+      },
+      "974": {
+        "rank": 974,
+        "count": 8,
+        "state": "SURVEILLANCE NORMALE",
+        "lastHistory": 974,
+        "observed": 7078,
+        "target": 979,
+        "forecast": 3785.73291015625,
+        "mode": "markers",
+        "score": "0,363",
+        "advice": "Maintenir la surveillance habituelle."
+      },
+      "1006": {
+        "rank": 1006,
+        "count": 40,
+        "state": "ALERTE PRÉVENTIVE",
+        "lastHistory": 1006,
+        "observed": 6400,
+        "target": 1011,
+        "forecast": 7621.05810546875,
+        "mode": "markers",
+        "score": "0,963",
+        "advice": "Inspecter les ressources radio UL."
+      },
+      "1083": {
+        "rank": 1083,
+        "count": 117,
+        "state": "VIGILANCE",
+        "lastHistory": 1083,
+        "observed": 3758,
+        "target": 1088,
+        "forecast": 9770.298828125,
+        "mode": "markers",
+        "score": "0,253",
+        "advice": "Renforcer temporairement la surveillance."
+      }
+    },
+    "rang_capture_en_lecture": 967,
+    "replay_viewport": {
+      ".ai-live-controls": 179,
+      ".ai-progress": 205,
+      ".ai-metrics": 320,
+      "[data-ai-plot]": 647,
+      ".ai-advice-primary": 423
+    }
+  },
+  "requêtes_distantes": []
+}

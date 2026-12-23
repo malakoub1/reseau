@@ -1,0 +1,344 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\size11.clo))
+(preambule.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel\babel.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel\txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/arabi\bblopts.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/fr\babel-fr
+ench.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french.ldf
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/babel-french\french3.ldf
+))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/carlisle\scalefnt.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\lmodern.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdftex
+.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def)))
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/siunitx\siunitx.sty
+Include code introduced on 2026-09-12
+) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-co
+mmon.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-la
+tex.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.cod
+e.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.c
+ode.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslib
+raryfiltered.code.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg)
+
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-p
+dftex.def
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-c
+ommon-pdf.def)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysso
+ftpath.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyspr
+otocol.code.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.c
+ode.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.cod
+e.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.c
+ode.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.basic.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.trigonometric.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.random.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.comparison.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.base.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.round.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.misc.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunction
+s.integerarithmetics.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.cod
+e.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.co
+de.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex
+)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepo
+ints.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thconstruct.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thusage.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresc
+opes.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregr
+aphicstate.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansformations.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequ
+ick.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreob
+jects.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+thprocessing.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorear
+rows.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoresh
+ade.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreim
+age.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreex
+ternal.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorela
+yers.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretr
+ansparency.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepa
+tterns.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerd
+f.code.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulesha
+pes.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplo
+t.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-0-65.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-
+version-1-18.sty))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.co
+de.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.te
+x))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.cod
+e.tex))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\t
+ikz.code.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+plothandlers.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulemat
+rix.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibrary
+arrows.meta.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/l
+ibraries\tikzlibrarypositioning.code.tex)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekey
+s.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.st
+y
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty)
+)) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitles
+tring.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty)))
+ (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.st
+y))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilech
+eck.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecoun
+ter.sty)))) (C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex
+.def) (main.aux)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-cmr.cfg)
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base
+.sty
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg)
+) (main.out) (main.out) (chapitres/garde.tex
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg)
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd) [1{C:/Users/
+hp/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/hp/AppData/Local/
+Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc} <./logos/institution-000.png (PNG
+ copy)> <./logos/institution-001.png (PNG copy)> <./logos/institution-002.png (
+PNG copy)> <./logos/ai-winet.pdf>]) (chapitres/resume.tex) [1{C:/Users/hp/AppDa
+ta/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/hp/AppData/Loca
+l/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] (main.toc [2]) [3]
+(main.lof [4]) [5] (main.lot) [6] (chapitres/01-introduction.tex
+Chapitre 1.
+) (chapitres/02-reseaux.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter
+            {Fondements des réseaux sans fil 5G} [1]
+Chapitre 2.
+) (chapitres/03-oran.tex [2{C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/enc
+/dvips/lm/lm-mathsy.enc}]
+Chapitre 3.
+) (chapitres/04-donnees.tex [3]
+Chapitre 4.
+(C:\Users\hp\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd)
+(chapitres/table-descriptif.tex) [4{C:/Users/hp/AppData/Local/Programs/MiKTeX/f
+onts/enc/dvips/lm/lm-mathex.enc}] [5 <./figures/scientifiques/eda/04_distributi
+on_prb.pdf> <./figures/scientifiques/eda/05_distribution_debits.pdf>])
+(chapitres/05-protocole.tex [6 <./figures/scientifiques/eda/06_boites_kpi.pdf> 
+<./figures/scientifiques/eda/07_correlation_pearson.pdf>] [7 <./figures/scienti
+fiques/eda/08_correlation_spearman.pdf> <./figures/scientifiques/eda/09_prb_deb
+it_ul.pdf>] [8 <./figures/scientifiques/eda/01_prb_temps.pdf> <./figures/scient
+ifiques/eda/02_debits_temps.pdf> <./figures/scientifiques/eda/03_delai_temps.pd
+f>] [9 <./figures/scientifiques/eda/10_moyennes_mobiles.pdf> <./figures/scienti
+fiques/eda/11_autocorrelation.pdf> <./figures/scientifiques/eda/12_forte_charge
+_ul.pdf>]
+Chapitre 5.
+(chapitres/table-variables.tex [10 <./figures/scientifiques/feature_engineering
+/01_decoupage.pdf>]
+chapitres/table-variables.tex:29: ignored error: Infinite glue shrinkage found 
+in box being split [11 <./figures/scientifiques/feature_engineering/03_historiq
+ue.pdf> <./figures/scientifiques/feature_engineering/09_redondance.pdf>]))
+(chapitres/06-modeles.tex [12] [13 <./figures/scientifiques/feature_engineering
+/06_formulations.pdf> <./figures/scientifiques/feature_engineering/02_seuils.pd
+f>] [14 <./figures/scientifiques/feature_engineering/04_classes.pdf> <./figures
+/scientifiques/feature_engineering/10_anticipation.pdf>]
+Chapitre 6.
+[15] [16 <./figures/scientifiques/model_training/classification/05_ensembles.pd
+f> <./figures/scientifiques/model_training/classification/04_seuil.pdf>])
+(chapitres/07-resultats.tex [17]
+Chapitre 7.
+(chapitres/table-validation.tex) [18] [19 <./figures/scientifiques/model_traini
+ng/classification/01_scores.pdf> <./figures/scientifiques/model_training/regres
+sion/02_erreurs.pdf>] [20 <./figures/scientifiques/final_evaluation/classificat
+ion/02_confusion.pdf> <./figures/scientifiques/final_evaluation/classification/
+03_discrimination.pdf>] [21 <./figures/scientifiques/final_evaluation/classific
+ation/04_evenements.pdf> <./figures/scientifiques/final_evaluation/classificati
+on/05_chronologie.pdf>] [22 <./figures/scientifiques/final_evaluation/regressio
+n/01_series.pdf> <./figures/scientifiques/final_evaluation/regression/02_erreur
+s.pdf> <./figures/scientifiques/final_evaluation/regression/03_residus.pdf>])
+(chapitres/08-treeshap.tex [23 <./figures/scientifiques/final_evaluation/summar
+y/01_validation_test.pdf> <./figures/scientifiques/final_evaluation/summary/02_
+synthese.pdf>]
+Chapitre 8.
+[24] [25 <./figures/scientifiques/explainability/classification/01_importance.p
+df> <./figures/scientifiques/explainability/regression/01_importance.pdf>])
+(chapitres/09-decision.tex [26 <./figures/scientifiques/explainability/summary/
+01_comparaison.pdf> <./figures/scientifiques/explainability/classification/02_d
+istribution.pdf>] [27 <./figures/scientifiques/explainability/classification/03
+_decisions.pdf> <./figures/scientifiques/explainability/classification/04_erreu
+rs.pdf> <./figures/scientifiques/explainability/regression/02_cas_regression.pd
+f>]
+Chapitre 9.
+[28 <./figures/scientifiques/decision_engine/01_architecture.pdf>])
+(chapitres/10-plateforme.tex [29 <./figures/scientifiques/decision_engine/02_po
+litique.pdf> <./figures/scientifiques/decision_engine/03_chronologie.pdf> <./fi
+gures/scientifiques/decision_engine/04_repartition.pdf>]
+Chapitre 10.
+[30] [31 <./figures/application/overview-1920x1080.png (PNG copy)>] [32 <./figu
+res/application/analytics-1920x1080.png (PNG copy)> <./figures/application/resu
+lts-classification-1920x1080.png (PNG copy)> <./figures/application/results-reg
+ression-1920x1080.png (PNG copy)>] [33 <./figures/application/replay-969-1920x1
+080.png (PNG copy)>] [34 <./figures/application/treeshap-969-1920x1080.png (PNG
+ copy)>]) (chapitres/11-discussion.tex [35 <./figures/application/replay-973-19
+20x1080.png (PNG copy)>]
+Chapitre 11.
+) (chapitres/12-conclusion.tex [36]
+Chapitre 12.
+) (bibliographie.tex) (chapitres/annexe.tex [37]
+Annexe A.
+) [38] (main.aux) )
+(see the transcript file for additional information)<C:/Users/hp/AppData/Local/
+Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/hp/AppData/Local/Pro
+grams/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/hp/AppData/Local/Progra
+ms/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/hp/AppData/Local/Programs/
+MiKTeX/fonts/type1/public/lm/lmmi6.pfb><C:/Users/hp/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/f
+onts/type1/public/lm/lmmi8.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/lm/lmmib10.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/t
+ype1/public/lm/lmr10.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1
+/public/lm/lmr12.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/pub
+lic/lm/lmr6.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/l
+m/lmr7.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr
+8.pfb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.p
+fb><C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss10.pfb>
+<C:/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss12.pfb><C:
+/Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/
+Users/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Use
+rs/hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy8.pfb><C:/Users/h
+p/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (45 pages, 3743823 bytes).
+Transcript written on main.log.

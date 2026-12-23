@@ -1,0 +1,1891 @@
+                             Faculté des Sciences de
+                                     Rabat
+
+
+                       Université Mohammed V de Rabat
+                          Faculté des Sciences de Rabat
+              Master Sciences du numérique et intelligence artificielle
+
+
+
+
+                     AI-WINET / SUPERVISION PRÉDICTIVE 5G
+
+
+                         Rapport de projet de Master
+          Module : Réseaux émergents sans fil – Tendances et perspectives
+
+
+
+
+  Intelligence artificielle et réseaux
+                sans fil
+Vers une gestion intelligente et prédictive des ressources
+                          radio
+           Étude expérimentale et développement du prototype AI-WiNet
+
+                    5G   ·   O-RAN    ·   XGBOOST      ·   TREESHAP
+
+
+
+
+    Réalisé par :
+    Malak Oubaha                                                   Ayman Ouarrak
+    Nadia Bel mahjoub                                       Fatima zahrae El kostit
+
+
+
+
+                             Année universitaire : 2026–2027
+                                                                                                AI-WiNet
+
+
+
+Résumé
+
+   Ce travail étudie l’apport de l’apprentissage automatique à la supervision des ressources radio 5G. À
+partir de 1 138 mesures publiques OAI-KPM concernant un seul équipement utilisateur, deux modèles
+XGBoost prédisent respectivement le franchissement d’un seuil relatif de ressources montantes dans
+les cinq prochains relevés et leur valeur au cinquième relevé. Le protocole chronologique sépare
+entraînement, validation et test, avec purge des cibles aux frontières. Sur le test, le classifieur atteint
+un F1 de 0,857 et anticipe 21 épisodes sur 23, contre 8 pour la tendance récente. Le régresseur réduit
+la MAE de 55,9 % face à la persistance. TreeSHAP explique les sorties et un prototype Streamlit,
+AI-WiNet, restitue les observations et recommandations selon un replay causal. Ces gains sont
+prédictifs : ils ne démontrent ni congestion physique ni amélioration opérationnelle de la QoS.
+  Mots-clés : 5G, RRM, QoS, PRB, O-RAN, XGBoost, TreeSHAP, séries temporelles.
+
+
+
+
+Réseaux émergents sans fil                                                                       2026–2027
+Table des matières                                                                                   AI-WiNet
+
+
+
+Table des matières
+
+1 Introduction générale                                                                                       1
+    1.1    Contexte . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     1
+    1.2    Problématique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        1
+    1.3    Positionnement du projet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         1
+    1.4    Objectifs et contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       1
+    1.5    Organisation du rapport . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        2
+
+2 Fondements des réseaux sans fil 5G                                                                          3
+    2.1 Architecture 5G et ressources radio . . . . . . . . . . . . . . . . . . . . . . . . . . . .           3
+    2.2    QoS et gestion des ressources radio . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+    2.3    Interface radio, OFDM et grille temps–fréquence . . . . . . . . . . . . . . . . . . . .            3
+    2.4    Gestion des ressources et indicateurs de service . . . . . . . . . . . . . . . . . . . . .         4
+
+3 Architectures intelligentes et état de l’art                                                                5
+    3.1    O-RAN et RIC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         5
+    3.2    Comparaison et applications documentées . . . . . . . . . . . . . . . . . . . . . . . .            5
+    3.3    Boucles de contrôle et interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      6
+    3.4    Gestion réactive et gestion prédictive . . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+    3.5    Exemples de recherche appliquée . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          7
+
+4 Données et analyse exploratoire                                                                             8
+    4.1    Provenance et périmètre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        8
+    4.2    Contrôle qualité . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     8
+    4.3    Résultats exploratoires . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      9
+    4.4    Périmètre du classeur et traçabilité . . . . . . . . . . . . . . . . . . . . . . . . . . . .       9
+    4.5    Dictionnaire et statistiques descriptives     . . . . . . . . . . . . . . . . . . . . . . . . .   10
+    4.6    Dynamique temporelle et dépendances . . . . . . . . . . . . . . . . . . . . . . . . . .           12
+
+5 Formulation mathématique et construction des variables                                                     16
+    5.1    Découpage chronologique et causalité . . . . . . . . . . . . . . . . . . . . . . . . . . .        16
+    5.2    Construction des variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      16
+    5.3    Définition des deux cibles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      17
+    5.4    Dictionnaire des entrées finales . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      17
+    5.5    Choix du seuil et de la fenêtre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     19
+    5.6    Prévention des fuites temporelles . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       20
+
+6 Modèles de Machine Learning et sélection                                                                   21
+    6.1    Références de prévision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     21
+    6.2    Régression logistique et Ridge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      21
+    6.3 Arbres de décision et Random Forest . . . . . . . . . . . . . . . . . . . . . . . . . . .            22
+    6.4    Gradient boosting et XGBoost . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          22
+    6.5    Mesures de performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        23
+
+
+Réseaux émergents sans fil                                                                            2026–2027
+Table des matières                                                                                  AI-WiNet
+
+
+7 Résultats expérimentaux                                                                                   25
+    7.1    Comparaison des modèles en validation . . . . . . . . . . . . . . . . . . . . . . . . .          25
+    7.2    Classification sur le test réservé . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   26
+    7.3    Régression à cinq relevés . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    29
+    7.4    Stabilité et portée . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    30
+
+8 Intelligence artificielle explicable                                                                      32
+    8.1 Valeurs de Shapley et convention TreeSHAP . . . . . . . . . . . . . . . . . . . . . . .             32
+    8.2    Sensibilité exploratoire et interprétation réseau . . . . . . . . . . . . . . . . . . . . .      36
+
+9 Moteur intelligent d’aide à la décision                                                                   37
+    9.1 Architecture logicielle et moteur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       37
+    9.2    Recommandations et incidents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         38
+
+10 Conception et réalisation de la plateforme AI-WiNet                                                      40
+    10.1 Interfaces et démonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        40
+    10.2 Command Center . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         40
+    10.3 Network Analytics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        41
+    10.4 Predictive Intelligence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      41
+    10.5 Explainable AI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       42
+    10.6 Live Replay . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      42
+    10.7 Scientific Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      44
+    10.8 Architecture logicielle et déploiement local . . . . . . . . . . . . . . . . . . . . . . . .       44
+    10.9 Vérification logicielle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    44
+
+11 Discussion et perspectives                                                                               46
+    11.1 Maturité technologique : argumentation . . . . . . . . . . . . . . . . . . . . . . . . .           46
+    11.2 Perspectives expérimentales . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        46
+
+12 Conclusion générale                                                                                      47
+
+Bibliographie                                                                                               48
+
+A Reproductibilité et ressources                                                                            49
+    A.1 Commandes de vérification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           49
+
+
+
+
+Réseaux émergents sans fil                                                                           2026–2027
+Table des figures                                                                                   AI-WiNet
+
+
+
+Table des figures
+
+    2.1    Grille temps–fréquence NR, représentation pédagogique non à l’échelle. . . . . . . . .            3
+    3.1 Architecture O-RAN simplifiée et positionnement conceptuel du prototype, d’après [3].                5
+    3.2    Positionnement conceptuel du prototype par rapport à O-RAN. La liaison en pointillés
+           représente l’exploitation hors ligne des mesures, pas une connexion E2 active. . . . .            6
+    4.1    Évolution des ressources radio UL et DL. . . . . . . . . . . . . . . . . . . . . . . . .          8
+    4.2    Matrice de corrélation de Pearson. . . . . . . . . . . . . . . . . . . . . . . . . . . . .        9
+    4.3 Association entre ressources UL et débit UL. . . . . . . . . . . . . . . . . . . . . . .             9
+    4.4    Distributions des ressources radio UL et DL. . . . . . . . . . . . . . . . . . . . . . .         11
+    4.5    Distributions des débits. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    11
+    4.6    Dispersion et valeurs extrêmes des KPI. . . . . . . . . . . . . . . . . . . . . . . . . .        12
+    4.7    Évolution temporelle des débits.     . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   12
+    4.8    Évolution du délai RLC DL. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       13
+    4.9 Tendances des séries radio. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       13
+    4.10 Autocorrélation des séries principales. . . . . . . . . . . . . . . . . . . . . . . . . . .        14
+    4.11 Corrélations de Spearman. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        14
+    4.12 Épisodes de forte utilisation au seuil descriptif Q90. . . . . . . . . . . . . . . . . . .         15
+    5.1    Séparation chronologique des observations. . . . . . . . . . . . . . . . . . . . . . . . .       16
+    5.2    Historique causal utilisé pour construire les variables. . . . . . . . . . . . . . . . . . .     17
+    5.3    Redondance entre variables explicatives. . . . . . . . . . . . . . . . . . . . . . . . . .       18
+    5.4    Seuils relatifs calculés sur l’entraînement. . . . . . . . . . . . . . . . . . . . . . . . .     19
+    5.5    Répartition des classes selon le seuil et l’horizon. . . . . . . . . . . . . . . . . . . . .     19
+    5.6    Comparaison des formulations de cible. . . . . . . . . . . . . . . . . . . . . . . . . . .       20
+    5.7    Principe d’anticipation d’un début d’épisode. . . . . . . . . . . . . . . . . . . . . . .        20
+    6.1    Principe d’une forêt aléatoire, schéma conceptuel. . . . . . . . . . . . . . . . . . . . .       22
+    6.2    Construction séquentielle des corrections par boosting. . . . . . . . . . . . . . . . . .        22
+    6.3    Comparaison des ensembles de variables en validation interne. . . . . . . . . . . . . .          23
+    6.4    Compromis de seuil de décision. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      23
+    7.1    Comparaison des scores de classification en validation. . . . . . . . . . . . . . . . . .        26
+    7.2    Erreurs de régression en validation. . . . . . . . . . . . . . . . . . . . . . . . . . . . .     26
+    7.3    Matrices de confusion sur le test. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     27
+    7.4    Comparaison des performances événementielles. . . . . . . . . . . . . . . . . . . . . .          27
+    7.5    Courbes ROC et précision–rappel sur le test. . . . . . . . . . . . . . . . . . . . . . .         28
+    7.6    Chronologie des alertes et des épisodes observés. . . . . . . . . . . . . . . . . . . . .        28
+    7.7    Prévisions ponctuelles alignées sur les observations futures. . . . . . . . . . . . . . .        29
+    7.8    Erreurs de prévision globales et pendant les hauts relevés. . . . . . . . . . . . . . . .        29
+    7.9    Résidus et erreurs pendant les hauts relevés. . . . . . . . . . . . . . . . . . . . . . . .      30
+    7.10 Stabilité des performances entre validation et test. . . . . . . . . . . . . . . . . . . .         31
+    7.11 Synthèse des performances finales. . . . . . . . . . . . . . . . . . . . . . . . . . . . .         31
+    8.1    Importance globale des variables du classifieur. . . . . . . . . . . . . . . . . . . . . .       33
+    8.2    Importance globale des variables du régresseur. . . . . . . . . . . . . . . . . . . . . .        33
+    8.3    Explications locales des erreurs et cas événementiels. . . . . . . . . . . . . . . . . . .       34
+
+
+Réseaux émergents sans fil                                                                           2026–2027
+Table des figures                                                                                  AI-WiNet
+
+
+    8.4    Distribution signée des contributions du classifieur. . . . . . . . . . . . . . . . . . . .     34
+    8.5    Exemples de décisions correctement classées.      . . . . . . . . . . . . . . . . . . . . . .   35
+    8.6    Explications de prévisions proches et de pics sous-estimés. . . . . . . . . . . . . . . .       35
+    8.7    Comparaison des rangs d’importance. . . . . . . . . . . . . . . . . . . . . . . . . . .         36
+    9.1 Architecture du moteur de décision. . . . . . . . . . . . . . . . . . . . . . . . . . . .          37
+    9.2    Ordre de priorité des états du moteur. . . . . . . . . . . . . . . . . . . . . . . . . . .      38
+    9.3    Chronologie des états et prévisions du replay. . . . . . . . . . . . . . . . . . . . . . .      39
+    10.1 Command Center, vue finale. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         40
+    10.2 Interface d’exploration des KPI. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      41
+    10.3 Interface de prédiction, fenêtre événementielle et point futur. . . . . . . . . . . . . .         41
+    10.4 Interface d’explicabilité globale et locale. . . . . . . . . . . . . . . . . . . . . . . . . .    42
+    10.5 Vue principale du Live Replay. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        42
+    10.6 Transition du Live Replay : rang 972. . . . . . . . . . . . . . . . . . . . . . . . . . . .       43
+    10.7 Transition du Live Replay : rang 973. . . . . . . . . . . . . . . . . . . . . . . . . . . .       43
+    10.8 Interface d’évaluation scientifique. . . . . . . . . . . . . . . . . . . . . . . . . . . . .      44
+    10.9 Répartition des états et incidents du replay. . . . . . . . . . . . . . . . . . . . . . . .       45
+
+
+
+
+Réseaux émergents sans fil                                                                          2026–2027
+Liste des tableaux                                                                                  AI-WiNet
+
+
+
+Liste des tableaux
+
+    2.1    Lien entre les notions du module et les observations disponibles . . . . . . . . . . . .          4
+    3.1    Gestion réactive et supervision prédictive . . . . . . . . . . . . . . . . . . . . . . . .        5
+    3.2    Comparaison conceptuelle des stratégies . . . . . . . . . . . . . . . . . . . . . . . . .         6
+    4.1    Indicateurs exploités et signification . . . . . . . . . . . . . . . . . . . . . . . . . . .      8
+    4.2    Correspondance des KPI bruts et des noms utilisés . . . . . . . . . . . . . . . . . . .          10
+    4.3    Statistiques de la trace complète (unités source, 1 138 relevés par KPI) . . . . . . . .         10
+    5.1    Effectifs bruts et origines admissibles . . . . . . . . . . . . . . . . . . . . . . . . . . .    16
+    5.2    Les 23 variables retenues (dictionnaire de phase 02) . . . . . . . . . . . . . . . . . . .       18
+    6.1    Configuration verrouillée des deux XGBoost . . . . . . . . . . . . . . . . . . . . . . .         21
+    7.1    Classification : résultats de validation   . . . . . . . . . . . . . . . . . . . . . . . . . .   25
+    7.2    Régression : résultats de validation . . . . . . . . . . . . . . . . . . . . . . . . . . . .     25
+    7.3    Comparaison sur les 123 origines admissibles du test . . . . . . . . . . . . . . . . . .         26
+    7.4    Matrice de confusion XGBoost, 123 origines de test . . . . . . . . . . . . . . . . . . .         28
+    7.5    Comparaison des erreurs sur 166 origines de test . . . . . . . . . . . . . . . . . . . .         29
+    7.6    Comparaison validation et test . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       30
+    8.1    Contrôles d’additivité sur le test . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     32
+    9.1    Politique AI-WiNet-1.0, par priorité . . . . . . . . . . . . . . . . . . . . . . . . . . .       37
+    9.2    Politique d’inspection selon l’état . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    38
+    9.3    Quatre exemples réels de décisions . . . . . . . . . . . . . . . . . . . . . . . . . . . .       39
+    10.1 Principaux modules du prototype . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          44
+    11.1 Lecture indicative de la maturité du prototype . . . . . . . . . . . . . . . . . . . . .           46
+    A.1 Traçabilité des résultats . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       49
+
+
+Acronymes
+
+ UE           User Equipment
+ RAN          Radio Access Network
+ PRB          Physical Resource Block
+ UL/DL        Uplink / Downlink
+ QoS          Quality of Service
+ RRM          Radio Resource Management
+ RIC          RAN Intelligent Controller
+ KPM          Key Performance Measurement
+ MAE          Mean Absolute Error
+ XAI          Explainable Artificial Intelligence
+ SHAP         SHapley Additive exPlanations
+
+
+
+
+Réseaux émergents sans fil                                                                           2026–2027
+1
+Introduction générale
+
+1.1      Contexte
+   La demande de trafic dans un réseau sans fil varie au cours du temps. Les ressources radio, elles,
+sont limitées par le spectre disponible, la configuration du réseau et les conditions de propagation.
+Un ordonnanceur doit répartir ces ressources entre les transmissions tout en tenant compte des
+contraintes de service. Une hausse rapide de la demande peut rendre une politique purement réactive
+moins adaptée, notamment si les observations et les décisions arrivent après l’apparition d’une
+difficulté.
+
+
+1.2      Problématique
+   Notre problématique est la suivante : dans quelle mesure l’apprentissage automatique permet-
+il d’anticiper une forte utilisation relative des ressources radio et d’assister la supervision d’un
+réseau 5G ? Nous distinguons deux tâches : l’anticipation d’un épisode dans une fenêtre future et la
+prévision numérique à un horizon fixe. Cette distinction est essentielle car un pic peut apparaître
+puis disparaître avant la fin de la fenêtre.
+
+
+1.3      Positionnement du projet
+  La proposition initiale envisageait une simulation et une mesure de l’effet des actions correctives.
+Nous avons retenu une étude sur une trace expérimentale publique, suivie d’un replay historique. Ce
+changement permet une comparaison reproductible de prédictions, mais ne permet pas de mesurer les
+conséquences d’une intervention. Les contributions sont un protocole causal, deux modèles comparés
+à des références simples, une analyse explicable et une interface d’aide à l’inspection.
+
+
+Périmètre                         Horizon                            Approche
+1 138 relevés                     ≈5 s                               2 modèles
+Trace expérimentale 5G            Prévision à court terme            Alerte et régression
+
+
+1.4      Objectifs et contributions
+  L’étude articule trois niveaux : la mesure, la prédiction et l’assistance à l’inspection. Le premier
+objectif est de comprendre les KPI accessibles au niveau radio et leurs relations temporelles. Le
+deuxième est de comparer l’apprentissage supervisé à des références qui n’exigent pas d’entraînement
+complexe. Le troisième est de montrer comment une sortie prédictive peut être expliquée puis utilisée
+dans une interface, sans confondre une recommandation avec une action réalisée.
+
+
+ Question                        Indicateur de réponse
+ Anticiper un début d’épisode    F1, rappel événementiel, avance et fausses alertes
+ Estimer la charge future        MAE, RMSE, biais sur les hauts relevés
+ Comprendre la décision          Contributions TreeSHAP et vérification d’additivité
+ Assister la supervision         Replay causal, recommandations et journal des incidents
+
+
+
+Réseaux émergents sans fil                        1                                          2026–2027
+1. Introduction générale                                                                       AI-WiNet
+
+
+
+1.5      Organisation du rapport
+   Les chapitres 2 et 3 posent le contexte radio et les architectures intelligentes. Le chapitre 4 décrit
+les mesures et leur exploration. Les chapitres 5 à 7 détaillent la construction des entrées, les modèles
+et les résultats. Les chapitres 8 à 10 traitent de l’explicabilité, du moteur et de l’application. Les
+deux derniers chapitres discutent la portée des conclusions et les perspectives.
+
+
+
+
+Réseaux émergents sans fil                         2                                            2026–2027
+2
+Fondements des réseaux sans fil 5G
+
+2.1      Architecture 5G et ressources radio
+  Le terminal UE communique avec une station de base gNB dans le réseau d’accès NR. Le cœur 5G
+assure notamment les fonctions de gestion de session et l’acheminement du trafic. Le lien montant
+(UL) transporte les données du terminal vers le réseau ; le lien descendant (DL) suit le sens inverse.
+La grille radio NR s’organise en ressources de temps et de fréquence. Un resource block correspond à
+douze sous-porteuses consécutives en fréquence [1]. Le nombre de ressources réellement disponibles
+dépend de la configuration radio et ne peut être déduit des seules valeurs KPM utilisées ici.
+
+                                                  UL / DL
+                                          UE                gNB / RAN         Cœur 5G
+
+
+
+2.2      QoS et gestion des ressources radio
+   La QoS caractérise les exigences de service, notamment le délai, le débit et la fiabilité. L’architecture
+5G distingue les flux QoS et leurs caractéristiques, par exemple le 5QI [2]. Dans notre étude, les débits
+et le délai RLC descendant sont des indicateurs observables, mais les exigences de service, pertes et
+files d’attente ne sont pas toutes disponibles. Il serait donc abusif de conclure à une dégradation de
+la QoS sur la seule base d’une hausse des PRB UL.
+  Le RRM regroupe les mécanismes de gestion de la puissance, de l’ordonnancement et de l’allocation
+radio. Un ordonnanceur réactif exploite l’état courant et les contraintes disponibles ; une approche
+prédictive peut compléter cette information par une estimation de la demande future. Elle ne
+remplace pas les décisions physiques du gNB. Notre prototype se place au niveau de la supervision
+et propose une inspection humaine.
+
+
+2.3      Interface radio, OFDM et grille temps–fréquence
+   La transmission NR repose notamment sur la modulation OFDM : un canal large est réparti
+en sous-porteuses orthogonales, qui transportent des symboles. L’espacement des sous-porteuses
+suit une numérologie paramétrable ∆f = 15 × 2µ kHz. Le PRB regroupe douze sous-porteuses
+consécutives. La dimension temporelle de l’allocation dépend du nombre de symboles et des décisions
+d’ordonnancement. Pour une numérologie fixée, la largeur fréquentielle d’un bloc est donc 12∆f .
+Il ne faut pas assimiler le compteur de PRB d’un rapport KPM à un nombre de PRB disponibles
+instantanément : la période d’agrégation et la définition de la mesure comptent aussi.
+
+                             Fréquence
+                                                  Allocation A Allocation B
+                              12 sous-porteuses
+
+
+
+
+                                                                               Temps
+           Figure 2.1 – Grille temps–fréquence NR, représentation pédagogique non à l’échelle.
+
+
+
+Réseaux émergents sans fil                                      3                                 2026–2027
+2. Fondements des réseaux sans fil 5G                                                          AI-WiNet
+
+
+
+2.4       Gestion des ressources et indicateurs de service
+   Le rôle de l’ordonnanceur est d’arbitrer entre les demandes des terminaux et la ressource disponible.
+Il peut tenir compte de la qualité radio, des priorités, des files et de la quantité de données à envoyer.
+Une allocation plus importante peut accompagner un débit plus élevé sans qu’il y ait saturation.
+Inversement, une faible allocation ne garantit pas un bon service : une mauvaise qualité radio ou un
+trafic limité peuvent conduire à la même observation.
+
+                Table 2.1 – Lien entre les notions du module et les observations disponibles
+
+
+ Notion                      Mesures utilisées                      Informations manquantes
+ RRM                         PRB UL/DL et historique                Capacité configurée, décisions d’or-
+                                                                    donnancement et contraintes multi-
+                                                                    UE
+ QoS                         Débits, délai RLC DL                   Exigences de service, pertes, délai
+                                                                    bout en bout
+ Trafic                      Volumes PDCP UL/DL                     Demande non satisfaite, files com-
+                                                                    plètes
+
+
+ L’analyse prédictive peut ainsi orienter une vérification des ressources et du service, mais une
+mesure de capacité et de dégradation est indispensable pour identifier une véritable congestion.
+
+
+
+
+Réseaux émergents sans fil                           4                                          2026–2027
+3
+Architectures intelligentes et état de l’art
+
+3.1      O-RAN et RIC
+   O-RAN propose une architecture ouverte et désagrégée du réseau d’accès. Les fonctions O-RU,
+O-DU et O-CU distinguent notamment les traitements radio, distribués et centralisés. Le Near-RT
+RIC héberge des xApps et communique avec les fonctions RAN par E2 ; le Non-RT RIC, associé au
+SMO, intervient à une échelle plus lente et peut fournir des politiques via A1. Les boucles near-real-
+time se situent typiquement entre 10 ms et une seconde, tandis que les boucles non-real-time sont de
+l’ordre de la seconde ou davantage [3]. Notre horizon de cinq relevés et notre cadence d’une seconde
+s’inscrivent plutôt dans une supervision à court terme que dans un ordonnanceur temps réel.
+
+                             SMO / Non-RT RIC
+
+                                        A1
+                                                                    AI-WiNet
+                             Near-RT RIC / xApps               Supervision hors ligne
+                                                                (pas de liaison E2)
+                                        E2
+
+                                O-CU / O-DU
+
+
+
+                                    O-RU
+
+  Figure 3.1 – Architecture O-RAN simplifiée et positionnement conceptuel du prototype, d’après [3].
+
+
+3.2      Comparaison et applications documentées
+
+                              Table 3.1 – Gestion réactive et supervision prédictive
+
+ Critère
+                   Approche réactive                             AI-WiNet
+ Information       Mesures courantes                             Historique et prévisions
+ Décision          Réaction à un état                            Signalement anticipé
+ Atout             Faible complexité                             Temps d’inspection supplémentaire
+ Limite            Anticipation limitée                          Erreurs et fausses alertes
+ Action            Possible dans un ordonnanceur                 Recommandations seulement
+
+
+  OpenRAN Gym fournit un exemple de recherche expérimentale sur les xApps et le contrôle RAN :
+des travaux décrivent deux xApps évaluées sur Colosseum avec sept stations et 42 utilisateurs [4]. Ce
+cadre est différent de notre replay mono-UE, car il permet d’étudier des interventions. La collecte
+OAI-KPM est un autre exemple expérimental mobilisant OpenAirInterface, FlexRIC et iPerf3 [5].
+Les usages envisageables incluent l’inspection proactive du trafic et la préparation d’une politique
+RRM ; ils ne sont pas validés comme actions par notre expérience.
+
+
+
+Réseaux émergents sans fil                              5                                      2026–2027
+3. Architectures intelligentes et état de l’art                                             AI-WiNet
+
+
+
+3.3      Boucles de contrôle et interfaces
+   La désagrégation de la RAN distingue la partie radio (O-RU), les fonctions distribuées (O-DU) et
+les fonctions centralisées (O-CU). Le SMO assure des fonctions de gestion et héberge le Non-RT RIC.
+Dans l’architecture O-RAN, A1 sert à la guidance de politiques entre RIC ; E2 permet l’échange avec
+les nœuds RAN pour l’observation et, lorsque les services le permettent, le contrôle ; O1 concerne la
+gestion. Les traitements rapides de la RAN restent distincts des boucles d’optimisation. Les ordres
+de grandeur des boucles sont inférieurs à 10 ms dans les nœuds, de 10 ms à moins d’une seconde
+pour le Near-RT RIC et d’au moins une seconde pour le Non-RT RIC [3, 9]. Ces plages caractérisent
+des boucles d’action, et non les seuls horizons de prédiction.
+
+                             SMO / Non-RT RIC
+                                 rApps : poli-
+                              tiques et modèles
+
+                                        A1
+                                Near-RT RIC
+                                                                 AI-WiNet
+                                 xApps : ana-
+                                                              Rejeu hors ligne
+                               lyse et contrôle
+
+                                        E2
+
+                               O-CU / O-DU
+                               Fonctions RAN         KPM archivés
+
+
+                                O-RU / UE
+                               Interface radio
+Figure 3.2 – Positionnement conceptuel du prototype par rapport à O-RAN. La liaison en pointillés
+représente l’exploitation hors ligne des mesures, pas une connexion E2 active.
+
+
+3.4      Gestion réactive et gestion prédictive
+
+                             Table 3.2 – Comparaison conceptuelle des stratégies
+
+
+ Critère                        Réactive                              Prédictive
+ Déclenchement                  Mesure courante ou seuil franchi Estimation d’un état futur
+ Données                                                         Historique, tendances et KPI cou-
+                                KPI disponibles à l’instant courant
+                                                                 rants
+ Avantage                       Règle simple, facilement contrô- Possibilité d’anticiper une inspec-
+                                lable                            tion
+ Limite                         Intervention après apparition du Erreurs, fausses alertes, dérive des
+                                signal                           modèles
+
+
+  Le projet compare une référence de tendance récente à XGBoost ; il ne compare pas deux
+ordonnanceurs réellement déployés. La distinction préserve la validité de notre conclusion : une
+amélioration de prédiction n’est pas une preuve d’amélioration du service.
+
+
+
+
+Réseaux émergents sans fil                            6                                      2026–2027
+3. Architectures intelligentes et état de l’art                                             AI-WiNet
+
+
+
+3.5      Exemples de recherche appliquée
+  OpenRAN Gym propose un ensemble d’outils expérimentaux pour concevoir, collecter des données
+et tester des solutions intelligentes dans des bancs O-RAN [4]. Cette démarche illustre la nécessité
+de disposer d’un environnement d’intervention lorsqu’il s’agit d’évaluer une politique de contrôle.
+Notre banc de référence OAI-KPM exploite OpenAirInterface et FlexRIC, avec une collecte KPM
+via xApp et un trafic iPerf3 [5]. Nous reprenons les mesures déjà enregistrées et non le contrôle du
+banc. Une intégration ultérieure nécessiterait des interfaces normalisées, une vérification des délais
+de bout en bout et une politique de retour en cas d’erreur.
+
+
+
+
+Réseaux émergents sans fil                        7                                          2026–2027
+4
+Données et analyse exploratoire
+
+4.1      Provenance et périmètre
+  Le classeur public OAI-KPM [5], sous licence CC0, provient d’un banc 5G expérimental avec
+RFSim. Le fichier local est déclaré identique au fichier public (156 026 octets, SHA-256 documenté
+dans la note de provenance). Le README évoque cinq semaines, mais la feuille effectivement
+exploitée contient 1 138 relevés, soit 18 min 57 s pour un seul UE. La feuille iPerf3 compte 840
+observations espacées de 60 s ; faute d’origine temporelle commune vérifiée, nous ne la fusionnons
+pas aux KPM.
+
+                               Table 4.1 – Indicateurs exploités et signification
+
+ Variable
+                                         Interprétation
+ prb_ul, prb_dl                          Utilisation relative des ressources radio par direction
+ throughput_ul, throughput_dl            Débits montant et descendant
+ volume_ul, volume_dl                    Volumes de données
+ delay_dl                                Délai RLC descendant
+ timestamp                               Horodatage inféré à partir de Latency
+
+
+4.2      Contrôle qualité
+  Les dix champs retenus sont complets, finis, non négatifs et sans doublon intégral. Une colonne
+annexe renseignée une seule fois est exclue. Les valeurs extrêmes sont conservées : elles peuvent
+correspondre à des variations réelles de trafic. L’ordre de grandeur de Latency et ses incréments
+motivent une interprétation en horodatage Unix microsecondes. Le temps écoulé est st = (Tt −T0 )/106 .
+La médiane des intervalles est de 1 s (extrêmes 0,999310 et 1,000800 s). Les unités physiques des
+KPI restent partiellement non confirmées ; les figures conservent les unités source.
+
+
+
+
+                             Figure 4.1 – Évolution des ressources radio UL et DL.
+
+
+Réseaux émergents sans fil                             8                                           2026–2027
+4. Données et analyse exploratoire                                                              AI-WiNet
+
+
+
+4.3      Résultats exploratoires
+   Les statistiques descriptives incluent moyenne, écart-type échantillonnal, quartiles et écart inter-
+quartile. La corrélation de Pearson mesure une association linéaire, celle de Spearman une association
+monotone par rangs. Le lien entre PRB UL et débit UL est particulièrement marqué : Pearson 0,976
+et Spearman 0,990. Il ne démontre pas une causalité. Le débit DL vaut zéro sur 771 relevés (67,8 %),
+ce qui souligne le caractère particulier de cette trace. Le quantile descriptif 90 % des PRB UL vaut
+9 364 et délimite 114 relevés en 51 épisodes. Ce seuil exploratoire n’est pas celui de la modélisation.
+
+
+
+
+                                 Figure 4.2 – Matrice de corrélation de Pearson.
+
+
+
+
+                             Figure 4.3 – Association entre ressources UL et débit UL.
+
+
+4.4      Périmètre du classeur et traçabilité
+  Le classeur local est identique octet pour octet au fichier public selon la note de provenance : 156 026
+octets, licence CC0 1.0. Le descriptif amont évoque cinq semaines et environ 10 080 échantillons ; ce
+volume ne correspond pas aux 1 138 lignes KPM effectivement analysées. La feuille iPerf3 comprend
+840 relevés espacés de 60 s et reste séparée, car l’origine temporelle commune n’a pas été établie. La
+feuille de rapprochement contient deux graphiques Excel et aucune table de cellules. Le périmètre
+
+Réseaux émergents sans fil                              9                                        2026–2027
+4. Données et analyse exploratoire                                                                 AI-WiNet
+
+
+expérimental est donc exclusivement la trace KPM de 18 min 57 s, et non une campagne de cinq
+semaines.
+
+
+4.5      Dictionnaire et statistiques descriptives
+  Le registre et l’identifiant UE servent à identifier les observations. Le temps est reconstruit à partir
+du champ brut et n’est pas une variable de débit ni de délai. Le tableau ci-dessous décrit les sept
+grandeurs numériques exploitées. Les unités source sont conservées pour ne pas transformer des
+compteurs dont la convention physique reste à confirmer.
+
+                        Table 4.2 – Correspondance des KPI bruts et des noms utilisés
+
+ Champ KPM                     Nom
+                                                Interprétation
+ RRU.PrbTotDl                  prb_dl           Ressources radio descendantes
+ RRU.PrbTotUl                  prb_ul           Ressources radio montantes
+ DRB.PdcpSduVolumeDL           volume_dl        Volume de données DL
+ DRB.PdcpSduVolumeUL           volume_ul        Volume de données UL
+ DRB.RlcSduDelayDl             delay_dl         Délai RLC descendant
+ DRB.UEThpDl                   throughput_dl    Débit descendant UE
+ DRB.UEThpUl                   throughput_ul    Débit montant UE
+
+                                                                                                    P
+  Pour pchaque indicateur, la moyenne et l’écart-type échantillonnal sont définis par x̄ = i xi /n
+                       2
+            i (xi − x̄) /(n − 1). L’intervalle interquartile Q3 − Q1 décrit la dispersion centrale ; les
+          P
+et sx =
+bornes de Tukey permettent de signaler les valeurs extrêmes sans les supprimer. Le coefficient de
+variation 100sx /x̄ est utilisé pour une moyenne positive.
+
+            Table 4.3 – Statistiques de la trace complète (unités source, 1 138 relevés par KPI)
+
+              KPI               Moyenne      Écart-type    Min.    Médiane        Q3      Max.
+              prb_dl                 126,6          40,0    15,0      130,0      150,0     225,0
+              prb_ul                6248,5        2500,2   950,0     6167,5     7734,8   15995,0
+              volume_dl                5,6           3,0     0,0        7,0        8,0       8,0
+              volume_ul             1129,1         721,6     1,0     1061,0     1453,0    4865,0
+              delay_dl                 6,9           3,2     0,2        8,9        9,1      10,0
+              throughput_dl          146,7         260,2     0,0        0,0      235,1    1341,5
+              throughput_ul         1142,1         726,2     1,5     1075,2     1467,6    4901,2
+
+
+   Les PRB UL ont une moyenne de 6 248,5 pour une médiane de 6 167,5. L’écart-type de 2 500,2 et
+le maximum de 15 995 révèlent des excursions importantes. Le débit DL a une médiane nulle et une
+moyenne positive : quelques périodes actives contrastent avec de nombreux relevés nuls. Le délai
+RLC DL ne varie pas dans la même gamme que le débit ; la comparaison visuelle exige donc des
+axes séparés.
+
+
+
+
+Réseaux émergents sans fil                           10                                            2026–2027
+4. Données et analyse exploratoire                                                          AI-WiNet
+
+
+
+
+                             Figure 4.4 – Distributions des ressources radio UL et DL.
+
+  Les deux directions présentent des distributions différentes. Le niveau et la dispersion UL sont
+particulièrement intéressants pour la cible, sans qu’une comparaison des valeurs brutes puisse établir
+une capacité disponible.
+
+
+
+
+                                      Figure 4.5 – Distributions des débits.
+
+ L’importante masse de débits descendants nuls explique l’asymétrie DL. Les mesures de trafic
+montant présentent une variation plus continue.
+
+
+
+
+Réseaux émergents sans fil                              11                                   2026–2027
+4. Données et analyse exploratoire                                                       AI-WiNet
+
+
+
+
+                             Figure 4.6 – Dispersion et valeurs extrêmes des KPI.
+
+   Les boîtes à moustaches permettent de distinguer la dispersion centrale des excursions. Les
+observations extrêmes sont conservées : elles constituent précisément des situations d’intérêt pour
+l’anticipation.
+
+
+4.6      Dynamique temporelle et dépendances
+
+
+
+
+                                Figure 4.7 – Évolution temporelle des débits.
+
+  L’activité évolue fortement au cours de la trace. L’historique est donc plus informatif qu’une
+description par moyenne unique.
+
+
+
+
+Réseaux émergents sans fil                           12                                   2026–2027
+4. Données et analyse exploratoire                                                            AI-WiNet
+
+
+
+
+                               Figure 4.8 – Évolution du délai RLC DL.
+
+  Le délai présente sa propre dynamique ; il ne suffit pas de déduire la qualité de service à partir des
+seules ressources montantes.
+
+
+
+
+                                Figure 4.9 – Tendances des séries radio.
+
+  Les moyennes mobiles lissent les fluctuations instantanées et fournissent des caractéristiques
+rétrospectives. Leur fenêtre doit être définie de façon causale.
+
+
+
+
+Réseaux émergents sans fil                        13                                           2026–2027
+4. Données et analyse exploratoire                                                       AI-WiNet
+
+
+
+
+                             Figure 4.10 – Autocorrélation des séries principales.
+
+  L’autocorrélation mesure l’association entre une série et elle-même décalée. Les dépendances
+motivent les retards et imposent une séparation temporelle ; les observations proches ne sont pas
+indépendantes.
+
+
+
+
+                                  Figure 4.11 – Corrélations de Spearman.
+
+  Le classement par rangs confirme une association monotone UL très forte. Le résultat ne démontre
+pas que modifier le débit entraînerait une variation particulière des PRB.
+
+
+
+
+Réseaux émergents sans fil                            14                                 2026–2027
+4. Données et analyse exploratoire                                                           AI-WiNet
+
+
+
+
+                      Figure 4.12 – Épisodes de forte utilisation au seuil descriptif Q90.
+
+  Le seuil de 9 364 décrit le décile supérieur de toute la trace. Les 114 hauts relevés se répartissent
+en 51 épisodes. Ce seuil descriptif ne sert pas à entraîner les modèles : le seuil retenu ensuite est
+estimé uniquement sur le premier bloc.
+
+
+
+
+Réseaux émergents sans fil                            15                                      2026–2027
+5
+Formulation mathématique et construction des variables
+
+5.1      Découpage chronologique et causalité
+   Une séparation aléatoire aurait pu placer des fenêtres presque identiques dans plusieurs blocs.
+Nous retenons les frontières temporelles suivantes. Pour une fin exclusive b, toute origine évaluée
+doit vérifier t + h < b. L’historique avant une frontière reste utilisable lorsqu’il est déjà disponible à
+l’origine.
+
+                                Table 5.1 – Effectifs bruts et origines admissibles
+
+                    Bloc                 Rangs      Brut     Classification    Régression
+                    Entraînement          0–795       796                610                  771
+                    Validation          796–966       171                125                  166
+                    Test               967–1137       171                123                  166
+
+
+
+
+                             Figure 5.1 – Séparation chronologique des observations.
+
+
+5.2      Construction des variables
+  Les modèles exploitent 23 variables enrichies, comparées à un ensemble compact de neuf variables.
+L’historique nécessaire comprend 21 relevés, origine incluse. Pour un indicateur x, nous utilisons les
+retards xt−k , les différences xt − xt−k , ainsi que les statistiques mobiles :
+                                                                sP
+                                                                   w−1
+                                  1 w−1
+                                    X                              j=0 (xt−j − µw (t))
+                                                                                      2
+                         µw (t) =       xt−j ,       σw (t) =                             .             (5.1)
+                                  w j=0                                  w−1
+
+La pente sur cinq relevés vaut (xt −xt−5 )/(st −st−5 ). Les fenêtres ne sont jamais centrées. Identifiants,
+horodatages absolus et cibles sont exclus des entrées. L’analyse initiale examine 170 candidats et
+une redondance définie par |r| ≥ 0, 98 sur l’entraînement.
+
+
+
+
+Réseaux émergents sans fil                              16                                          2026–2027
+5. Formulation mathématique et construction des variables                                     AI-WiNet
+
+
+
+
+                      Figure 5.2 – Historique causal utilisé pour construire les variables.
+
+
+5.3      Définition des deux cibles
+  Soit ut le PRB UL observé, h = 5 et τ = Q0,80 (utrain ) = 8 005. Le classifieur est applicable
+uniquement si ut < τ . La cible retenue est
+                                                                  
+                                           yt = 1 max ut+k ≥ τ .                                  (5.2)
+                                                   1≤k≤5
+
+La seconde tâche prédit zt = ut+5 sur toutes les origines admissibles. Les horizons 5, 10 et 30 et les
+quantiles 75, 80 et 90 % ont été examinés sur les blocs de développement. Le choix final privilégie une
+fenêtre courte et un nombre d’événements suffisant. Le seuil de décision du classifieur est pt ≥ 0, 40,
+différent du seuil radio. Le score n’est pas recalibré.
+
+
+5.4      Dictionnaire des entrées finales
+  Le tableau fournit la totalité des variables enrichies, et non un échantillon de leurs noms. Les
+mesures instantanées et les statistiques de fenêtres se complètent. Les variables compactes constituent
+un sous-ensemble étudié lors de la sélection. Les noms techniques sont conservés pour assurer le lien
+avec le code et les modèles sauvegardés.
+
+
+
+
+Réseaux émergents sans fil                             17                                     2026–2027
+5. Formulation mathématique et construction des variables                                    AI-WiNet
+
+
+                       Table 5.2 – Les 23 variables retenues (dictionnaire de phase 02)
+
+ Variable                                                                                 Recul max.
+                               Signification
+ prb_dl                        Mesure KPM disponible à la décision                                  0
+ prb_dl_mean_10                Moyenne sur 10 relevés                                               9
+ prb_ul                        Mesure KPM disponible à la décision                                  0
+ prb_ul_lag_1                  Mesure retardée de 1 relevés                                         1
+ prb_ul_lag_3                  Mesure retardée de 3 relevés                                         3
+ prb_ul_lag_5                  Mesure retardée de 5 relevés                                         5
+ prb_ul_lag_10                 Mesure retardée de 10 relevés                                       10
+ prb_ul_lag_20                 Mesure retardée de 20 relevés                                       20
+ prb_ul_mean_5                 Moyenne sur 5 relevés                                                4
+ prb_ul_mean_10                Moyenne sur 10 relevés                                               9
+ prb_ul_std_10                 Écart-type sur 10 relevés                                            9
+ prb_ul_max_10                 Maximum sur 10 relevés                                               9
+ prb_ul_mean_20                Moyenne sur 20 relevés                                              19
+ prb_ul_std_20                 Écart-type sur 20 relevés                                           19
+ prb_ul_delta_1                Variation nette en unité source                                      1
+ prb_ul_slope_5                Variation moyenne nette par seconde                                  5
+ volume_dl_mean_10             Moyenne sur 10 relevés                                               9
+ delay_dl                      Mesure KPM disponible à la décision                                  0
+ delay_dl_median_10            Médiane sur 10 relevés                                               9
+ throughput_dl                 Mesure KPM disponible à la décision                                  0
+ throughput_dl_mean_10         Moyenne sur 10 relevés                                               9
+ throughput_ul                 Mesure KPM disponible à la décision                                  0
+ throughput_ul_std_10          Écart-type sur 10 relevés                                            9
+
+
+
+
+                             Figure 5.3 – Redondance entre variables explicatives.
+
+  Les entrées construites à partir d’une même série peuvent être très corrélées. Une réduction de la
+redondance limite la complexité, mais les arbres peuvent exploiter des interactions non linéaires ; les
+deux ensembles sont comparés dans les mêmes conditions temporelles.
+
+
+
+
+Réseaux émergents sans fil                             18                                     2026–2027
+5. Formulation mathématique et construction des variables                                   AI-WiNet
+
+
+
+5.5      Choix du seuil et de la fenêtre
+
+
+
+
+                             Figure 5.4 – Seuils relatifs calculés sur l’entraînement.
+
+  Les quantiles 75, 80 et 90 sont étudiés comme repères relatifs. À Q80, le seuil est 8 005 et la
+validation comprend 17 débuts éligibles, contre 7 à Q90.
+
+
+
+
+                        Figure 5.5 – Répartition des classes selon le seuil et l’horizon.
+
+  La fenêtre de cinq relevés maintient une population exploitable. À 30 relevés, la formulation
+événementielle Q80 produit uniquement des positifs en validation ; une métrique équilibrée n’est
+alors pas définie.
+
+
+
+
+Réseaux émergents sans fil                              19                                  2026–2027
+5. Formulation mathématique et construction des variables                                         AI-WiNet
+
+
+
+
+                               Figure 5.6 – Comparaison des formulations de cible.
+
+   La cible A répond à une question ponctuelle et la cible B à une question événementielle. La cible
+B est retenue pour l’alerte, tandis que la prévision numérique complète l’information au cinquième
+relevé.
+
+
+
+
+                             Figure 5.7 – Principe d’anticipation d’un début d’épisode.
+
+  L’origine est admissible pour la classification si la charge courante est sous le seuil. La cible positive
+est déterminée après observation de la fenêtre complète, jamais au moment de la décision.
+
+
+5.6      Prévention des fuites temporelles
+  Une origine d’entraînement ne doit pas posséder une cible qui traverse la frontière de validation. La
+purge utilise le rang brut et non le rang après filtrage. Les dernières cinq origines de chaque bloc ne
+sont donc pas évaluables. Les historiques des blocs suivants peuvent utiliser les mesures précédentes
+déjà observées. Pour le premier rang admissible t = 20, les données d’entrée sont x0 , . . . , x20 et la
+fenêtre cible commence à t + 1. Le test reste réservé jusqu’au verrouillage du modèle. Les contrôles
+sur préfixes et perturbations du futur vérifient que les caractéristiques ne changent pas lorsqu’on
+modifie des observations postérieures à l’origine.
+
+
+Réseaux émergents sans fil                              20                                        2026–2027
+6
+Modèles de Machine Learning et sélection
+
+6.1      Références de prévision
+   La persistance prédit ut pour la régression et l’état courant pour la classification. La tendance
+récente emploie dt = (ut − ut−4 )/4 et gt (k) = ut + 0, 5kdt . Elle signale un événement lorsque
+max(gt (1), gt (5)) ≥ τ . La moyenne mobile de cinq relevés est une autre référence numérique. La
+classification inclut aussi les références toujours positive et classe majoritaire d’entraînement.
+    La forêt aléatoire combine des arbres entraînés avec randomisation [6]. XGBoost construit sé-
+quentiellement des arbres correctifs et régularise leur complexité [7]. Pour une prédiction additive
+      P
+ŷi = m fm (xi ), son principe est de minimiser une perte empirique et une pénalité sur les arbres. La
+classification suit une perte logistique et la régression une perte quadratique. La sélection compare
+également la régression logistique et Ridge.
+
+                             Table 6.1 – Configuration verrouillée des deux XGBoost
+
+                                   Paramètre                        Valeur
+                                   Nombre d’arbres                      140
+                                   Profondeur maximale                    3
+                                   Taux d’apprentissage                0,06
+                                   min_child_weight                       3
+                                   reg_lambda                             3
+                                   subsample / colsample_bytree        1/1
+                                   Graine                                42
+
+
+   Trois validations internes à fenêtre croissante avec purge comparent 24 configurations de classifica-
+tion et 18 de régression. Le tri interne utilise l’exactitude équilibrée ou la MAE. Le seuil de score est
+choisi sur les prédictions internes hors échantillon ; la validation externe compare les finalistes. Les
+choix initiaux de variables et de seuil radio exploitent le bloc d’entraînement complet, ce qui limite
+l’indépendance des folds internes. Le test demeure réservé jusqu’au verrouillage. Les deux modèles
+finaux sont entraînés uniquement sur le premier bloc.
+
+
+6.2      Régression logistique et Ridge
+  La régression logistique calcule p(x) = σ(β0 + β ⊤ x), où σ(a) = 1/(1 + e−a ). Le modèle est ajusté
+sur une perte logistique avec régularisation. La standardisation est ajustée sur les seules données
+d’entraînement du fold. La régression Ridge, utilisée pour la cible numérique, résout un problème de
+moindres carrés pénalisés :
+                                 min (zi − β0 − β ⊤ xi )2 + λ∥β∥22 .
+                                      X
+                                                                                                (6.1)
+                                       β0 ,β
+                                               i
+
+La pénalité limite l’amplitude des coefficients lorsque les entrées sont corrélées. Ces références
+statistiques sont utiles pour vérifier si la complexité des arbres apporte une amélioration au-delà
+d’une combinaison linéaire.
+
+
+
+
+Réseaux émergents sans fil                            21                                       2026–2027
+6. Modèles de Machine Learning et sélection                                                                     AI-WiNet
+
+
+
+6.3      Arbres de décision et Random Forest
+   Un arbre partitionne les observations selon des conditions du type xj ≤ s. Pour une classification
+binaire, une mesure d’impureté est G = 1 − 1c=0 p2c . La séparation recherche une diminution de
+                                               P
+
+l’impureté pondérée. Un arbre de régression minimise la dispersion des cibles dans les feuilles. Une
+forêt aléatoire combine plusieurs arbres construits à partir d’échantillons et de sous-ensembles de
+variables randomisés [6]. Le résultat est une moyenne des sorties (ou probabilités de classe). La
+randomisation réduit la corrélation des arbres et peut stabiliser la prédiction.
+
+                                                         Variables xt
+
+
+
+                    Arbre 1                                  Arbre 2                             Arbre M
+
+
+
+                                                           Moyenne
+                                                          des sorties
+                        Figure 6.1 – Principe d’une forêt aléatoire, schéma conceptuel.
+
+
+6.4      Gradient boosting et XGBoost
+  À la différence du bagging, le boosting construit les arbres successivement. Chaque nouvel arbre
+contribue à corriger la prédiction précédente. À l’itération m, l’objectif régularisé de XGBoost s’écrit :
+                             n                                                                      T
+                             X              (m−1)                                                λX
+                   L(m) =          ℓ(yi , ŷi       + fm (xi )) + Ω(fm ),         Ω(f ) = γT +        w2 .          (6.2)
+                             i=1
+                                                                                                 2 j=1 j
+
+Ici T est le nombre de feuilles et wj leur score. En notant gi et hi les dérivées première et seconde
+de la perte par rapport à la sortie courante, une approximation du second ordre conduit, pour une
+feuille d’ensemble Ij , au poids optimal
+                                                                P
+                                                                    i∈Ij gi
+                                                     wj∗ = − P                .                                     (6.3)
+                                                                i∈Ij hi + λ
+
+Cette formulation explique le rôle de la régularisation et de la profondeur limitée. Le taux d’ap-
+prentissage 0,06 réduit la contribution de chaque arbre, et les 140 arbres sont construits selon la
+configuration retenue. Les valeurs théoriques de l’objectif ne sont pas des scores observés sur le test.
+
+                                                 Arbre 1                 Arbre 2          ...
+              Score initial                                                                       Score final
+                                                Correction              Correction
+                     Figure 6.2 – Construction séquentielle des corrections par boosting.
+
+  Pour la classification, la logloss moyenne mesure l’écart entre cible et score probabiliste. Pour la
+régression, l’objectif quadratique pénalise fortement les grandes erreurs. Les critères de sélection sont
+distincts : exactitude équilibrée pour la classification et MAE pour la régression. Le seuil de décision
+0,40 est déterminé à partir des prédictions internes hors échantillon ; il ne résulte pas du test final.
+
+
+
+
+Réseaux émergents sans fil                                     22                                               2026–2027
+6. Modèles de Machine Learning et sélection                                                    AI-WiNet
+
+
+
+
+                 Figure 6.3 – Comparaison des ensembles de variables en validation interne.
+
+   Les configurations sont examinées sur des blocs croissants. Les entrées enrichies sont retenues
+après comparaison ; la sélection initiale des schémas sur l’entraînement complet limite cependant
+l’indépendance des folds internes.
+
+
+
+
+                               Figure 6.4 – Compromis de seuil de décision.
+
+  Un seuil de score plus faible augmente généralement la sensibilité au prix d’alertes supplémentaires.
+Le seuil verrouillé est choisi sur les prédictions internes, puis conservé pour le test.
+
+
+6.5      Mesures de performance
+  La logloss de classification utilisée pour le suivi est −n−1 i [yi log pi + (1 − yi ) log(1 − pi )]. Le
+                                                                  P
+
+score de Brier n−1 i (pi − yi )2 évalue l’erreur quadratique du score probabiliste ; il complète la
+                   P
+
+discrimination mesurée par l’AUC ROC et l’Average Precision. L’accuracy est (V P + V N )/n. Une
+matrice de confusion rend les erreurs directement interprétables : un faux positif déclenche une
+inspection sans événement ultérieur dans la fenêtre, un faux négatif manque une origine positive.
+  Avec VP, VN, FP et FN, les mesures principales sont
+                           VP                                        VP
+                    P =           ,                           R=          ,                         (6.4)
+                        V P + FP                                   P + FN
+                                                                  V
+                              2V P                                         VN
+                                                                                 
+                   F1 =                  ,                  BA = 12 R +            .                (6.5)
+                        2V P + F P + F N                                V N + FP
+
+Réseaux émergents sans fil                          23                                          2026–2027
+6. Modèles de Machine Learning et sélection                                                 AI-WiNet
+
+
+Un épisode est une suite de hauts relevés contigus. Une alerte est attribuée au premier début éligible
+dans sa fenêtre. La déduplication compte chaque début une seule fois ; l’avance correspond au temps
+entre la première alerte utile et le début. Pour ei = ẑi − zi :
+                                                                          s
+                            1X                                                1X 2
+                      MAE =     |ei |,                        RMSE =              e ,            (6.6)
+                            n i                                               n i i
+                                    P       2
+                             2           i ei                             1X
+                         R =1− P                    ,           Biais =       ei .               (6.7)
+                                   i (zi   − z̄)2                         n i
+
+
+
+
+Réseaux émergents sans fil                              24                                   2026–2027
+7
+Résultats expérimentaux
+
+7.1      Comparaison des modèles en validation
+  La validation externe contient 125 origines de classification et 166 origines de régression. Elle
+permet de comparer les configurations finalistes ; ses résultats ne constituent pas une évaluation
+indépendante définitive. Les modèles XGBoost sont retenus pour les deux tâches avec 23 variables.
+Les références majoritaire et persistance classent toutes les origines de charge basse comme négatives.
+La référence toujours positive est utile pour révéler qu’un F1 élevé peut être obtenu au prix de
+nombreuses fausses alertes.
+                              Table 7.1 – Classification : résultats de validation
+
+              Méthode                             F1     Exact. équilibrée    Précision    Rappel
+              Majorité                          0,000                0,500         0,000     0,000
+              Persistance                       0,000                0,500         0,000     0,000
+              Tendance                          0,333                0,589         0,857     0,207
+              Toujours positive                 0,634                0,500         0,464     1,000
+              Logistique – 0,50                 0,769                0,783         0,763     0,776
+              Logistique – seuil interne        0,750                0,784         0,848     0,672
+              Forêt aléatoire – 0,50            0,838                0,848         0,831     0,845
+              Forêt aléatoire – seuil interne   0,838                0,848         0,831     0,845
+              XGBoost – 0,50                    0,862                0,871         0,862     0,862
+              XGBoost – seuil interne           0,871                0,876         0,818     0,931
+
+
+                               Table 7.2 – Régression : résultats de validation
+
+                                  Méthode               MAE      RMSE        R2
+                                  Persistance           2342,6   3075,5   -0,340
+                                  Moyenne mobile        2515,2   3230,6   -0,479
+                                  Tendance              2624,2   3372,5   -0,612
+                                  Ridge                 1364,7   1807,8    0,537
+                                  Forêt aléatoire       1143,4   1550,6    0,659
+                                  XGBoost                926,4   1319,2    0,753
+
+
+
+
+Réseaux émergents sans fil                               25                                          2026–2027
+7. Résultats expérimentaux                                                                  AI-WiNet
+
+
+
+
+                     Figure 7.1 – Comparaison des scores de classification en validation.
+
+   Le F1 de XGBoost au seuil 0,40 atteint 0,871, contre 0,333 pour la tendance récente et 0,838 pour
+la forêt aléatoire au seuil 0,50. Le seuil 0,40 anticipe 17 épisodes sur 17, avec 12 faux positifs.
+
+
+
+
+                              Figure 7.2 – Erreurs de régression en validation.
+
+ Le régresseur XGBoost atteint une MAE de 926,4 contre 2 342,6 pour la persistance. Ce résultat
+motive sa sélection mais doit être confirmé sur le test.
+
+
+7.2      Classification sur le test réservé
+
+                       Table 7.3 – Comparaison sur les 123 origines admissibles du test
+
+                       Méthode                            F1    BA     Épisodes    FP
+                       Tendance récente              0,262     0,575       8/23      0
+                       Toujours positive             0,745     0,500      23/23     50
+                       XGBoost 0,40                  0,857     0,841      21/23      7
+                       XGBoost 0,50 (secondaire)     0,851     0,850      21/23      4
+
+
+
+Réseaux émergents sans fil                           26                                     2026–2027
+7. Résultats expérimentaux                                                                  AI-WiNet
+
+
+  Le modèle principal obtient une exactitude de 0,837, une précision de 0,896, un rappel de 0,822 et
+une ROC-AUC de 0,937. Il anticipe 13 épisodes supplémentaires face à la tendance, mais génère sept
+faux positifs regroupés en cinq incidents rétrospectifs. L’avance médiane des épisodes détectés est de
+3 s contre 1,5 s. Les deux épisodes manqués restent une limite importante. Le seuil secondaire 0,50
+réduit les faux positifs sur le test, mais nous conservons le seuil fixé avant son ouverture.
+
+
+
+
+                               Figure 7.3 – Matrices de confusion sur le test.
+
+
+
+
+                         Figure 7.4 – Comparaison des performances événementielles.
+
+
+
+
+Réseaux émergents sans fil                           27                                      2026–2027
+7. Résultats expérimentaux                                                                    AI-WiNet
+
+
+
+
+                             Figure 7.5 – Courbes ROC et précision–rappel sur le test.
+
+  L’AUC ROC de 0,937 traduit une discrimination élevée sur la population de test. L’Average
+Precision atteint 0,936 ; le score de Brier vaut 0,113. Ces métriques n’impliquent pas une calibration
+parfaite du score.
+
+
+
+
+                         Figure 7.6 – Chronologie des alertes et des épisodes observés.
+
+  Les alertes individuelles sont liées au premier début d’épisode accessible dans leur fenêtre. La
+déduplication donne 21 débuts anticipés et deux manqués ; l’avance médiane est de 3 s pour les
+débuts détectés.
+                       Table 7.4 – Matrice de confusion XGBoost, 123 origines de test
+
+                                               Prédit négatif     Prédit positif
+                                Réel négatif                 43                 7
+                                Réel positif                 13                60
+
+
+  La précision 60/(60 + 7) = 0, 896 mesure la proportion de prédictions positives correctes. Le rappel
+60/(60 + 13) = 0, 822 est une mesure par origine, différente du rappel par épisode 21/23 = 0, 913.
+L’exactitude équilibrée combine rappel et spécificité 43/50 = 0, 860. Il faut conserver les deux échelles
+
+Réseaux émergents sans fil                              28                                     2026–2027
+7. Résultats expérimentaux                                                                     AI-WiNet
+
+
+de mesure : plusieurs origines peuvent précéder un même événement.
+
+
+7.3      Régression à cinq relevés
+
+                         Table 7.5 – Comparaison des erreurs sur 166 origines de test
+
+                               Méthode             MAE      RMSE            R2
+                               Persistance         2314,3    2892,6    −0, 261
+                               Moyenne mobile      2325,9    2973,4    −0, 332
+                               Tendance            2500,4    3164,2    −0, 509
+                               XGBoost             1019,7    1536,8     0,644
+
+
+   Le gain relatif est 100(1 − 1019, 7/2314, 3) = 55, 9 %. Le modèle reste imparfait sur les 48 cibles
+élevées : MAE de 1 637 et biais de −1 406, 6. Au rang cible 1122, la valeur 14 015 est prévue à
+seulement 8 109,7. Les pics peuvent donc être sous-estimés malgré le gain global. Les prévisions sont
+alignées à leur instant cible, et non à l’origine.
+
+
+
+
+                  Figure 7.7 – Prévisions ponctuelles alignées sur les observations futures.
+
+
+
+
+                   Figure 7.8 – Erreurs de prévision globales et pendant les hauts relevés.
+
+
+Réseaux émergents sans fil                           29                                        2026–2027
+7. Résultats expérimentaux                                                                  AI-WiNet
+
+
+
+
+                             Figure 7.9 – Résidus et erreurs pendant les hauts relevés.
+
+  Le résidu est défini comme prévision moins observation. Un biais négatif sur les pics indique une
+sous-estimation moyenne ; il ne faut pas corriger le modèle à partir de ce test. Une validation future
+sur une trace indépendante serait nécessaire pour évaluer une éventuelle stratégie de correction.
+
+
+7.4      Stabilité et portée
+
+                                    Table 7.6 – Comparaison validation et test
+
+                                  Indicateur                 Validation     Test
+                                  F1                              0,871    0,857
+                                  Exactitude équilibrée           0,876    0,841
+                                  Épisodes anticipés              17/17    21/23
+                                  Faux positifs                      12        7
+                                  MAE                             926,4   1019,7
+                                  RMSE                           1319,2   1536,8
+
+
+  La proportion d’origines positives passe de 46,4 à 59,3 %. Les performances reculent, tout en
+restant supérieures aux références principales. Les fenêtres se recouvrent ; les origines ne sont pas
+des expériences indépendantes. Nous ne revendiquons ni significativité statistique ni généralisation
+hors de cette trace.
+
+
+
+
+Réseaux émergents sans fil                              30                                   2026–2027
+7. Résultats expérimentaux                                                                  AI-WiNet
+
+
+
+
+                       Figure 7.10 – Stabilité des performances entre validation et test.
+
+  Le test présente une proportion de cibles positives plus élevée. Le F1 recule de 0,014 et la MAE
+augmente de 93,3 unités source. Ces différences rappellent que les métriques obtenues sur une seule
+trace ne constituent pas une garantie de généralisation.
+
+
+
+
+                              Figure 7.11 – Synthèse des performances finales.
+
+  Les gains par rapport aux références sont observés pour deux tâches complémentaires. Les résultats
+quantifient une qualité prédictive, pas les conséquences d’une action sur un réseau.
+
+
+
+
+Réseaux émergents sans fil                            31                                    2026–2027
+8
+Intelligence artificielle explicable
+
+  TreeSHAP décompose la sortie des modèles d’arbres en une base et des contributions [8, 11] :
+                                                              23
+                                                              X
+                                               f (x) = ϕ0 +         ϕj .                                 (8.1)
+                                                              j=1
+
+
+Pour le classifieur, f est en log-odds et p = 1/(1 + e−f ). Pour le régresseur, les contributions sont en
+unité source PRB UL. Les amplitudes entre modèles ne sont donc pas comparables. L’importance
+globale est la moyenne des |ϕj |. Les contributions natives XGBoost et SHAP concordent sur 123
+origines de classification et 166 de régression ; l’erreur maximale de reconstruction vaut 1, 65 × 10−7
+après sigmoïde et 0,00512 unité source respectivement.
+
+
+8.1      Valeurs de Shapley et convention TreeSHAP
+   La valeur de Shapley attribue une contribution à chaque joueur d’un jeu coopératif. Dans
+l’explicabilité, les joueurs sont les caractéristiques du modèle. Pour un ensemble N de M variables,
+la contribution de j s’écrit
+                                      X      |S|!(M − |S| − 1)!
+                             ϕj =                               [v(S ∪ {j}) − v(S)].                     (8.2)
+                                    S⊆N \{j}
+                                                    M!
+
+La fonction v représente une sortie du modèle sous une convention de disponibilité des variables.
+TreeSHAP exploite la structure des arbres pour calculer efficacement ces contributions [8, 10]. Le
+calcul utilisé repose sur les contributions natives de XGBoost ; la convention dépend de la couverture
+des chemins des arbres. Pour le classifieur, la base vaut −0, 117104 en log-odds. Pour le régresseur,
+la base vaut 6 174,261 en unité source. La somme sur les 23 contributions reproduit la sortie brute,
+puis la sigmoïde restitue le score de classification.
+
+                                Table 8.1 – Contrôles d’additivité sur le test
+
+                    Modèle             Origines    Écart maximal de reconstruction
+                    Classification           123                              1, 65 × 10−7 (score)
+                    Régression               166                           0,00512 (unité source)
+
+
+
+
+Réseaux émergents sans fil                              32                                           2026–2027
+8. Intelligence artificielle explicable                                                       AI-WiNet
+
+
+
+
+                         Figure 8.1 – Importance globale des variables du classifieur.
+
+
+
+
+                         Figure 8.2 – Importance globale des variables du régresseur.
+
+  Le débit UL actuel domine la classification, tandis que l’écart-type des PRB UL sur 20 relevés
+domine la régression. La pente sur cinq relevés, le débit courant et la variabilité UL figurent dans les
+deux top cinq. Les attributions reflètent le comportement du modèle, notamment ses interactions
+entre KPI corrélés, et ne démontrent aucun mécanisme causal.
+  Au rang 1006, le score de 0,963 déclenche une fausse alerte ; les PRB retardés de 20 relevés et la
+moyenne sur dix relevés contribuent positivement. Pour le début manqué au rang 1076, la meilleure
+origine obtient 0,371, sous 0,40. Ces cas rappellent qu’un score élevé n’est pas une garantie et que la
+connaissance du futur est nécessaire pour qualifier une erreur.
+
+
+
+
+Réseaux émergents sans fil                            33                                       2026–2027
+8. Intelligence artificielle explicable                                                     AI-WiNet
+
+
+
+
+                      Figure 8.3 – Explications locales des erreurs et cas événementiels.
+
+
+
+
+                       Figure 8.4 – Distribution signée des contributions du classifieur.
+
+  Les contributions varient avec les valeurs des KPI et le contexte des autres entrées. Le débit UL
+actuel contribue en moyenne négativement dans son quartile inférieur et positivement dans son
+quartile supérieur ; cette tendance n’est pas une loi causale.
+
+
+
+
+Réseaux émergents sans fil                            34                                    2026–2027
+8. Intelligence artificielle explicable                                                         AI-WiNet
+
+
+
+
+                             Figure 8.5 – Exemples de décisions correctement classées.
+
+  Les cas corrects permettent de suivre les contributions qui soutiennent ou réduisent le score. Le
+rang 998 est un vrai positif ; le rang 1081 un vrai négatif. La qualification est rétrospective.
+
+
+
+
+                   Figure 8.6 – Explications de prévisions proches et de pics sous-estimés.
+
+  Au rang 1117, le régresseur prévoit 8 109,7 pour une cible de 14 015. L’écart-type UL contribue
+positivement à la sortie, mais l’ensemble des contributions ne suffit pas à atteindre la valeur réellement
+observée.
+
+
+
+
+Réseaux émergents sans fil                              35                                       2026–2027
+8. Intelligence artificielle explicable                                                        AI-WiNet
+
+
+
+
+                              Figure 8.7 – Comparaison des rangs d’importance.
+
+  Trois entrées sont communes aux top cinq : le débit UL courant, la pente sur cinq relevés et la
+variabilité UL sur vingt relevés. Seuls les rangs et les familles de variables sont comparables entre les
+deux modèles, pas les amplitudes.
+
+
+8.2      Sensibilité exploratoire et interprétation réseau
+   Des décalages circulaires de familles de KPI en validation constituent une analyse complémentaire.
+Les décalages de 20, 40 et 60 rangs dans les deux sens conservent la structure interne de chaque
+famille, mais peuvent créer des couples UL/DL peu plausibles. La perte médiane d’Average Precision
+est de 0,4385 pour la famille UL contre 0,0225 pour DL ; la hausse médiane de MAE est de 1 541,5
+contre 470,6. Ces résultats restent exploratoires et ne constituent ni un test causal ni une justification
+de suppression d’entrées après le test. En pratique, les attributions servent à proposer une piste
+d’inspection du trafic ou de la variabilité, sans affirmer qu’une modification de la variable réduira le
+risque.
+
+
+
+
+Réseaux émergents sans fil                          36                                          2026–2027
+9
+Moteur intelligent d’aide à la décision
+
+9.1      Architecture logicielle et moteur
+  Le prototype local sépare la collecte historique, la construction des variables, les deux modèles
+verrouillés, TreeSHAP, les règles de décision et l’interface Streamlit. Les modèles et résultats sont
+conservés avec leurs empreintes. Le moteur reçoit les 21 relevés disponibles à l’origine et ne consulte
+pas les cibles futures. Les recommandations sont des pistes d’inspection, non des commandes réseau.
+
+
+
+
+                              Figure 9.1 – Architecture du moteur de décision.
+
+
+                              Table 9.1 – Politique AI-WiNet-1.0, par priorité
+
+ État
+                             Condition
+ Indisponible                Historique ou inférence invalide
+ Forte utilisation           ut ≥ 8005 ; classifieur non applicable
+ Alerte préventive           ut < 8005 et pt ≥ 0, 40
+ Vigilance                   ut < 8005, pt < 0, 40, ẑt ≥ 8005
+ Surveillance normale        Autres cas valides
+
+
+
+
+Réseaux émergents sans fil                           37                                      2026–2027
+9. Moteur intelligent d’aide à la décision                                                         AI-WiNet
+
+
+
+
+                             Figure 9.2 – Ordre de priorité des états du moteur.
+
+  La forte utilisation observée est prioritaire lorsque les PRB atteignent le seuil. Le classifieur
+n’est alors pas applicable. En charge basse, l’alerte événementielle prime sur la vigilance issue de la
+régression.
+
+
+9.2      Recommandations et incidents
+
+                               Table 9.2 – Politique d’inspection selon l’état
+
+
+ État                              Action proposée, non exécutée
+ Normal                            Continuer la collecte et la surveillance
+ Vigilance                         Examiner la tendance, la variabilité et les KPI de service
+ Alerte                            Inspecter la demande montante et les ressources disponibles
+ Forte utilisation                 Vérifier la capacité réelle, les performances et les files si accessibles
+ Indisponible                      Signaler le défaut technique et vérifier l’historique ou les modèles
+
+
+  Chaque suite d’alertes préventives consécutives aux rangs bruts constitue un incident opérationnel.
+Seule la première alerte déclenche une notification. Une interruption clôt l’incident au dernier rang
+d’alerte. Ce regroupement réduit les notifications répétitives sans changer les prédictions. Les cinq
+incidents de fausse alerte appartiennent à l’évaluation rétrospective et sont définis selon les faux
+positifs, non selon les suites d’alertes opérationnelles.
+
+
+
+
+Réseaux émergents sans fil                            38                                            2026–2027
+9. Moteur intelligent d’aide à la décision                                                    AI-WiNet
+
+
+
+
+                             Figure 9.3 – Chronologie des états et prévisions du replay.
+
+ Les 171 relevés du test sont rejoués dans l’ordre ; les cinq dernières prévisions restent disponibles
+mais leurs cibles sont hors trace. Les résultats futurs ne participent pas à la décision.
+
+                                  Table 9.3 – Quatre exemples réels de décisions
+
+                             Rang     État                PRB UL       Score    Prévision
+                                967   Alerte                    6064   0,940       6818,2
+                                973   Forte utilisation        10582     n.a.      3748,5
+                                974   Normal                    7078   0,363       3785,7
+                               1083   Vigilance                 3758   0,253       9770,3
+
+
+   Le rang 967 est particulièrement utile pour distinguer le franchissement possible dans la fenêtre et
+le niveau ponctuel au cinquième relevé. Une alerte peut être correcte même si la prévision ponctuelle
+est sous le seuil. Le rang 1083 montre le cas inverse : le score est inférieur à 0,40, mais la prévision
+est élevée. Le moteur choisit alors la vigilance.
+
+
+
+
+Réseaux émergents sans fil                                39                                   2026–2027
+10
+Conception et réalisation de la plateforme AI-WiNet
+
+10.1       Interfaces et démonstration
+   Command Center synthétise les résultats historiques et le pipeline. Network Analytics filtre les
+séries, distributions et corrélations. Predictive Intelligence montre séparément le score événementiel
+et la prévision ponctuelle. Explainable AI présente les contributions globales et locales. Live Replay
+rejoue les observations, produit les recommandations et journalise les incidents. Scientific Evaluation
+expose le protocole, les résultats et les limites.
+
+
+10.2       Command Center
+   La vue d’accueil présente les métriques historiques du test et le pipeline complet. Les résultats
+ne sont pas des mesures instantanées du replay. Les deux branches de prédiction sont reliées à
+l’explicabilité et au moteur.
+
+
+
+
+                             Figure 10.1 – Command Center, vue finale.
+
+
+
+
+Réseaux émergents sans fil                        40                                          2026–2027
+10. Conception et réalisation de la plateforme AI-WiNet                                          AI-WiNet
+
+
+
+10.3       Network Analytics
+
+
+
+
+                               Figure 10.2 – Interface d’exploration des KPI.
+
+   La sélection temporelle et les filtres UL/DL permettent d’examiner les mesures, les distributions
+et les corrélations. Les résultats affichés dépendent de la sélection ; l’export CSV permet de réutiliser
+les observations filtrées.
+
+
+10.4       Predictive Intelligence
+  La page distingue le score de classification et la valeur prévue à t+5. Le graphique sépare l’historique
+connu du point prédit. La consultation rétrospective est explicitement distincte.
+
+
+
+
+                 Figure 10.3 – Interface de prédiction, fenêtre événementielle et point futur.
+
+
+
+
+Réseaux émergents sans fil                            41                                         2026–2027
+10. Conception et réalisation de la plateforme AI-WiNet                                      AI-WiNet
+
+
+
+10.5       Explainable AI
+
+
+
+
+                             Figure 10.4 – Interface d’explicabilité globale et locale.
+
+  Les classements de contributions sont présentés séparément selon le modèle. L’utilisateur peut
+examiner des cas réels ; les contributions locales sont exprimées sur l’échelle correcte et ne sont pas
+interprétées comme des causes physiques.
+
+
+10.6       Live Replay
+  La lecture historique reproduit l’arrivée progressive des observations. Les commandes de lecture, de
+pause et de changement de vitesse agissent sur un curseur unique. Le moteur reçoit les 21 observations
+déjà disponibles.
+
+
+
+
+                                  Figure 10.5 – Vue principale du Live Replay.
+
+   Au rang 967, le score 0,940 déclenche une alerte alors que la prévision ponctuelle vaut 6 818,2. Il
+n’y a pas contradiction : le premier modèle porte sur toute la fenêtre. Au rang 1083, la prévision
+9 770,3 et le score 0,253 donnent une vigilance. Le rang 973 présente 10 582 PRB UL et le classifieur
+est non applicable.
+
+Réseaux émergents sans fil                              42                                    2026–2027
+10. Conception et réalisation de la plateforme AI-WiNet                                     AI-WiNet
+
+
+
+
+                             Figure 10.6 – Transition du Live Replay : rang 972.
+
+  Les PRB UL valent 7 121, le score 0,926 et la prévision 8 217,4. Le bandeau doit donc indiquer
+une alerte préventive.
+
+
+
+
+                             Figure 10.7 – Transition du Live Replay : rang 973.
+
+   Le rang suivant atteint 10 582 PRB UL. L’état devient forte utilisation observée et le score du
+classifieur est non applicable. Le rendu final synchronise les mesures, l’état et les recommandations.
+
+
+
+
+Réseaux émergents sans fil                           43                                      2026–2027
+10. Conception et réalisation de la plateforme AI-WiNet                                     AI-WiNet
+
+
+
+10.7       Scientific Evaluation
+
+
+
+
+                              Figure 10.8 – Interface d’évaluation scientifique.
+
+  La page expose le protocole, les résultats de classification et de régression, la comparaison
+validation–test et les limitations. Elle donne accès aux figures et comptes rendus, sans modifier les
+modèles.
+
+
+10.8       Architecture logicielle et déploiement local
+   La séparation des responsabilités facilite la maintenance : les modèles et leur configuration sont
+chargés par les services, les données immuables peuvent être mises en cache, et chaque session dispose
+de son propre moteur de décision. Les pages utilisent les sorties structurées du moteur plutôt que
+de réimplémenter sa politique. Les résultats rétrospectifs sont isolés des informations disponibles à
+l’origine.
+
+                               Table 10.1 – Principaux modules du prototype
+
+ Composant
+                             Responsabilité
+ phase03_features.py         Construction causale des 23 variables
+ classifier.joblib           Score d’apparition d’un épisode
+ regressor.joblib            Prévision numérique à cinq relevés
+ explainability.py           Contributions TreeSHAP locales
+ decision_engine.py          État, recommandation, journal et incidents
+ streamlit_app.py            Navigation et présentation des six vues
+
+
+  Le prototype fonctionne localement et n’exige pas de connexion permanente à Internet. La com-
+mande de lancement standard est python -m streamlit run app/streamlit_app.py. Le lanceur
+PowerShell peut être bloqué par la politique locale ; la commande standard est donc retenue pour la
+démonstration. Aucune modification de sécurité du système n’est nécessaire.
+
+
+10.9       Vérification logicielle
+  Le replay complet génère 171 décisions : 55 normales, une vigilance, 67 alertes, 48 fortes utili-
+sations et aucune indisponibilité. Les alertes consécutives ouvrent 26 notifications opérationnelles.
+
+Réseaux émergents sans fil                            44                                     2026–2027
+10. Conception et réalisation de la plateforme AI-WiNet                                        AI-WiNet
+
+
+Ce regroupement ne modifie pas les scores scientifiques ; les cinq incidents de fausse alerte sont
+rétrospectifs et distincts. Les dernières cinq origines ont des prévisions dont la cible dépasse la trace.
+L’audit final déclare 26 tests réussis, 24 empreintes concordantes et des essais navigateur aux deux
+résolutions, avec accès externes bloqués. Une incohérence de rendu entre les rangs 972 et 973 a été
+corrigée par publication d’un instantané unique.
+
+
+
+
+                             Figure 10.9 – Répartition des états et incidents du replay.
+
+
+
+
+Réseaux émergents sans fil                               45                                     2026–2027
+11
+Discussion et perspectives
+
+  Le gain prédictif observé constitue un argument en faveur d’une supervision enrichie par l’IA. En
+revanche, la trace d’un seul UE, la courte durée, l’incertitude sur certaines unités et la dépendance
+temporelle interdisent une conclusion générale. Les faux positifs coûtent de l’attention humaine et les
+faux négatifs peuvent faire manquer une inspection. Le délai de trois secondes est une avance médiane
+pour les événements détectés, pas un délai garanti de réaction du réseau. Les temps d’inférence ne
+comprennent pas toute la chaîne d’acquisition, de calcul et de transport.
+   Du point de vue de la maturité, l’architecture O-RAN dispose de spécifications publiées et
+d’exemples expérimentaux de xApps. AI-WiNet reste un prototype logiciel validé localement sur
+données historiques. Nous proposons une maturité indicative proche du TRL 4 [12] (validation de
+composants en environnement de laboratoire), sans certification ni démonstration sur un réseau
+opérationnel. Pour franchir une étape, il faudrait des traces indépendantes multi-UE, des mesures
+de capacité, une définition de congestion fondée sur la dégradation de service, une validation de la
+calibration et un banc d’intervention. Une intégration éventuelle avec un RIC nécessiterait en outre
+la sécurité des interfaces, la vérification des contraintes temporelles et des mécanismes de retour à
+une politique sûre.
+
+
+11.1       Maturité technologique : argumentation
+
+                         Table 11.1 – Lecture indicative de la maturité du prototype
+
+ Niveau
+                             Éléments disponibles                    Limite ou condition restante
+ TRL 2–3                     Concept, preuves de faisabilité et mo- Pas d’intervention réseau
+                             dèles comparés
+ TRL 4                       Intégration logicielle et vérification sur Validation locale uniquement
+                             trace de laboratoire
+ TRL 5 et au-delà            Non démontré                               Environnement représentatif, mesures
+                                                                        multi-UE et interventions contrôlées
+
+
+  L’estimation TRL 4 est un positionnement indicatif, fondé sur les composants intégrés et les
+vérifications déclarées. Elle ne signifie pas qu’une solution O-RAN opérationnelle a été certifiée. Le
+passage à une expérimentation représentative suppose de séparer la collecte, la prédiction et l’action,
+de mesurer les effets de cette dernière, puis de contrôler sa sécurité et sa latence.
+
+
+11.2       Perspectives expérimentales
+  Une campagne indépendante devrait comporter plusieurs terminaux, plusieurs configurations de
+charge, des mesures de capacité et des indicateurs de service. Il faudrait définir la congestion par des
+observations de demande non satisfaite, de files, de pertes ou de dégradation de délai, puis comparer
+une politique réactive à une politique prédictive sous conditions identiques. Le protocole pourrait
+mesurer le coût des fausses alertes, la stabilité des interventions et leur impact sur la QoS. Une autre
+priorité est la validation de la calibration des scores, ainsi que l’évaluation de la sous-estimation des
+pics sur des données distinctes. Aucun de ces essais n’est présenté comme déjà réalisé.
+
+
+
+Réseaux émergents sans fil                               46                                         2026–2027
+12
+Conclusion générale
+
+   AI-WiNet montre que, sur la trace étudiée, deux modèles XGBoost peuvent améliorer l’anticipation
+des épisodes de forte utilisation relative et la prévision des PRB UL par rapport aux références
+principales. Le classifieur anticipe 21 des 23 épisodes du test, avec une avance médiane de trois
+secondes ; la régression réduit la MAE de 55,9 %. L’explicabilité et le replay causal rendent ces
+résultats accessibles dans un prototype d’aide à la décision. La prochaine étape scientifique consiste à
+évaluer la généralisation et les effets d’interventions sur un réseau indépendant, plutôt qu’à assimiler
+les gains de prédiction à une amélioration de la QoS.
+
+
+
+
+Réseaux émergents sans fil                        47                                           2026–2027
+Références                                                                              AI-WiNet
+
+
+
+Références
+
+ [1] 3GPP, TS 38.211, NR ; Physical channels and modulation, Rel. 16. https://www.3gpp.org/
+     dynareport/38211.htm
+ [2] 3GPP, TS 23.501, System architecture for the 5G System. https://www.3gpp.org/dynareport/
+     23501.htm
+ [3] ETSI, TS 103 982 V14.0.0, O-RAN Architecture Description. https://www.etsi.org/deliver/
+     etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf
+ [4] L. Bonati, M. Polese, S. D’Oro, S. Basagni et T. Melodia, An Open Toolbox for Data Collection
+     and Experimentation with AI in O-RAN, 2022. https://arxiv.org/abs/2202.10318
+ [5] CTTCADAPTRU, OAI-KPM-dataset, dépôt GitHub, licence CC0, consulté le 11 décembre
+     2026 selon la note de provenance. https://github.com/CTTCADAPTRU/OAI-KPM-dataset
+ [6] L. Breiman, Random Forests, Machine Learning, 45, 5–32, 2001. https://doi.org/10.1023/A:
+     1010933404324
+ [7] T. Chen et C. Guestrin, XGBoost : A Scalable Tree Boosting System, KDD, 2016. https:
+     //arxiv.org/abs/1603.02754
+ [8] S. M. Lundberg et al., From local explanations to global understanding with explainable
+     AI for trees, Nature Machine Intelligence, 2, 56–67, 2020. https://doi.org/10.1038/
+     s42256-019-0138-9
+ [9] O-RAN Software Community, O-RAN Architecture Overview. https://docs.o-ran-sc.org/
+     en/n-release/architecture/architecture.html
+[10] S. M. Lundberg et S.-I. Lee, A Unified Approach to Interpreting Model Predictions, NeurIPS,
+     2017. https://arxiv.org/abs/1705.07874
+[11] XGBoost, Python API Reference, documentation des contributions natives. https://xgboost.
+     readthedocs.io/en/stable/python/python_api.html
+[12] NASA, Technology Readiness Levels. https://esto.nasa.gov/trl/
+
+
+
+
+Réseaux émergents sans fil                     48                                        2026–2027
+A
+Reproductibilité et ressources
+
+   Les exports de phase 04 sont la référence pour les résultats finaux. Le manifeste conserve les
+empreintes des modèles ; les contrôles de phase 08 documentent les tests de non-régression. Le
+dossier de ressources permet de consulter les statistiques descriptives, les prédictions par origine,
+les métriques par épisode et les contributions TreeSHAP. Le fichier de provenance décrit le classeur
+public, identique au fichier local selon la vérification d’empreinte.
+
+                                  Table A.1 – Traçabilité des résultats
+
+ Phase
+             Éléments de preuve
+ 01          Rapport qualité, statistiques et corrélations
+ 02          Dictionnaire, configurations, baselines et contrôles de fuite
+ 03          Comparaisons de validation, métadonnées et sélection
+ 04          Prédictions, scores, manifeste des modèles
+ 05          Contributions et contrôles d’additivité
+ 06          Journal des décisions et incidents
+ 07–08       Contrôles d’intégration, captures et audit final
+
+
+A.1       Commandes de vérification
+python -B -m unittest discover -s tests -v
+python -m streamlit run app/streamlit_app.py
+
+Les modèles sont verrouillés : aucun nouvel entraînement n’est nécessaire pour la démonstration.
+Les 26 tests déclarés réussis portent sur le moteur, les sessions et le rendu. Les 24 empreintes
+vérifiées concordent avec les artefacts précédents. Le test n’est pas réutilisé pour sélectionner des
+configurations.
+
+
+
+
+Réseaux émergents sans fil                          49                                      2026–2027
+

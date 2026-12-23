@@ -1,0 +1,68 @@
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Grille NR et positions relatives de deux allocations. Schéma pédagogique hors échelle.}}{2}{figure.caption.7}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Position du prototype par rapport aux fonctions O-RAN et au chemin des mesures. Les pointillés indiquent l’archivage des KPM.}}{3}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Distribution des PRB UL et DL sur les 1\,138 relevés.}}{5}{figure.caption.13}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Distribution des débits par sens et concentration des faibles valeurs en DL.}}{5}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Dispersion interquartile et valeurs extrêmes des principaux KPI.}}{6}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Corrélations linéaires de Pearson des mesures KPM.}}{6}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Comparaison des dépendances monotones par corrélation de Spearman.}}{7}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Association observée entre les ressources et le débit montants.}}{7}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Évolution temporelle des PRB UL et DL dans la trace.}}{8}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Évolution temporelle des débits montants et descendants.}}{8}{figure.caption.20}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Évolution temporelle du délai RLC en sens descendant.}}{8}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Tendances locales mises en évidence par moyennes mobiles rétrospectives.}}{9}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Autocorrélation empirique des séries principales à différents retards.}}{9}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Épisodes au-dessus du quantile descriptif Q90 sur la trace complète.}}{9}{figure.caption.22}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Frontières du découpage chronologique de la trace KPM.}}{10}{figure.caption.24}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Historique disponible à une origine et fenêtre d’évaluation postérieure.}}{11}{figure.caption.25}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Dépendances entre caractéristiques extraites à partir des historiques radio.}}{11}{figure.caption.26}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Origines positives et négatives selon la définition de la cible future.}}{13}{figure.caption.27}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Repères relatifs estimés sur le bloc d’entraînement et appliqués aux séries.}}{13}{figure.caption.28}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Éligibilité et répartition des classes selon le seuil et l’horizon.}}{14}{figure.caption.29}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Origines d’anticipation précédant un début d’épisode de forte utilisation.}}{14}{figure.caption.30}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Agrégation parallèle des arbres et corrections séquentielles par boosting.}}{15}{figure.caption.31}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Comparaison chronologique interne des schémas compact et enrichi.}}{16}{figure.caption.32}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Compromis de décision lorsque le seuil de score varie.}}{16}{figure.caption.33}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {7.1}{\ignorespaces Scores de classification par origine sur la validation chronologique.}}{19}{figure.caption.37}%
+\contentsline {figure}{\numberline {7.2}{\ignorespaces Erreurs de régression sur la validation, globalement et pendant les hauts relevés.}}{19}{figure.caption.38}%
+\contentsline {figure}{\numberline {7.3}{\ignorespaces Matrice de confusion de la tendance récente et du classifieur XGBoost verrouillé.}}{20}{figure.caption.41}%
+\contentsline {figure}{\numberline {7.4}{\ignorespaces Discrimination des scores sur le test, courbes ROC et précision–rappel.}}{20}{figure.caption.42}%
+\contentsline {figure}{\numberline {7.5}{\ignorespaces Épisodes anticipés et manqués par méthode sur le test.}}{21}{figure.caption.43}%
+\contentsline {figure}{\numberline {7.6}{\ignorespaces Alignement temporel des préalertes et des épisodes de forte utilisation observés.}}{21}{figure.caption.44}%
+\contentsline {figure}{\numberline {7.7}{\ignorespaces Prévisions ponctuelles et observations alignées sur le cinquième relevé.}}{22}{figure.caption.46}%
+\contentsline {figure}{\numberline {7.8}{\ignorespaces MAE globale et MAE pendant les hauts relevés par méthode de régression.}}{22}{figure.caption.47}%
+\contentsline {figure}{\numberline {7.9}{\ignorespaces Distribution des résidus et sous-estimation de pics sur le test.}}{22}{figure.caption.48}%
+\contentsline {figure}{\numberline {7.10}{\ignorespaces Évolution des indicateurs mesurés sur la validation et le test chronologiques.}}{23}{figure.caption.50}%
+\contentsline {figure}{\numberline {7.11}{\ignorespaces Synthèse des résultats d’anticipation et des erreurs de prévision.}}{23}{figure.caption.51}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Importance globale TreeSHAP du classifieur, en log-odds.}}{25}{figure.caption.53}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Importance globale TreeSHAP du régresseur, en unité source des PRB UL.}}{25}{figure.caption.54}%
+\contentsline {figure}{\numberline {8.3}{\ignorespaces Rangs d’importance des variables des deux modèles sur le test.}}{26}{figure.caption.55}%
+\contentsline {figure}{\numberline {8.4}{\ignorespaces Dispersion des contributions signées du classifieur par variable.}}{26}{figure.caption.56}%
+\contentsline {figure}{\numberline {8.5}{\ignorespaces Contributions locales aux décisions correctement classées.}}{27}{figure.caption.57}%
+\contentsline {figure}{\numberline {8.6}{\ignorespaces Explications de fausses alertes, d’omissions et de cas événementiels.}}{27}{figure.caption.58}%
+\contentsline {figure}{\numberline {8.7}{\ignorespaces Contributions signées des prévisions proches de leur cible et des pics sous-estimés.}}{27}{figure.caption.59}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Architecture du moteur d’aide à la décision et journalisation de ses sorties.}}{28}{figure.caption.60}%
+\contentsline {figure}{\numberline {9.2}{\ignorespaces Ordre d’application des règles et traitement de l’état indisponible.}}{29}{figure.caption.62}%
+\contentsline {figure}{\numberline {9.3}{\ignorespaces Chronologie causale des observations, prévisions et états pendant le replay.}}{29}{figure.caption.63}%
+\contentsline {figure}{\numberline {9.4}{\ignorespaces Répartition des états et des notifications sur le bloc du replay.}}{29}{figure.caption.64}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {10.1}{\ignorespaces Accueil AI-WiNet, indicateurs du test réservé et activité PRB UL.}}{31}{figure.caption.66}%
+\contentsline {figure}{\numberline {10.2}{\ignorespaces Exploration temporelle des PRB UL, choix de l’intervalle et statistiques de la sélection.}}{32}{figure.caption.67}%
+\contentsline {figure}{\numberline {10.3}{\ignorespaces Résultats de classification et comparaison à la tendance récente sur le test réservé.}}{32}{figure.caption.68}%
+\contentsline {figure}{\numberline {10.4}{\ignorespaces Prévisions de régression alignées sur l’observation cible et comparaison de MAE.}}{32}{figure.caption.69}%
+\contentsline {figure}{\numberline {10.5}{\ignorespaces Live Intelligence au rang 969. Historique jusqu’au relevé courant et prévision ponctuelle au rang 974.}}{33}{figure.caption.70}%
+\contentsline {figure}{\numberline {10.6}{\ignorespaces Panneau TreeSHAP du rang 969. Contributions signées au score de classification.}}{34}{figure.caption.71}%
+\contentsline {figure}{\numberline {10.7}{\ignorespaces Chaîne fonctionnelle de la mesure KPM à l’inspection. La décision humaine est une étape possible en aval du prototype.}}{34}{figure.caption.72}%
+\contentsline {figure}{\numberline {10.8}{\ignorespaces Détail du rang 973. Forte utilisation observée et classification hors périmètre.}}{35}{figure.caption.74}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

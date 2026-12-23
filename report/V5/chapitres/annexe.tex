@@ -1,0 +1,29 @@
+\chapter{Reproductibilité et ressources}
+\label{ch:annexe}
+Les artefacts du projet retracent le passage du classeur à l’évaluation finale. Le tableau~\ref{tab:repro} précise la preuve de chaque phase. Les références expérimentales du rapport proviennent de ces artefacts, avec la phase 04 pour les métriques définitives et la phase 06 pour les états opérationnels.
+
+\begin{table}[htbp]\centering
+\caption{Traçabilité des résultats et vérifications}
+\label{tab:repro}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\entete Phase & Artefact principal & Usage \\\midrule
+01 & \code{data_quality_report.json} et statistiques & Provenance et qualité des KPM \\
+02 & \code{feature_dictionary.csv} et \code{temporal_split.json} & Entrées, blocs et contrôle temporel \\
+03 & Exports de validation et schémas de variables & Sélection des configurations \\
+04 & \code{final_metrics.json}, manifeste et prédictions & Résultats du test et empreintes des modèles \\
+05 & \code{explainability_checks.json} et contributions & Additivité et interprétation locale \\
+06 & \code{decision_log.csv} et \code{decision_summary.json} & États, recommandations et notifications \\
+07–08 & Comptes rendus et contrôles historiques & Intégration, rejeu et audit de l’interface historique \\
+V4 & Captures et exécution des tests existants & Contrôle de l’interface actuelle et du document \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Lancement et tests}
+Depuis la racine du dépôt, les commandes suivantes exécutent la suite existante et lancent l’application actuelle.
+\begin{verbatim}
+python -B -m unittest discover -s tests -v
+python -m streamlit run app/ai_winet.py
+\end{verbatim}
+Le lanceur PowerShell \code{launch_ai_winet.ps1} sélectionne la même entrée. Son option \code{-Legacy} ouvre l’interface historique à six vues via \code{app/streamlit_app.py}. Le chargement des modèles verrouillés utilise les fichiers présents dans \code{models/}. L’application de démonstration fonctionne à partir des artefacts locaux.
+
+\section{Compilation du rapport}
+Le projet LaTeX s’ouvre sur \code{main.tex}. La compilation utilise pdfLaTeX, avec les fichiers de chapitres, les figures et la bibliographie référencés par chemins relatifs. Les graphiques scientifiques sont intégrés comme PDF vectoriels et les captures comme PNG. Les index et références croisées sont actualisés lors des passes successives.

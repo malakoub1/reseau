@@ -1,0 +1,24 @@
+\chapter{Discussion et perspectives}
+\label{ch:discussion}
+La comparaison chronologique montre un gain de prédiction sur la fin de la trace. Sa durée, l’unicité de l’UE et la dépendance temporelle restreignent la diversité des situations évaluées. Pour exploiter l’avance médiane de trois secondes, il faudrait mesurer le délai complet de la collecte des KPM à la décision.
+
+\section{Erreurs et conséquences opérationnelles}
+Au rang 1006, le score \num{0.963} déclenche une alerte au seuil de \num{0.40}. Le maximum futur de 7\,980 reste sous le seuil radio de 8\,005. Les configurations apprises peuvent donner un score élevé à une trajectoire proche du seuil. TreeSHAP explique le score, tandis que la classe réelle dépend des cinq observations ultérieures. Lire \num{0.963} comme une fréquence d’environ \qty{96.3}{\percent} demanderait de vérifier la calibration sur des données indépendantes.
+
+Une fausse alerte mobilise l’opérateur, tandis qu’une omission peut retarder l’inspection. Le biais de \num{-1406.6} sur les pics signale un risque de sous-estimation. L’opérateur peut confronter les prévisions aux files, à la capacité et au service observé. Une validation complémentaire comparerait le rappel à budget d’alertes fixé.
+
+\section{Généralisation et intégration}
+Des sessions plus longues, d’abord multi-UE puis multi-cellules, permettraient d’isoler les effets de la concurrence et des interférences. Des tests sur sessions entières compléteraient les simulations avec ns-3 et le module NR 5G-LENA, qui permettent de faire varier la demande, la mobilité et la capacité~\cite{lena}.
+
+Une intégration O-RAN commencerait par vérifier les KPM et les délais en observation parallèle. Une xApp dépendrait de la compatibilité avec le Near-RT RIC. Une intervention contrôlée demanderait une politique autorisée et un retour à un état sûr. Une comparaison à demande égale mesurerait alors l’effet sur la QoS~\cite{oran,osc}. Le tableau~\ref{tab:perspectives} précise les validations à mener.
+
+\begin{table}[htbp]\centering\small
+\caption{Limites du prototype et validations futures}\label{tab:perspectives}
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}YYY@{}}\toprule
+\entete Limite actuelle & Conséquence scientifique & Amélioration proposée & Validation future \\\midrule
+Trace courte, un UE & Faible diversité d’événements & Acquérir plusieurs sessions et UE & Test sur sessions et UE tenus à l’écart \\
+Banc unique & Transfert multi-cellules inconnu & Varier topologie, canaux et demande & Simulation ns-3 et comparaison sur banc instrumenté \\
+Scores non calibrés & Risque associé au score incertain & Comparer calibration et seuils & Fiabilité et rappel à budget d’alertes fixé \\
+Pics sous-estimés & Ampleur des hauts niveaux mal évaluée & Examiner les queues de distribution & Erreur et biais des pics sur blocs indépendants \\
+Rejeu historique & Effet sur la QoS inconnu & Observation puis intervention contrôlée & Débit, délai et pertes sous deux politiques \\
+\bottomrule\end{tabularx}\end{table}

@@ -1,0 +1,99 @@
+\chapter{Conception et réalisation de la plateforme AI-WiNet}
+\label{ch:plateforme}
+\section{Objectifs et principes de conception}
+La plateforme rend visibles trois étapes d’une supervision prédictive. L’utilisateur examine les mesures historiques, observe une décision issue du moteur et revient aux résultats d’évaluation pour apprécier sa portée. Au cours du rejeu, le rang courant définit la frontière entre l’information disponible et les observations futures. Cette contrainte guide la composition des graphiques, les explications et le journal.
+
+\section{Architecture logicielle de la plateforme}
+Le tableau~\ref{tab:logiciel} identifie les composants du point d’entrée courant. Le service de données lit les observations KPM et les exports de phases 04 et 05. Le service de modèles contrôle la disponibilité et les empreintes du manifeste. Le moteur charge les deux modèles verrouillés et la politique. Une session de replay compose l’historique et avance le curseur. Le frontend affiche l’état sérialisé de cette session. Les vues de synthèse lisent directement les statistiques expérimentales enregistrées.
+
+\begin{table}[htbp]\centering
+\caption{Responsabilités des composants de l’application actuelle}\label{tab:logiciel}
+\begin{tabularx}{\linewidth}{@{}p{.43\linewidth}Y@{}}\toprule
+\entete Composant & Responsabilité \\\midrule
+\code{app/ai_winet.py} & Configuration, navigation, logo, état des modèles et pause sur changement de vue \\
+\code{app/redesign/pages.py} & Accueil, exploration KPM et résultats expérimentaux archivés \\
+\code{app/redesign/live.py} & Contrôles, graphique, recommandations, journal et explication locale \\
+\code{app/redesign/assets/live.js} & Préparation du graphique et publication groupée de l’instantané \\
+\code{app/services/data_loader.py} & Lecture, typage et mise en cache des artefacts \\
+\code{app/services/model_service.py} & Disponibilité des modèles et vérification des empreintes \\
+\code{app/services/replay_service.py} & Curseur, cadence, accélération et état propre à une session \\
+\code{models/decision_engine.py} & Priorités, recommandations, journal et incidents \\
+\code{models/explainability.py} & Inférence verrouillée et contributions TreeSHAP \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Technologies et environnement}
+Python fournit les services de données, de prédiction et de décision. Pandas lit les exports et construit les sélections temporelles. XGBoost exécute les deux modèles sauvegardés avec Joblib. Streamlit organise les pages et leur état de session. Plotly donne accès aux courbes, aux informations au survol et au zoom. Le composant de rejeu charge la bibliothèque Plotly servie localement. Les versions d’exécution figurent dans \code{requirements.txt}. Le serveur de démonstration se lance sur la boucle locale et les contrôles Chrome ont été réalisés avec l’accès réseau externe bloqué.
+
+\section{Conception de l’interface utilisateur}
+La navigation latérale présente quatre destinations, \emph{Overview}, \emph{Network Analytics}, \emph{Live Intelligence} et \emph{Results}. Le logo AI-WiNet et l’état des deux modèles apparaissent dans la barre latérale. Un thème clair applique l’indigo aux actions et aux données principales. Les états opérationnels associent couleur et libellé. La courbe des observations et le losange bleu de la prévision sont distincts. Les recommandations et les détails sont accessibles dans la vue de décision elle-même. L’ancienne interface à six pages reste disponible via le point d’entrée historique décrit en annexe.
+
+\section{Accueil, exploration et résultats expérimentaux}
+\subsection{Overview}
+L’accueil lit quatre indicateurs des exports finaux, le F1, les épisodes anticipés, le gain de MAE et l’avance médiane. La figure~\ref{fig:appoverview} les associe à la courbe PRB UL du bloc réservé.
+\appshot{overview}{fig:appoverview}{Accueil AI-WiNet, indicateurs du test réservé et activité PRB UL.}{Le seuil ocre situe les utilisations élevées. Le bouton sous le titre conduit à la supervision de ces relevés.}
+
+\subsection{Network Analytics}
+Network Analytics lit les relevés nettoyés entre deux rangs inclus. Le sélecteur de KPI passe entre mesure radio, trafic et délai RLC DL. Le mode \emph{Relation PRB–débit} représente chaque paire de KPM et recalcule Pearson dans la période, avec \num{0.976} sur la trace entière. La figure~\ref{fig:appanalytics} montre le mode temporel.
+\appshot{analytics}{fig:appanalytics}{Exploration temporelle des PRB UL, choix de l’intervalle et statistiques de la sélection.}{L’effectif, la médiane et le maximum permettent de situer une hausse prévue dans la période étudiée.}
+
+\subsection{Results}
+Results lit les exports de test des phases 04 et 05. Les onglets proposent la classification, la régression et une explication globale avec choix du modèle. La figure~\ref{fig:appresult} rapproche le F1, le rappel par épisode, l’avance et les fausses alertes.
+\appshot{results-classification}{fig:appresult}{Résultats de classification et comparaison à la tendance récente sur le test réservé.}{L’utilisateur peut rapprocher les débuts détectés des faux positifs. L’interface arrondit l’avance médiane de la tendance, environ 1,5 s, à 2 s.}
+
+L’onglet de régression compare la MAE de XGBoost à la persistance et superpose les séries au rang cible (figure~\ref{fig:appreg}). L’onglet TreeSHAP global donne les cinq premières variables du modèle choisi dans son échelle d’origine.
+\appshot{results-regression}{fig:appreg}{Prévisions de régression alignées sur l’observation cible et comparaison de MAE.}{Les écarts aux hauts relevés illustrent le biais de prévision présenté au chapitre~\ref{ch:resultats}.}
+
+\section{Supervision prédictive et mécanisme de replay}
+Live Intelligence parcourt 171 observations du test. Les contrôles Lecture/Pause, Un relevé, Réinitialiser et les vitesses $1\times$, $2\times$, $5\times$ et $10\times$ agissent sur le curseur. Quatre repères conduisent aux scénarios 967, 973, 974 et 1083. Pour atteindre un autre rang, l’utilisateur avance relevé par relevé ou utilise la lecture. Un changement de page met en pause le replay et permet de revenir au contexte de la session.
+
+Le moteur reçoit les 21 mesures connues jusqu’à l’origine. Un instantané produit ensemble le rang, les mesures, l’historique, la prévision, l’état et la recommandation. Le composant prépare le nouveau graphique avant de remplacer la vue complète. Le losange est placé au rang $t+5$. Le trait des observations se termine au rang courant. Les aides à la navigation donnent accès au journal et aux incidents sans modifier la décision.
+
+La figure~\ref{fig:app969} montre une origine d’alerte avec l’inspection principale et la justification. Le journal dévoile la classe et l’erreur à l’issue de la fenêtre.
+\appshot{replay-969}{fig:app969}{Live Intelligence au rang 969. Historique jusqu’au relevé courant et prévision ponctuelle au rang 974.}{Le score dépasse le seuil de décision alors que le losange de la prévision ponctuelle reste sous le seuil radio.}
+
+\section{Explicabilité et aide à la décision}
+Le bouton \emph{Pourquoi cette prédiction ?} suspend la lecture et ouvre les cinq contributions principales, leur signe et leur échelle. Une alerte ouvre l’explication du classifieur (figure~\ref{fig:appshap}). Lorsque le panneau explique la régression, ses contributions sont en unité source.
+\appdetail{treeshap-969}{630 322 632 345}{fig:appshap}{Panneau TreeSHAP du rang 969. Contributions signées au score de classification.}{Les PRB UL retardés de 20 relevés apportent \num{1.172} log-odds. La moyenne UL sur 10 relevés et le débit UL courant suggèrent aussi des pistes d’inspection.}
+
+La figure~\ref{fig:chainerrm} suit le passage de la mesure à la recommandation. L’opérateur peut comparer l’allocation UL au trafic observé, contrôler la capacité et examiner les KPI de QoS pertinents. Les débits et le délai RLC DL sont disponibles dans la trace. Une inspection de la gigue, des pertes, des files ou du délai bout en bout dépend de mesures supplémentaires. Toute décision de modifier l’allocation suppose aussi un contexte multi-UE et un mécanisme d’action autorisé.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 6mm,every node/.append style={text width=35mm,minimum height=9mm}]
+\node[bloc] (kpm) {Mesures KPM\\et historique};
+\node[bloc,right=of kpm] (xgb) {Prévisions\\XGBoost};
+\node[bloc,right=of xgb] (shap) {Contributions\\TreeSHAP};
+\node[bloc,below=of shap] (etat) {État\\opérationnel};
+\node[bloc,left=of etat] (action) {Recommandation\\d’inspection};
+\node[bloc,left=of action,dashed,fill=white] (personne) {Décision humaine\\potentielle};
+\draw[flux] (kpm)--(xgb); \draw[flux] (xgb)--(shap); \draw[flux] (shap)--(etat);
+\draw[flux] (etat)--(action); \draw[flux,dashed] (action)--(personne);
+\end{tikzpicture}
+\caption{Chaîne fonctionnelle de la mesure KPM à l’inspection. La décision humaine est une étape possible en aval du prototype.}\label{fig:chainerrm}
+\end{figure}
+
+\section{Scénarios expérimentaux et études de cas}
+Les six cas du tableau~\ref{tab:cas-app} proviennent du journal de phase 06 et des prédictions de test. Les images correspondent aux instants d’inférence. La dernière colonne indique des vérifications rétrospectives séparées des informations visibles dans les images.
+
+\begin{table}[htbp]\centering\small
+\caption{Six décisions du replay et éléments d’interprétation vérifiés}\label{tab:cas-app}
+\begin{tabularx}{\linewidth}{@{}r S[table-format=5.0] S[table-format=1.3] S[table-format=4.1] p{.20\linewidth}Y@{}}\toprule
+\entete Rang & {PRB UL} & {Score} & {Prévision} & État & Lecture \\\midrule
+969 & 7290 & 0.943 & 6832.0 & Alerte préventive & Début observé à 973, quatre relevés après. \\
+972 & 7121 & 0.926 & 8217.4 & Alerte préventive & Début à 973 et cible observée à 977. \\
+973 & 10582 & {—} & 3748.5 & Forte utilisation & Origine déjà au-dessus du seuil. \\
+974 & 7078 & 0.363 & 3785.7 & Surveillance normale & Début suivant à 977 malgré les sorties sous les seuils. \\
+1083 & 3758 & 0.253 & 9770.3 & Vigilance & Cible haute observée au rang 1088. \\
+1006 & 6400 & 0.963 & 7621.1 & Alerte préventive & Faux positif, maximum ultérieur de 7\,980 sur cinq relevés. \\
+\bottomrule\end{tabularx}\end{table}
+
+Au rang 972, les deux sorties dépassent leurs seuils respectifs. Le franchissement observé au rang 973 change la priorité appliquée, comme le montre la figure~\ref{fig:app973}. Au rang 974, le moteur revient à la surveillance normale avec le préfixe disponible. Le début du rang 977 fait partie des omissions rétrospectives.
+\appdetail{replay-973}{443 415 216 186}{fig:app973}{Détail du rang 973. Forte utilisation observée et classification hors périmètre.}{Les PRB observés atteignent 10\,582. Le classifieur sort de sa population d’inférence et la régression affiche encore sa prévision.}
+
+Au rang 969, la cible événementielle est positive car le rang 973 appartient à la fenêtre, alors que la cible ponctuelle du rang 974 vaut 7\,078. À l’inverse, le rang 1083 illustre une vigilance liée à la seule prévision ponctuelle. Au rang 1006, la valeur maximale ultérieure de 7\,980 reste à 25 unités du seuil radio. Ce cas montre pourquoi une justification par TreeSHAP reste pertinente même lorsque la prévision d’événement se révèle erronée.
+
+\section{Validation fonctionnelle et tests}
+La phase 08 établissait historiquement 26 tests et 24 empreintes concordantes sur l’interface de cette phase. Le contrôle effectué pour la V4 a réexécuté 29 tests existants. Les tests d’intégration de l’ancien point d’entrée vérifient le mode historique à six pages. Les tests du moteur et de session vérifient entre autres le comptage, la causalité et l’isolation. Les contrôles propres à la refonte vérifient la composition d’un instantané, les résultats indisponibles et la visibilité des cibles. La navigation actuelle et les six situations ont été vérifiées dans Chrome à $1920\times1080$ et $1366\times768$ avec contrôle conjoint du rang, de la courbe, des sorties et de la recommandation. Les résultats des tests et des captures sont distingués dans le compte rendu V4.
+
+Les 171 décisions se répartissent en 55 surveillances normales, 1 vigilance, 67 alertes préventives et 48 fortes utilisations. Vingt-six notifications ouvrent des incidents opérationnels. La figure~\ref{fig:etats} du chapitre~\ref{ch:decision} donne le bilan de ces états.
+
+\section{Limites et perspectives d’intégration}
+Le passage d’une trace archivée à une collecte continue demanderait de valider les unités, les délais, les mesures manquantes et la persistance des incidents. L’évaluation d’une action sur le réseau nécessite des conditions comparables et une intervention traçable. Le chapitre~\ref{ch:discussion} précise ce protocole.

@@ -1,0 +1,3387 @@
+           Université Mohammed V de Rabat
+                 Faculté des Sciences de Rabat
+    Master Sciences du numérique et intelligence artificielle
+
+
+
+
+                Rapport de projet de Master
+Module « Réseaux émergents sans fil – Tendances et perspectives »
+
+
+
+
+ Intelligence artificielle
+   et réseaux sans fil
+    Vers une gestion intelligente et prédictive
+                  des ressources radio
+
+
+
+
+                          Réalisé par
+
+   Malak Oubaha                              Ayman Ouarrak
+ Nadia Bel mahjoub                       Fatima zahrae El kostit
+
+
+
+
+                Année universitaire 2026–2027
+                                                                                          AI-WiNet
+
+
+
+
+Résumé
+  AI-WiNet étudie deux usages de l’apprentissage automatique pour la supervision radio 5G.
+Le premier consiste à anticiper un épisode de forte utilisation relative des ressources montantes
+dans les cinq relevés suivants. Le second estime la valeur de ces ressources au cinquième relevé.
+L’étude repose sur 1 138 mesures OAI-KPM d’un seul équipement utilisateur. La séparation
+chronologique de l’entraînement, de la validation et du test est accompagnée d’une purge des
+origines dont la cible traverse une frontière.
+   Sur le test réservé, le classifieur XGBoost atteint un F1 de 0,857 et anticipe 21 des 23 épisodes
+éligibles, contre 8 pour la tendance récente. Le régresseur réduit de 55,9 % l’erreur absolue
+moyenne de la persistance. Les contributions TreeSHAP contextualisent les sorties des modèles.
+Un moteur de décision transforme les prédictions en états opérationnels et recommandations
+d’inspection. L’interface Streamlit organise le prototype en quatre vues, Overview, Network
+Analytics, Live Intelligence et Results. Le rejeu dévoile les observations dans l’ordre temporel et
+restitue les décisions à partir de l’information disponible à chaque origine.
+  Ces résultats concernent la prédiction sur une trace historique courte. La qualification de
+congestion physique et l’effet d’une intervention sur la qualité de service nécessitent des mesures
+de capacité et un protocole expérimental distinct.
+Mots-clés 5G, RRM, QoS, PRB, O-RAN, XGBoost, TreeSHAP, séries temporelles.
+
+Acronymes
+
+Acronyme           Signification
+
+UE                 Équipement utilisateur (User Equipment)
+RAN                Réseau d’accès radio (Radio Access Network)
+UL / DL            Lien montant / lien descendant
+PRB                Bloc physique de ressources (Physical Resource Block)
+RRM                Gestion des ressources radio (Radio Resource Management)
+QoS                Qualité de service (Quality of Service)
+KPM                Mesure de performance (Key Performance Measurement)
+RIC                Contrôleur intelligent du réseau d’accès radio
+RLC / PDCP         Radio Link Control / Packet Data Convergence Protocol
+MAE / RMSE         Erreur absolue moyenne / racine de l’erreur quadratique moyenne
+SHAP               SHapley Additive exPlanations
+
+
+
+
+Réseaux émergents sans fil                       i                                       2026–2027
+                                                                                               AI-WiNet
+
+
+
+
+Table des matières
+
+Résumé                                                                                                 i
+
+1 Introduction générale                                                                               1
+   1.1   Problématique et périmètre . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        1
+   1.2   Objectifs et contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      1
+   1.3   Organisation du rapport . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       1
+
+2 Fondements des réseaux sans fil 5G                                                                   2
+   2.1   Interface radio et grille temps–fréquence . . . . . . . . . . . . . . . . . . . . . . .       2
+   2.2   Gestion des ressources radio (RRM) . . . . . . . . . . . . . . . . . . . . . . . . .          2
+   2.3   Qualité de service (QoS) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      2
+   2.4 Articulation entre RRM, QoS et intelligence artificielle . . . . . . . . . . . . . . .          3
+
+3 Architectures intelligentes et état de l’art                                                         4
+   3.1   Réseau d’accès ouvert et boucles de contrôle . . . . . . . . . . . . . . . . . . . . .        4
+   3.2   Gestion réactive et supervision prédictive . . . . . . . . . . . . . . . . . . . . . .        4
+
+4 Données et analyse exploratoire                                                                      5
+   4.1   Provenance, horloge et qualité des mesures       . . . . . . . . . . . . . . . . . . . . .    5
+   4.2   Distribution et dispersion des KPI . . . . . . . . . . . . . . . . . . . . . . . . . .        5
+   4.3   Dépendances et dynamique temporelle . . . . . . . . . . . . . . . . . . . . . . . .           7
+
+5 Formulation mathématique et construction des variables                                              12
+   5.1   Découpage et règle de purge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      12
+   5.2   Historique causal et dictionnaire des variables . . . . . . . . . . . . . . . . . . . .      12
+   5.3   Cibles de classification et de régression . . . . . . . . . . . . . . . . . . . . . . . .    14
+   5.4   Choix du seuil et de l’horizon . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     14
+   5.5   Contrôles d’absence de fuite . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     14
+
+6 Modèles d’apprentissage et sélection                                                                17
+   6.1   Références de prévision . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    17
+   6.2   Modèles linéaires et arbres . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    17
+   6.3   Gradient boosting et XGBoost . . . . . . . . . . . . . . . . . . . . . . . . . . . .         17
+   6.4   Sélection temporelle et configuration verrouillée . . . . . . . . . . . . . . . . . . .      18
+   6.5   Mesures de performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       19
+
+7 Résultats expérimentaux                                                                             20
+   7.1   Comparaison sur la validation . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      20
+   7.2   Classification sur le test réservé . . . . . . . . . . . . . . . . . . . . . . . . . . . .   20
+
+
+
+Réseaux émergents sans fil                         ii                                         2026–2027
+Table des matières                                                                             AI-WiNet
+
+
+   7.3   Régression à cinq relevés . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    22
+   7.4   Stabilité et portée . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    23
+
+8 Intelligence artificielle explicable                                                                26
+   8.1 Valeurs de Shapley et convention TreeSHAP . . . . . . . . . . . . . . . . . . . . .            26
+   8.2   Importance globale et contributions signées . . . . . . . . . . . . . . . . . . . . .        26
+   8.3   Cas locaux et lecture radio . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      26
+
+9 Moteur d’aide à la décision                                                                         30
+   9.1   Priorités et recommandations . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       30
+   9.2   Incidents et évaluation rétrospective . . . . . . . . . . . . . . . . . . . . . . . . .      31
+
+10 Conception et réalisation de la plateforme AI-WiNet                                                32
+   10.1 Objectifs et principes de conception . . . . . . . . . . . . . . . . . . . . . . . . .        32
+   10.2 Architecture logicielle de la plateforme . . . . . . . . . . . . . . . . . . . . . . . .      32
+   10.3 Technologies et environnement . . . . . . . . . . . . . . . . . . . . . . . . . . . .         32
+   10.4 Conception de l’interface utilisateur . . . . . . . . . . . . . . . . . . . . . . . . .       33
+   10.5 Accueil, exploration et résultats expérimentaux . . . . . . . . . . . . . . . . . . .         33
+         10.5.1 Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      33
+         10.5.2 Network Analytics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       33
+         10.5.3 Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     34
+   10.6 Supervision prédictive et mécanisme de replay . . . . . . . . . . . . . . . . . . . .         36
+   10.7 Explicabilité et aide à la décision . . . . . . . . . . . . . . . . . . . . . . . . . . .     36
+   10.8 Scénarios expérimentaux et études de cas . . . . . . . . . . . . . . . . . . . . . .          37
+         10.8.1 Étude de cas : anticipation d’un épisode de forte utilisation . . . . . . . .         37
+         10.8.2 Contrastes et limites du replay . . . . . . . . . . . . . . . . . . . . . . . .       38
+   10.9 Validation fonctionnelle et tests . . . . . . . . . . . . . . . . . . . . . . . . . . . .     39
+   10.10Limites et perspectives d’intégration . . . . . . . . . . . . . . . . . . . . . . . . .       39
+
+11 Discussion et perspectives                                                                         40
+   11.1 Erreurs et conséquences opérationnelles . . . . . . . . . . . . . . . . . . . . . . .         40
+   11.2 Généralisation et intégration     . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   40
+
+12 Conclusion générale                                                                                41
+
+Références                                                                                            42
+
+A Reproductibilité et ressources                                                                      43
+   A.1 Lancement et tests . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       43
+   A.2 Compilation du rapport . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         43
+
+
+
+
+Réseaux émergents sans fil                        iii                                        2026–2027
+                                                                                                 AI-WiNet
+
+
+
+
+Table des figures
+
+   2.1   Grille NR et positions relatives de deux allocations. Schéma pédagogique hors
+         échelle. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   2
+   2.2   Demande, ressources et service. Les blocs teintés sont implémentés dans AI-WiNet.
+         Le bloc en pointillés relève d’une évaluation future. . . . . . . . . . . . . . . . . .         3
+
+   3.1   Position du prototype par rapport aux fonctions O-RAN et au chemin des mesures.
+         Les pointillés indiquent l’archivage des KPM. . . . . . . . . . . . . . . . . . . . .           4
+
+   4.1   Distribution des PRB UL et DL sur les 1 138 relevés. . . . . . . . . . . . . . . . .            6
+   4.2   Distribution des débits par sens et concentration des faibles valeurs en DL. . . .              6
+   4.3   Dispersion interquartile et valeurs extrêmes des principaux KPI. . . . . . . . . .              7
+   4.4   Corrélations linéaires de Pearson des mesures KPM. . . . . . . . . . . . . . . . .              7
+   4.5   Comparaison des dépendances monotones par corrélation de Spearman. . . . . .                    8
+   4.6 Association observée entre les ressources et le débit montants. . . . . . . . . . . .             8
+   4.7   Évolution temporelle des PRB UL et DL dans la trace. . . . . . . . . . . . . . . .              9
+   4.8   Évolution temporelle des débits montants et descendants. . . . . . . . . . . . . .              9
+   4.9   Évolution temporelle du délai RLC en sens descendant. . . . . . . . . . . . . . .              10
+   4.10 Tendances locales mises en évidence par moyennes mobiles rétrospectives. . . . .                10
+   4.11 Autocorrélation empirique des séries principales à différents retards. . . . . . . .            11
+   4.12 Épisodes atteignant le seuil descriptif Q90 sur la trace complète. . . . . . . . . .            11
+
+   5.1   Frontières du découpage chronologique de la trace KPM. . . . . . . . . . . . . . .             12
+   5.2   Historique disponible à une origine et fenêtre d’évaluation postérieure. . . . . . .           13
+   5.3   Dépendances entre caractéristiques extraites à partir des historiques radio. . . . .           13
+   5.4   Origines positives et négatives selon la définition de la cible future. . . . . . . . .        15
+   5.5   Repères relatifs estimés sur le bloc d’entraînement et appliqués aux séries. . . . .           15
+   5.6   Éligibilité et répartition des classes selon le seuil et l’horizon. . . . . . . . . . . .      16
+   5.7   Origines d’anticipation précédant un début d’épisode de forte utilisation. . . . . .           16
+
+   6.1 Agrégation parallèle des arbres et corrections séquentielles par boosting. . . . . .             17
+   6.2   Comparaison chronologique interne des schémas compact et enrichi. . . . . . . .                18
+   6.3   Compromis de décision lorsque le seuil de score varie.         . . . . . . . . . . . . . . .   18
+
+   7.1   Scores de classification par origine sur la validation chronologique. . . . . . . . .          21
+   7.2   Erreurs de régression sur la validation, globalement et pendant les hauts relevés.             21
+   7.3   Matrice de confusion de la tendance récente et du classifieur XGBoost verrouillé.              22
+   7.4   Discrimination des scores sur le test, courbes ROC et précision–rappel. . . . . . .            22
+   7.5   Épisodes anticipés et manqués par méthode sur le test. . . . . . . . . . . . . . . .           23
+   7.6 Alignement temporel des préalertes et des épisodes de forte utilisation observés. .              23
+
+
+
+Réseaux émergents sans fil                          iv                                         2026–2027
+Table des figures                                                                              AI-WiNet
+
+
+    7.7   Prévisions ponctuelles et observations alignées sur le cinquième relevé. . . . . . .        24
+    7.8   MAE globale et MAE pendant les hauts relevés par méthode de régression. . . .               24
+    7.9   Distribution des résidus et sous-estimation de pics sur le test. . . . . . . . . . . .      24
+    7.10 Évolution des indicateurs mesurés sur la validation et le test chronologiques. . . .         25
+    7.11 Synthèse des résultats d’anticipation et des erreurs de prévision.       . . . . . . . . .   25
+
+    8.1   Importance globale TreeSHAP du classifieur, en log-odds. . . . . . . . . . . . . .          27
+    8.2   Importance globale TreeSHAP du régresseur, en unité source des PRB UL. . . .                27
+    8.3   Rangs d’importance des variables des deux modèles sur le test. . . . . . . . . . .          28
+    8.4   Dispersion des contributions signées du classifieur par variable. . . . . . . . . . .       28
+    8.5   Contributions locales aux décisions correctement classées. . . . . . . . . . . . . .        29
+    8.6   Explications de fausses alertes, d’omissions et de cas événementiels. . . . . . . . .       29
+    8.7   Contributions signées des prévisions proches de leur cible et des pics sous-estimés. 29
+
+    9.1 Architecture du moteur d’aide à la décision et journalisation de ses sorties.         . . .   30
+    9.2   Ordre d’application des règles et traitement de l’état indisponible. . . . . . . . .        31
+    9.3   Chronologie causale des observations, prévisions et états pendant le replay. . . .          31
+    9.4   Répartition des états et des notifications sur le bloc du replay. . . . . . . . . . . .     31
+
+    10.1 Accueil AI-WiNet, indicateurs du test réservé et activité PRB UL. . . . . . . . .            33
+    10.2 Network Analytics. Sélection temporelle et statistique descriptive des PRB UL. .             34
+    10.3 Classification. Comparaison à la tendance récente sur le test réservé. . . . . . . .         35
+    10.4 Régression. Prévisions alignées sur la cible et comparaison de la MAE. . . . . . .           35
+    10.5 Live Intelligence au rang 969. Sorties et recommandation à l’origine. . . . . . . .          36
+    10.6 Panneau TreeSHAP du rang 969. Contributions signées au score de classification.              37
+    10.7 Chaîne fonctionnelle de la mesure KPM à l’inspection. La décision humaine est
+         une étape possible en aval du prototype. . . . . . . . . . . . . . . . . . . . . . . .       37
+    10.8 Rang 969. Seuil radio, prévision ponctuelle et observations de la fenêtre révélées
+         après la décision. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   38
+    10.9 Détail du rang 973. Forte utilisation observée et classification hors périmètre. . .         39
+
+
+
+
+Réseaux émergents sans fil                         v                                          2026–2027
+                                                                                               AI-WiNet
+
+
+
+
+Liste des tableaux
+
+   1.1   Questions du projet et indicateurs d’évaluation . . . . . . . . . . . . . . . . . . .         1
+
+   2.1   Notions du module et périmètre des observations . . . . . . . . . . . . . . . . . .           3
+
+   3.1   Gestion réactive et supervision prédictive . . . . . . . . . . . . . . . . . . . . . .       4
+
+   4.1   Dictionnaire des sept grandeurs KPM exploitées et de l’horloge . . . . . . . . . .            5
+   4.2   Statistiques sur 1 138 relevés par KPI, en unité source . . . . . . . . . . . . . . .         6
+
+   5.1   Blocs chronologiques et effectifs après vérification de l’éligibilité . . . . . . . . . .    12
+   5.2   Les 23 variables enrichies et leur recul maximal en relevés . . . . . . . . . . . . .        13
+
+   6.1   Paramètres communs aux deux XGBoost verrouillés . . . . . . . . . . . . . . . .              19
+
+   7.1   Classification en validation chronologique, 125 origines . . . . . . . . . . . . . . .       20
+   7.2   Régression en validation chronologique, 166 origines . . . . . . . . . . . . . . . .         20
+   7.3   Comparaison des décisions et des épisodes sur le test . . . . . . . . . . . . . . . .        21
+   7.4   Confusion du classifieur au seuil de score 0,40 . . . . . . . . . . . . . . . . . . . .      21
+   7.5   Régression sur le test et erreurs sur les cibles hautes, en unité source . . . . . . .       23
+   7.6   Indicateurs des modèles dominants entre validation et test . . . . . . . . . . . . .         25
+
+   8.1   Contrôle de l’additivité des explications sur le test . . . . . . . . . . . . . . . . .      26
+
+   9.1   Politique de décision et inspection principale     . . . . . . . . . . . . . . . . . . . .   30
+
+   10.1 Responsabilités des composants de l’application actuelle . . . . . . . . . . . . . .          32
+   10.2 Observations de l’origine 969 et de sa fenêtre rétrospective . . . . . . . . . . . . .        38
+   10.3 Six décisions du replay et éléments d’interprétation vérifiés       . . . . . . . . . . . .   39
+
+   11.1 Limites du prototype et validations futures . . . . . . . . . . . . . . . . . . . . .         40
+
+   A.1 Traçabilité des résultats et vérifications . . . . . . . . . . . . . . . . . . . . . . . .     43
+
+
+
+
+Réseaux émergents sans fil                        vi                                         2026–2027
+                                                                                            AI-WiNet
+
+
+
+
+1
+Introduction générale
+  La demande de trafic dans un réseau mobile varie plus vite que sa capacité disponible.
+L’ordonnanceur doit répartir des ressources limitées selon la configuration radio, le canal et les
+contraintes de service. En amont de cette décision, un outil de supervision peut signaler une
+évolution assez tôt pour qu’un opérateur examine la charge et les indicateurs de service associés.
+
+1.1    Problématique et périmètre
+   Dans quelle mesure l’apprentissage automatique permet-il d’anticiper une forte utilisation
+relative des ressources radio et d’assister la supervision d’un réseau 5G ? L’étude distingue deux
+tâches. La classification signale qu’un franchissement peut survenir pendant une fenêtre de cinq
+relevés lorsque la charge courante se trouve sous le seuil. La régression estime la charge au
+cinquième relevé. Une excursion de courte durée peut déclencher la première sortie alors que la
+seconde prédit une valeur sous le seuil.
+   La proposition initiale envisageait une simulation et une mesure de l’effet d’actions correctives.
+Le protocole retenu compare des prévisions sur la trace expérimentale OAI-KPM, puis rejoue les
+observations dans leur ordre d’arrivée. Cette démarche donne des résultats reproductibles sur
+la prédiction et l’aide à l’inspection. L’évaluation d’une intervention nécessite un banc distinct
+muni de mesures de capacité et de qualité de service.
+
+1.2    Objectifs et contributions
+   La première contribution relie les KPI disponibles à une définition temporelle de l’événement.
+La deuxième compare des modèles supervisés à des références simples, avec des métriques par
+relevé et par épisode. La troisième décompose les prévisions au moyen de TreeSHAP et expose ce
+qu’un opérateur peut examiner à partir du replay. Le tableau 1.1 associe chaque objectif à une
+preuve observable.
+
+                    Tableau 1.1 – Questions du projet et indicateurs d’évaluation
+
+Question                              Indicateurs
+
+Anticiper un épisode                  F1, rappel événementiel, avance et fausses alertes
+Estimer la valeur future              MAE, RMSE, coefficient R2 et biais sur les hauts relevés
+Interpréter une sortie                Contributions TreeSHAP et reconstitution de la sortie
+Assister la supervision               Replay causal, recommandations d’inspection et journal des
+                                      incidents
+
+
+1.3    Organisation du rapport
+   Les chapitres 2 et 3 situent le travail dans les réseaux 5G et O-RAN. Le chapitre 4 décrit les
+données. Les chapitres 5 à 7 exposent les cibles, les modèles et leurs performances. Les chapitres 8
+à 10 suivent le passage de la sortie du modèle à l’interface de supervision. La discussion examine
+les limites expérimentales avant de dégager les conditions d’une évaluation opérationnelle.
+
+
+
+
+Réseaux émergents sans fil                          1                                      2026–2027
+                                                                                              AI-WiNet
+
+
+
+
+2
+Fondements des réseaux sans fil 5G
+  Le réseau d’accès relie l’équipement utilisateur (UE) au cœur 5G par une station de base gNB.
+Le lien montant transporte les données du terminal vers le réseau et le lien descendant suit le
+sens inverse. Le cœur gère notamment les sessions et l’acheminement du trafic. Ces fonctions
+permettent de situer un compteur mesuré au niveau radio dans la chaîne de service [3].
+
+2.1    Interface radio et grille temps–fréquence
+   La transmission NR repose notamment sur l’OFDM. L’espacement des sous-porteuses suit la
+numérologie ∆f = 15 × 2µ kHz. Un bloc de ressources regroupe douze sous-porteuses consécutives,
+soit 12∆f en fréquence. La dimension temporelle de l’allocation dépend des symboles et de
+l’ordonnancement [1]. La figure 2.1 sépare ces deux dimensions. La périodicité du rapport KPM
+intervient dans l’interprétation d’un compteur agrégé de PRB.
+
+                        Fréquence
+
+
+
+                                    Allocation A       Allocation B
+
+
+
+                                                                         Temps
+
+ Figure 2.1 – Grille NR et positions relatives de deux allocations. Schéma pédagogique hors échelle.
+
+
+2.2    Gestion des ressources radio (RRM)
+  Le RRM regroupe les mécanismes qui répartissent les ressources radio sous des contraintes
+de spectre, de puissance et de service. Au niveau du gNB, l’ordonnanceur décide pour chaque
+transmission quels UE servir et sur quelles ressources temps–fréquence. Une allocation tient
+compte de l’état du canal, du trafic en attente et des priorités des flux. En montée, le terminal
+peut signaler le volume en attente et la marge de puissance disponible. Le gNB exploite ces
+indications pour attribuer des ressources compatibles avec les capacités du terminal. Le contrôle
+de puissance influe sur la qualité de réception et les interférences entre transmissions [2].
+   La capacité utile dépend du nombre de ressources disponibles, de la configuration du lien et
+des conditions radio. Ainsi, une même quantité de PRB peut transporter des volumes différents.
+Lorsque la demande augmente, l’ordonnanceur peut attribuer davantage de ressources et maintenir
+le service si la capacité restante le permet. Si la demande soutenue dépasse ce que le lien peut servir,
+les files peuvent s’allonger. La latence et les pertes risquent alors d’augmenter. L’interprétation
+d’un compteur agrégé demande donc le contexte de la capacité et du service.
+
+2.3    Qualité de service (QoS)
+  La QoS rapporte le service obtenu aux exigences du flux. Le débit mesure la quantité de
+données transférée par unité de temps. La latence désigne le temps de transfert pour un périmètre
+donné et la gigue sa variation entre paquets. Le taux de perte rapporte les paquets perdus
+aux paquets envoyés. La fiabilité s’apprécie aussi par la capacité à livrer les paquets selon les
+
+
+Réseaux émergents sans fil                         2                                         2026–2027
+2 Fondements des réseaux sans fil 5G                                                           AI-WiNet
+
+
+conditions de délai du service. Un débit élevé peut coexister avec une latence variable lorsque le
+trafic arrive par rafales.
+  Le 5QI est un identifiant des caractéristiques de traitement d’un flux QoS dans le système
+5G. Il renvoie notamment à un type de ressource, un niveau de priorité, un budget de délai et
+un taux d’erreur de paquet. Ces paramètres aident à traduire les exigences du service en règles
+de traitement et d’ordonnancement [3, 2]. Dans cette expérience, le délai RLC DL renseigne
+une couche et une direction. La gigue, les pertes et le délai de bout en bout nécessiteraient des
+mesures supplémentaires. Le tableau 2.1 délimite les observations disponibles.
+
+                     Tableau 2.1 – Notions du module et périmètre des observations
+
+Notion     Mesures employées                              Informations complémentaires nécessaires
+
+RRM        PRB UL et DL et historique causal              Capacité, ordonnancement et contraintes
+                                                          multi-UE
+QoS        Débits UL/DL et délai RLC DL                   Exigence de service, latence bout en bout,
+                                                          gigue et pertes
+Trafic     Volumes PDCP UL/DL                             Demande non satisfaite et état des files
+
+
+2.4      Articulation entre RRM, QoS et intelligence artificielle
+   Les KPM renseignent l’usage observé des ressources et certains aspects du service. Les sorties
+de prévision ajoutent une information sur l’évolution possible de la charge. Une alerte peut
+conduire un ingénieur à examiner les files, la capacité restante ou le profil de trafic, puis à décider
+si une intervention est justifiée. L’effet d’un changement d’ordonnancement sur la QoS dépendrait
+des flux, du canal et de la charge des autres utilisateurs. La figure 2.2 situe les opérations vérifiées
+et les étapes à instrumenter.
+
+                                                                          Surveillance KPM
+             Demande de trafic            Utilisation des PRB
+                                                                              en rejeu
+
+
+           Intervention éventuelle      Aide à la décision RRM
+                                                                         Prévisions XGBoost
+            et effet QoS à évaluer       par recommandation
+
+Figure 2.2 – Demande, ressources et service. Les blocs teintés sont implémentés dans AI-WiNet. Le bloc
+en pointillés relève d’une évaluation future.
+
+
+
+
+Réseaux émergents sans fil                         3                                          2026–2027
+                                                                                            AI-WiNet
+
+
+
+
+3
+Architectures intelligentes et état de l’art
+  O-RAN désagrège le réseau d’accès et spécifie des interfaces entre fonctions radio, calcul
+distribué et gestion. Les boucles de collecte, d’analyse et d’action ont des contraintes temporelles
+distinctes [4, 10].
+
+3.1     Réseau d’accès ouvert et boucles de contrôle
+   Les fonctions O-RU, O-DU et O-CU couvrent les traitements radio, distribués et centralisés. Le
+Near-RT RIC héberge des xApps et communique avec les nœuds RAN par E2. Le Non-RT RIC,
+associé au SMO, guide le Near-RT RIC par A1. O1 relève de la gestion. Les boucles Near-RT
+s’étendent typiquement de 10 ms à moins d’une seconde. Les boucles Non-RT se situent autour
+d’une seconde ou au-delà. L’ordonnancement rapide dans le RAN impose des contraintes plus
+fortes [4, 10].
+   La figure 3.1 situe AI-WiNet sur le chemin des KPM archivés. Le pas d’environ une seconde et
+l’horizon de cinq relevés caractérisent une supervision à court terme.
+
+                         SMO / Non-RT RIC
+                                   A1
+                         Near-RT RIC / xApps           AI-WiNet, rejeu local
+                                   E2
+                        O-CU / O-DU / O-RU             Mesures KPM archivées
+
+Figure 3.1 – Position du prototype par rapport aux fonctions O-RAN et au chemin des mesures. Les
+pointillés indiquent l’archivage des KPM.
+
+
+3.2     Gestion réactive et supervision prédictive
+  La stratégie réactive exploite l’état courant, et la supervision prédictive ajoute une estimation
+future. Le tableau 3.1 compare leurs propriétés pour l’inspection. L’évaluation de politiques
+d’ordonnancement demanderait un banc commun permettant d’exécuter leurs décisions.
+
+                       Tableau 3.1 – Gestion réactive et supervision prédictive
+
+Critère              Réactive                                 Prédictive
+
+Information          Mesure courante et seuil                 Historique, tendances et prédiction
+Atout                Règle simple à contrôler                 Temps d’inspection avant un épisode
+Limite               Signal après le début de la variation    Fausses alertes, omissions et dérive
+Sortie considérée    État mesuré                              État anticipé, justification et
+                                                              recommandation
+
+  OpenRAN Gym rapporte des essais de deux xApps sur Colosseum avec sept stations et 42
+utilisateurs [5]. AI-WiNet exploite les observations du banc OpenAirInterface, FlexRIC et iPerf3
+décrites au chapitre 4 [6].
+
+
+
+Réseaux émergents sans fil                        4                                        2026–2027
+                                                                                             AI-WiNet
+
+
+
+
+4
+Données et analyse exploratoire
+  Avant la modélisation, l’exploration précise la provenance, la cadence, les relations entre
+variables et le périmètre de leur interprétation. Les statistiques décrivent l’ensemble de la trace.
+Le seuil de modélisation sera estimé séparément sur l’entraînement.
+
+4.1    Provenance, horloge et qualité des mesures
+   Le classeur OAI-KPM, publié sous licence CC0 1.0, provient d’un banc 5G avec RFSim,
+FlexRIC et une xApp KPM [6]. La vérification locale de provenance relève une taille de 156 026
+octets et l’égalité d’empreinte entre le fichier public et le classeur local. Le README amont
+décrit environ cinq semaines et 10 080 échantillons. La feuille KPM disponible contient 1 138
+observations d’un seul UE, sur 18 min 57 s. La feuille iPerf3 contient 840 relevés au pas de 60
+s. L’origine temporelle commune reste à vérifier. La feuille de rapprochement comporte deux
+graphiques Excel.
+   Une colonne annexe renseignée une seule fois a été écartée. Les dix champs retenus sont
+complets et les valeurs numériques de mesure sont finies et non négatives. Aucun doublon intégral
+n’a été relevé. Les valeurs extrêmes ont été conservées. L’ordre de grandeur de Latency et ses
+incréments mènent à l’interpréter comme un horodatage Unix en microsecondes. Le temps écoulé
+se calcule par st = (Tt −T0 )/106 . Le pas médian vaut 1 s et les intervalles extrêmes sont 0,999 310 s
+et 1,000 800 s. Le délai descendant est extrait de DRB.RlcSduDelayDl. Les grandeurs radio sont
+rapportées en unités source.
+
+            Tableau 4.1 – Dictionnaire des sept grandeurs KPM exploitées et de l’horloge
+
+Champ source                           Alias                       Lecture
+
+RRU.PrbTotDl, RRU.PrbTotUl             prb_dl, prb_ul              Utilisation des ressources radio
+                                                                   par sens
+DRB.PdcpSduVolumeDL/UL                 volume_dl,                  Volumes PDCP
+                                       volume_ul
+DRB.UEThpDl/Ul                         throughput_dl,              Débits par sens
+                                       throughput_ul
+DRB.RlcSduDelayDl                      delay_dl                    Délai RLC descendant
+Latency                                timestamp                   Horodatage inféré
+
+
+4.2    Distribution et dispersion des KPI
+  Pour une série x1 , . . . , xn , la moyenne vaut x̄ = n−1 i xi . L’écart-type échantillonnal est
+                                                             P
+     pP
+                      2
+sx =       i (xi − x̄) /(n − 1). L’écart interquartile vaut Q3 − Q1 et le coefficient de variation vaut
+100sx /x̄ si x̄ > 0. Les moustaches de Tukey s’appuient sur les bornes Q1 − 1,5(Q3 − Q1 ) et
+Q3 + 1,5(Q3 − Q1 ). Le tableau 4.2 fournit les ordres de grandeur et la dispersion.
+  Les distributions des PRB par sens (figure 4.1) et des débits (figure 4.2) révèlent une trace
+asymétrique. Le débit DL est nul pour 771 relevés, soit 67,8 %. Les boîtes de la figure 4.3 aident à
+identifier les valeurs hautes. Les PRB UL s’étendent de 950 à 15 995 et leur médiane vaut 6 167,5.
+L’écart entre médiane et maximum témoigne de variations importantes.
+
+Réseaux émergents sans fil                        5                                         2026–2027
+4 Données et analyse exploratoire                                                                                                                              AI-WiNet
+
+
+                         Tableau 4.2 – Statistiques sur 1 138 relevés par KPI, en unité source
+
+          KPI                        Moyenne           Éc.-type             Min.                       Q1           Médiane               Q3              Max.
+
+          prb_dl                        126,6                  40,0          15,0                       103,0             130,0           150,0           225,0
+          prb_ul                      6 248,5               2 500,2         950,0                     4 406,5           6 167,5         7 734,8        15 995,0
+          volume_dl                       5,6                   3,0           0,0                         3,0               7,0             8,0             8,0
+          volume_ul                   1 129,1                 721,6           1,0                       601,0           1 061,0         1 453,0         4 865,0
+          delay_dl                        6,9                   3,2           0,2                         4,4               8,9             9,1            10,0
+          throughput_dl                 146,7                 260,2           0,0                         0,0               0,0           235,1         1 341,5
+          throughput_ul               1 142,1                 726,2           1,5                       609,1           1 075,2         1 467,6         4 901,2
+
+
+  En DL, l’intervalle interquartile des PRB va de 103 à 150. En UL, la dispersion relative est
+plus forte, avec un coefficient de variation de 40,0 %, contre 31,6 % en DL. Ces distributions
+décrivent deux profils d’activité dans le banc. Les zéros de débit DL rendent sa médiane peu
+discriminante. Un zéro dans le classeur ne suffit pas à identifier une interruption de service. Les
+performances sur d’autres profils de trafic demandent une évaluation distincte.
+  Les bornes de Tukey repèrent 19 valeurs élevées pour les PRB UL et 110 pour le débit DL.
+Ces observations sont conservées afin d’inclure les régimes rares. Comparer une erreur globale et
+une erreur sur les pics permet ensuite de vérifier dans quelle mesure les erreurs se concentrent
+sur ces valeurs.
+                                                      Distribution des ressources radio
+                                                                                                120
+               100
+
+                                                                                                100
+               80
+                                                                                                80
+    Effectif
+
+
+
+
+                                                                                   Effectif
+
+
+
+
+               60
+                                                                                                60
+
+               40
+                                                                                                40
+
+               20                                                                               20
+
+
+                0                                                                                0
+                          50          100             150             200                                 2000   4000   6000    8000   10000   12000   14000   16000
+                                 PRB DL (unité source)                                                                   PRB UL (unité source)
+
+                           Figure 4.1 – Distribution des PRB UL et DL sur les 1 138 relevés.
+
+
+                                                                   Distribution des débits
+               800
+
+               700                                                                              120
+
+               600                                                                              100
+
+               500
+                                                                                                 80
+    Effectif
+
+
+
+
+                                                                                     Effectif
+
+
+
+
+               400
+                                                                                                 60
+               300
+                                                                                                 40
+               200
+
+               100                                                                               20
+
+                0                                                                                 0
+                     0   200   400     600      800         1000     1200   1400                      0          1000       2000        3000       4000         5000
+                                Débit DL (unité source)                                                                  Débit UL (unité source)
+
+               Figure 4.2 – Distribution des débits par sens et concentration des faibles valeurs en DL.
+
+
+
+
+Réseaux émergents sans fil                                                     6                                                                           2026–2027
+4 Données et analyse exploratoire                                                                                                                                                                                                                                      AI-WiNet
+
+
+                                                                                    Dispersion et extrêmes des indicateurs KPM
+                                   PRB DL                                                       PRB UL                                                                           Volume DL                                                                Volume UL
+                                                                                                                                                         8                                                                   5000
+                                                                      15000
+                     200
+                                                                                                                                                                                                                             4000
+                                                                      12500                                                                              6
+      Unité source
+
+
+
+
+                                                       Unité source
+
+
+
+
+                                                                                                                                          Unité source
+
+
+
+
+                                                                                                                                                                                                              Unité source
+                     150                                                                                                                                                                                                     3000
+                                                                      10000
+                                                                                                                                                         4
+                     100                                                   7500                                                                                                                                              2000
+
+                                                                           5000                                                                          2
+                                                                                                                                                                                                                             1000
+                          50
+                                                                           2500
+                                                                                                                                                         0                                                                      0
+                                 Délai RLC DL                                               Débit DL                                                                             Débit UL
+                                                                           1400                                                           5000
+                          10
+                                                                           1200
+                           8                                                                                                              4000
+                                                                           1000
+           Unité source
+
+
+
+
+                                                            Unité source
+
+
+
+
+                                                                                                                           Unité source
+                           6                                                800                                                           3000
+
+                                                                            600
+                           4                                                                                                              2000
+                                                                            400
+                           2                                                                                                              1000
+                                                                            200
+
+                           0                                                  0                                                                          0
+
+
+                               Figure 4.3 – Dispersion interquartile et valeurs extrêmes des principaux KPI.
+
+4.3                       Dépendances et dynamique temporelle
+  La corrélation de Pearson correspond à la covariance normalisée. Celle de Spearman applique
+Pearson aux rangs. Les cartes des figures 4.4 et 4.5 situent l’association entre les séries. Le nuage
+de la figure 4.6 montre le lien le plus net entre PRB UL et débit UL, avec 0,976 selon Pearson et
+0,990 selon Spearman. Une même variation du trafic ou de l’ordonnancement peut affecter les
+deux mesures. Cette association décrit donc les observations disponibles.
+  Le coefficient de Spearman indique que les observations de PRB UL plus élevées correspondent
+généralement à des débits UL plus élevés. Ce résultat est compatible avec un lien entre ressources
+utilisées et données transportées, dont le rendement peut varier. Les cartes signalent aussi
+des informations potentiellement redondantes, comme le volume et le débit UL, dont Pearson
+est arrondi à 1,000 en phase 01. Une corrélation instantanée ne mesure pas l’information
+supplémentaire qu’une variable apporte sur une cible future. Cette utilité se vérifie par une
+comparaison chronologique avec les références, limitée aux mesures disponibles à l’origine.
+                                                                                                 Corrélation de Pearson
+                                                                                                                                                                                                                                    1,00
+
+                                                  PRB DL                      1,00       -0,49           0,63          -0,44                                      0,67            -0,15         -0,44
+                                                                                                                                                                                                                                    0,75
+
+
+                                                  PRB UL                     -0,49       1,00            -0,30         0,98                                       -0,34            0,04         0,98
+                                                                                                                                                                                                                                    0,50
+
+
+                                                Volume DL                     0,63       -0,30           1,00          -0,22                                      0,99            -0,23         -0,22
+                                                                                                                                                                                                                                    0,25
+                                                                                                                                                                                                                                            Coefficient
+
+
+
+
+                                                Volume UL                    -0,44       0,98            -0,22         1,00                                       -0,25            0,03         1,00                                0,00
+
+
+
+                                                                                                                                                                                                                                    −0,25
+                                            Délai RLC DL                      0,67       -0,34           0,99          -0,25                                      1,00            -0,23         -0,25
+
+
+                                                                                                                                                                                                                                    −0,50
+                                                 Débit DL                    -0,15       0,04            -0,23         0,03                                       -0,23            1,00         0,02
+
+
+                                                                                                                                                                                                                                    −0,75
+                                                 Débit UL                    -0,44       0,98            -0,22         1,00                                       -0,25            0,02         1,00
+
+                                                                                                                                                                                                                                    −1,00
+
+                                                                                B   DL      B   UL           e   DL         e                UL
+                                                                                                                                                                        C
+                                                                                                                                                                            DL        it   DL       it   UL
+                                                                             PR          PR              lum            lum                                          RL           Déb           Déb
+                                                                                                     Vo               Vo                                       lai
+                                                                                                                                                             Dé
+
+
+                                       Figure 4.4 – Corrélations linéaires de Pearson des mesures KPM.
+
+
+
+
+Réseaux émergents sans fil                                                                                             7                                                                                                                                              2026–2027
+4 Données et analyse exploratoire                                                                                                                                                      AI-WiNet
+
+
+
+
+                                                                             Corrélation de Spearman
+                                                                                                                                                               1,00
+
+                                                  PRB DL      1,00       -0,50        0,58         -0,46            0,69           -0,20         -0,46
+                                                                                                                                                               0,75
+
+
+                                                  PRB UL      -0,50      1,00         -0,25        0,99             -0,36          0,07          0,99
+                                                                                                                                                               0,50
+
+
+                                              Volume DL       0,58       -0,25        1,00         -0,18            0,93           -0,32         -0,18
+                                                                                                                                                               0,25
+
+
+
+
+                                                                                                                                                                       Coefficient
+                                              Volume UL       -0,46      0,99         -0,18        1,00             -0,30          0,05          1,00          0,00
+
+
+
+                                                                                                                                                               −0,25
+                                            Délai RLC DL      0,69       -0,36        0,93         -0,30            1,00           -0,32         -0,30
+
+
+                                                                                                                                                               −0,50
+                                                  Débit DL    -0,20      0,07         -0,32        0,05             -0,32          1,00          0,05
+
+
+                                                                                                                                                               −0,75
+                                                  Débit UL    -0,46      0,99         -0,18        1,00             -0,30          0,05          1,00
+
+                                                                                                                                                               −1,00
+                                                                  D  L       U  L           DL            UL                  DL            DL            UL
+                                                               RB         RB             me            me                 C            it            it
+                                                              P          P             lu           lu                 RL          Déb           Déb
+                                                                                    Vo           Vo              lai
+                                                                                                               Dé
+
+
+                               Figure 4.5 – Comparaison des dépendances monotones par corrélation de Spearman.
+
+
+
+
+                                                             Ressources radio et débit montants
+                              5000
+
+
+
+
+                              4000
+    Débit UL (unité source)
+
+
+
+
+                              3000
+
+
+
+
+                              2000
+
+
+
+
+                              1000
+
+
+
+
+                                0
+
+                                           2000              4000            6000                 8000                        10000                  12000     14000                 16000
+                                                                                            PRB UL (unité source)
+
+                                     Figure 4.6 – Association observée entre les ressources et le débit montants.
+
+
+
+
+Réseaux émergents sans fil                                                                         8                                                                                  2026–2027
+4 Données et analyse exploratoire                                                                                                  AI-WiNet
+
+
+   Les séries de ressources (figure 4.7), de débits (figure 4.8) et de délai RLC DL (figure 4.9)
+caractérisent les variations à court terme. Le délai DL évolue avec une dynamique propre.
+Les moyennes mobiles de la figure 4.10 révèlent des tendances locales. La figure 4.11 calcule
+pour chaque retard la corrélation des paires décalées. Ces dépendances motivent l’utilisation de
+l’historique et une séparation chronologique des blocs.
+   La moyenne mobile rétrospective sur 30 s, avec au moins 15 observations, atténue les variations
+isolées et met en évidence les phases durables. Le lissage peut aussi atténuer un début bref. Les
+variables de retard et de variation complètent les niveaux lissés. Pour les PRB UL, l’autocorrélation
+vaut 0,781 au retard 1 et 0,327 au retard 5. Ce recul motive la comparaison à la persistance. Les
+dépendances entre relevés rapprochés limitent la portée d’une validation qui les distribuerait
+aléatoirement entre apprentissage et test.
+
+                                                                       Évolution des ressources radio
+
+                            200
+           (unité source)
+
+
+
+
+                            150
+              PRB DL
+
+
+
+
+                            100
+
+
+                              50
+
+
+
+
+                      15000
+
+                      12500
+     (unité source)
+
+
+
+
+                      10000
+        PRB UL
+
+
+
+
+                        7500
+
+                        5000
+
+                        2500
+
+
+                                                0              200          400                 600           800          1000
+                                                                                     Temps écoulé (s)
+
+
+                                                    Figure 4.7 – Évolution temporelle des PRB UL et DL dans la trace.
+
+
+                                                                             Évolution des débits
+                                         1400
+
+                                         1200
+
+                                         1000
+                        (unité source)
+                          Débit DL
+
+
+
+
+                                         800
+
+                                         600
+
+                                         400
+
+                                         200
+
+                                           0
+                                         5000
+
+
+                                         4000
+                        (unité source)
+
+
+
+
+                                         3000
+                          Débit UL
+
+
+
+
+                                         2000
+
+
+                                         1000
+
+
+                                           0
+
+                                                     0           200        400               600       800         1000
+                                                                                     Temps écoulé (s)
+
+
+                                                Figure 4.8 – Évolution temporelle des débits montants et descendants.
+
+
+
+
+Réseaux émergents sans fil                                                            9                                           2026–2027
+4 Données et analyse exploratoire                                                                                                                            AI-WiNet
+
+
+                                                                             Évolution du délai descendant RLC
+                          10
+
+
+                             8
+
+
+         Délai RLC DL
+         (unité source)
+                             6
+
+
+                             4
+
+
+                             2
+
+
+                             0
+                                                    0          200                  400               600              800        1000
+                                                                                             Temps écoulé (s)
+
+
+                                                   Figure 4.9 – Évolution temporelle du délai RLC en sens descendant.
+
+                                                                           Tendances des indicateurs sur 30 secondes
+                                                                                                                             Relevés     Moyenne sur 30 s
+                                                 200
+                                (unité source)
+
+
+
+
+                                                 150
+                                   PRB DL
+
+
+
+
+                                                 100
+
+                                                  50
+
+
+                                                                                                                             Relevés     Moyenne sur 30 s
+                                           15000
+                          (unité source)
+                             PRB UL
+
+
+
+
+                                           10000
+
+
+                                               5000
+
+
+
+                                                                                                                             Relevés     Moyenne sur 30 s
+                             (unité source)
+
+
+
+
+                                               1000
+                               Débit DL
+
+
+
+
+                                                 500
+
+
+                                                   0
+                                                                                                                             Relevés     Moyenne sur 30 s
+
+                                               4000
+                             (unité source)
+                               Débit UL
+
+
+
+
+                                               2000
+
+
+
+                                                   0
+                                                 10,0                                                                        Relevés     Moyenne sur 30 s
+                              Délai RLC DL
+                              (unité source)
+
+
+
+
+                                                  7,5
+
+                                                  5,0
+
+                                                  2,5
+
+                                                  0,0
+                                                        0            200              400              600         800       1000
+                                                                                              Temps écoulé (s)
+
+
+       Figure 4.10 – Tendances locales mises en évidence par moyennes mobiles rétrospectives.
+
+  Le quantile descriptif Q90 des PRB UL, calculé sur l’ensemble de la trace, vaut 9 364. Il isole
+114 hauts relevés regroupés en 51 épisodes. La figure 4.12 situe ces occurrences. Le choix d’un
+quantile opérationnel sur le seul entraînement est traité au chapitre 5.
+
+
+
+
+Réseaux émergents sans fil                                                                    10                                                            2026–2027
+4 Données et analyse exploratoire                                                                                                                                              AI-WiNet
+
+
+                                                                                                  Dépendance temporelle des séries KPM
+                                                          1,00
+
+
+                                                          0,75
+
+
+                                                          0,50
+                             Autocorrélation empirique
+
+
+
+                                                          0,25
+
+
+                                                          0,00
+
+
+                                                         −0,25
+
+
+                                                         −0,50
+
+
+                                                         −0,75
+                                                                         PRB DL        Débit DL        Délai RLC DL
+                                                                         PRB UL        Débit UL
+                                                         −1,00
+                                                                     0                10                  20                    30                40         50          60
+                                                                                                                   Retard (relevés, ≈ secondes)
+
+
+                                                         Figure 4.11 – Autocorrélation empirique des séries principales à différents retards.
+
+  Le plus long épisode au sens du seuil descriptif dure 16 relevés. Des relevés consécutifs peuvent
+donc décrire le même événement. L’évaluation retient une lecture à la fois par origine et par
+épisode. Les statistiques de ce chapitre décrivent la trace complète. L’apprentissage et le seuil
+radio reposent sur l’entraînement. La sélection utilise des plis chronologiques internes et le bloc
+de validation externe. Le test est réservé à l’évaluation finale.
+                                                                                             Épisodes de forte utilisation radio montante
+                            16000                                    PRB UL       Quantile 90 %        Relevés au seuil ou au-dessus
+
+
+                            14000
+
+
+                            12000
+    PRB UL (unité source)
+
+
+
+
+                            10000
+
+
+                            8000
+
+
+                            6000
+
+
+                            4000
+
+
+                            2000
+
+
+
+                                                                 0                    200                   400                        600             800        1000
+                                                                                                                          Temps écoulé (s)
+
+
+                                                            Figure 4.12 – Épisodes atteignant le seuil descriptif Q90 sur la trace complète.
+
+
+
+
+Réseaux émergents sans fil                                                                                                 11                                                 2026–2027
+                                                                                                                        AI-WiNet
+
+
+
+
+5
+Formulation mathématique et construction des
+variables
+   L’objectif est d’associer chaque prévision à une origine t et de définir exactement l’information
+accessible à cet instant. La séparation entre variables observées et cibles futures s’applique à
+l’entraînement comme au replay.
+
+5.1       Découpage et règle de purge
+  La séparation 70/15/15 prend les frontières entières à 70 % et 85 % de la trace (figure 5.1).
+Pour un bloc se terminant avant le rang b, l’origine évaluée respecte t + h < b, avec h = 5. Un
+bloc peut exploiter l’historique passé, y compris des observations antérieures à sa frontière de
+début. Le tableau 5.1 distingue les rangs bruts et les origines éligibles.
+
+              Tableau 5.1 – Blocs chronologiques et effectifs après vérification de l’éligibilité
+
+                 Bloc                  Rangs inclus      Relevés         Classification       Régression
+
+                 Entraînement          0–795                      796                610                  771
+                 Validation            796–966                    171                125                  166
+                 Test                  967–1137                   171                123                  166
+
+
+                                       Découpage chronologique de la trace KPM
+
+
+
+                                      Entraînement                                    Validation        Test réservé
+                                       796 relevés                                   171 relevés        171 relevés
+
+
+
+
+      0                 200               400               600                800                     1000
+                                                      Temps écoulé (s)
+
+                  Figure 5.1 – Frontières du découpage chronologique de la trace KPM.
+
+
+5.2       Historique causal et dictionnaire des variables
+   Pour une mesure x, on utilise des valeurs retardées xt−k , des différences xt − xt−k et des
+statistiques sur des fenêtres terminant à t. Pour une fenêtre de longueur w, la moyenne µt,w et
+l’écart-type σt,w sont
+                                                                   sP
+                                       w−1                               w−1               2
+                                     1                                   j=0 (xt−j − µt,w )
+                                       X
+                              µt,w =       xt−j ,       σt,w =                                     .                       (5.1)
+                                     w j=0                                    w−1
+
+Le schéma comporte aussi maximums, médianes et une pente calculée sur cinq intervalles,
+(xt − xt−5 )/(st − st−5 ). Le recul maximal de 20 rangs fixe le premier rang exploitable à 20, avec
+21 observations disponibles en comptant l’origine. Le temps écoulé sert à calculer la pente, tandis
+que le rang et l’horodatage absolus servent à la traçabilité. La figure 5.2 sépare l’historique de la
+fenêtre cible.
+
+Réseaux émergents sans fil                                  12                                                         2026–2027
+5 Formulation mathématique et construction des variables                                                                                                                                                                                                                    AI-WiNet
+
+
+                                                                                     Historique disponible à une origine réelle
+                                         PRB UL observés                                                            Origine t
+                                         Fenêtre rétrospective de 10 relevés                                        Moyenne sur 10
+                                         Retards 1, 3, 5, 10 et 20
+                            8000
+    PRB UL (unité source)
+
+
+
+
+                            6000
+
+
+
+
+                            4000
+
+
+
+
+                            2000
+
+
+
+
+                                                                40                                                             45                                                                50                                        55                              60
+                                                                                                                                                    Rang chronologique
+
+                              Figure 5.2 – Historique disponible à une origine et fenêtre d’évaluation postérieure.
+
+   La phase 02 examine 170 candidats. Le seuil de redondance est fixé à |r| ≥ 0,98 sur l’entraîne-
+ment. Les schémas compact et enrichi, respectivement 9 et 23 variables, sont comparés pendant
+la sélection. La figure 5.3 explique la présence de dépendances entre statistiques de la même série.
+Le tableau 5.2 conserve les noms techniques et le recul des entrées verrouillées.
+                                                                                   Redondance des candidats compacts sur l’entraînement
+                                                                                                                                                                                                                                                         1,00
+                                                  prb_ul   1,00           0,32                0,84                0,33                 -0,04            0,98                  0,83                 -0,48    -0,33         0,02             0,97
+
+
+
+
+                                           prb_ul_lag_5    0,32           1,00                0,69                -0,42                0,17             0,35                  0,68                 0,13     0,13         -0,18             0,35          0,75
+
+
+
+                                         prb_ul_mean_5     0,84           0,69                1,00                -0,06                0,03             0,85                  0,98                 -0,26    -0,09        -0,05             0,85
+                                                                                                                                                                                                                                                         0,50
+
+                                          prb_ul_delta_1   0,33           -0,42               -0,06               1,00                 -0,03            0,27                 -0,07                 -0,44    -0,60         0,31             0,27
+
+
+                                                                                                                                                                                                                                                         0,25
+                                          prb_ul_std_10    -0,04          0,17                0,03                -0,03                1,00             0,05                  0,11                 0,13     -0,04        -0,06             0,05
+
+                                                                                                                                                                                                                                                                 Pearson
+
+                                           throughput_ul   0,98           0,35                0,85                0,27                 0,05             1,00                  0,86                 -0,44    -0,25         0,01             1,00          0,00
+
+
+                                   throughput_ul_mean_5    0,83           0,68                0,98                -0,07                0,11             0,86                  1,00                 -0,23    -0,07        -0,05             0,86
+
+                                                                                                                                                                                                                                                         −0,25
+
+                                                  prb_dl   -0,48          0,13                -0,26               -0,44                0,13            -0,44                 -0,23                 1,00     0,67         -0,12            -0,44
+
+
+
+                                                                                                                                                                                                                                                         −0,50
+                                                delay_dl   -0,33          0,13                -0,09               -0,60                -0,04           -0,25                 -0,07                 0,67     1,00         -0,21            -0,25
+
+
+
+
+                                           throughput_dl   0,02           -0,18               -0,05               0,31                 -0,06            0,01                 -0,05                 -0,12    -0,21         1,00             0,01
+                                                                                                                                                                                                                                                         −0,75
+
+
+                                              volume_ul    0,97           0,35                0,85                0,27                 0,05             1,00                  0,86                 -0,44    -0,25         0,01             1,00
+
+                                                                                                                                                                                                                                                         −1,00
+                                                                ul                   5                   5                  _1                  0
+                                                                                                                                                                _u
+                                                                                                                                                                   l
+                                                                                                                                                                                              _5       dl         dl              _d
+                                                                                                                                                                                                                                     l              ul
+                                                             b_                    g_                 n_                 lta                  _1             ut                              n       b_         y_             ut                e_
+                                                           pr                   la                  ea               de                    std             hp                             ea       pr         la             hp               m
+                                                                          u   l_                 m                                      ul_              ug
+                                                                                                                                                                                       m                    de             ug
+                                                                                                                                                                                                                                            lu
+                                                                       b_                     ul_                 ul_                                                                l_                                                  vo
+                                                                     pr                    b_                  b_                     b_               ro                         _u                                     ro
+                                                                                         pr                  pr                     pr               th                        ut                                      th
+                                                                                                                                                                             hp
+                                                                                                                                                                           ug
+                                                                                                                                                                         ro
+                                                                                                                                                                       th
+
+
+
+
+                            Figure 5.3 – Dépendances entre caractéristiques extraites à partir des historiques radio.
+
+
+                                      Tableau 5.2 – Les 23 variables enrichies et leur recul maximal en relevés
+
+    Variable                                                                                                        Signification                                                                                                                                          Recul
+
+    prb_dl                                                                                                          Mesure KPM disponible à la décision                                                                                                                         0
+    prb_dl_mean_10                                                                                                  Moyenne sur 10 relevés                                                                                                                                      9
+    prb_ul                                                                                                          Mesure KPM disponible à la décision                                                                                                                         0
+    prb_ul_lag_1                                                                                                    Mesure retardée d’un relevé                                                                                                                                 1
+
+
+Réseaux émergents sans fil                                                                                                                               13                                                                                                                2026–2027
+5 Formulation mathématique et construction des variables                                          AI-WiNet
+
+
+
+      Variable                            Signification                                         Recul
+
+      prb_ul_lag_3                        Mesure retardée de 3 relevés                               3
+      prb_ul_lag_5                        Mesure retardée de 5 relevés                               5
+      prb_ul_lag_10                       Mesure retardée de 10 relevés                             10
+      prb_ul_lag_20                       Mesure retardée de 20 relevés                             20
+      prb_ul_mean_5                       Moyenne sur 5 relevés                                      4
+      prb_ul_mean_10                      Moyenne sur 10 relevés                                     9
+      prb_ul_std_10                       Écart-type sur 10 relevés                                  9
+      prb_ul_max_10                       Maximum sur 10 relevés                                     9
+      prb_ul_mean_20                      Moyenne sur 20 relevés                                    19
+      prb_ul_std_20                       Écart-type sur 20 relevés                                 19
+      prb_ul_delta_1                      Variation nette en unité source                            1
+      prb_ul_slope_5                      Variation moyenne nette par seconde                        5
+      volume_dl_mean_10                   Moyenne sur 10 relevés                                     9
+      delay_dl                            Mesure KPM disponible à la décision                        0
+      delay_dl_median_10                  Médiane sur 10 relevés                                     9
+      throughput_dl                       Mesure KPM disponible à la décision                        0
+      throughput_dl_mean_10               Moyenne sur 10 relevés                                     9
+      throughput_ul                       Mesure KPM disponible à la décision                        0
+      throughput_ul_std_10                Écart-type sur 10 relevés                                  9
+
+
+5.3     Cibles de classification et de régression
+  Soit ut la valeur PRB UL à l’origine. Le seuil radio τ = Q0,80 (uentraînement ) = 8 005 est un
+repère relatif. Le classifieur est utilisé si ut < τ . Pour une origine éligible, la cible de la formulation
+retenue vaut                                             
+                                yt = 1 max ut+k ≥ τ ,            zt = ut+5 .                           (5.2)
+                                        1≤k≤h
+
+La cible zt est celle de la régression ponctuelle et s’applique à toutes les origines temporellement
+admissibles. La formulation A, explorée en phase 02, prend 1[ut+h ≥ τ ]. La formulation B
+retenue couvre toute la fenêtre. La figure 5.4 illustre l’écart de réponse possible entre ces deux
+formulations. Le seuil de score distinct du seuil radio est pt ≥ 0,40.
+
+5.4     Choix du seuil et de l’horizon
+   Les essais exploratoires combinent les quantiles 75, 80 et 90 et les horizons 5, 10 et 30. La
+figure 5.5 montre les seuils estimés sur l’entraînement. En validation, Q80 fournit 17 débuts
+éligibles contre 7 pour Q90. À 30 relevés, la formulation événementielle à Q80 produit seulement
+des positifs en validation, comme le montre la figure 5.6. Une fenêtre de cinq relevés conserve une
+population exploitable. La figure 5.7 présente l’anticipation d’un début d’épisode par la référence
+de tendance.
+
+5.5     Contrôles d’absence de fuite
+  La purge porte sur le rang brut, avant le filtre ut < τ . Les cinq dernières origines de chaque
+bloc restent hors évaluation. Les vérifications perturbent les observations postérieures à l’origine
+
+
+Réseaux émergents sans fil                          14                                           2026–2027
+5 Formulation mathématique et construction des variables                                                                                                    AI-WiNet
+
+
+                                                       Origines positives (couleur) et négatives (gris) en validation
+       B · événement avant t+5
+
+
+
+
+                                      A · état à t+5
+
+
+
+
+                                    Charge actuelle
+
+                                                                 800               810                  820                  830             840           850
+                                                                                                Temps écoulé à l’origine (s)
+
+                                    Figure 5.4 – Origines positives et négatives selon la définition de la cible future.
+
+                                                        Seuils d’entraînement appliqués aux séries de développement
+                                                                                                Entraînement
+                                                                               Q75 · 7,504,2         Q80 · 8,005,0     Q90 · 9,218,5
+                            15000
+    PRB UL (unité source)
+
+
+
+
+                            12500
+
+                            10000
+
+                            7500
+
+                            5000
+
+                            2500
+
+
+                                          0              100           200           300               400            500              600         700     800
+                                                                                               Temps écoulé (s)
+                                                                                                  Validation
+                            15000
+    PRB UL (unité source)
+
+
+
+
+                            12500
+
+                            10000
+
+                            7500
+
+                            5000
+
+                            2500
+
+
+                                              800              825           850                 875                 900               925           950
+                                                                                               Temps écoulé (s)
+
+
+                            Figure 5.5 – Repères relatifs estimés sur le bloc d’entraînement et appliqués aux séries.
+
+et comparent les caractéristiques calculées sur des préfixes. Elles contrôlent aussi l’alignement
+des cibles et la séparation des blocs. La sélection est terminée avant l’ouverture du test réservé.
+
+
+
+
+Réseaux émergents sans fil                                                                      15                                                         2026–2027
+5 Formulation mathématique et construction des variables                                                                                            AI-WiNet
+
+
+
+
+                                                             Équilibre des classes par horizon et seuil
+                                                     Entraînement · A                                           Entraînement · B
+                            100%
+
+
+                            80%
+    Part positive
+
+
+
+
+                            60%
+
+
+                            40%
+
+                                                                                                                                                     Q75
+                            20%                                                                                                                      Q80
+                                                                                                                                                     Q90
+                             0%
+                                   5         10                                   30     5         10                                                  30
+                                                     Horizon (relevés)                                          Horizon (relevés)
+                                                      Validation · A                                             Validation · B
+                            100%
+
+
+                            80%
+    Part positive
+
+
+
+
+                            60%
+
+
+                            40%
+
+
+                            20%
+
+
+                             0%
+                                   5         10                                   30     5         10                                                  30
+                                                     Horizon (relevés)                                          Horizon (relevés)
+
+
+                                       Figure 5.6 – Éligibilité et répartition des classes selon le seuil et l’horizon.
+
+
+
+
+                                                  Début d’épisode anticipé par la référence de tendance
+                                                                                                    PRB UL                             Origine
+                                                                                                    Seuil calculé sur l’entraînement   Premier haut relevé
+                            9000                                                                    Fenêtre future
+    PRB UL (unité source)
+
+
+
+
+                            8000
+
+
+
+                            7000
+
+
+
+                            6000
+
+
+
+                            5000
+
+
+                                       796          798                  800     802              804                  806             808
+                                                                               Temps écoulé (s)
+
+                             Figure 5.7 – Origines d’anticipation précédant un début d’épisode de forte utilisation.
+
+
+
+
+Réseaux émergents sans fil                                                       16                                                               2026–2027
+                                                                                                                  AI-WiNet
+
+
+
+
+6
+Modèles d’apprentissage et sélection
+   La sélection compare des règles qui exigent peu de données et des modèles capables d’exploiter
+les interactions entre variables. Les critères dépendent de la tâche, avec l’exactitude équilibrée
+pour la classification et la MAE pour la régression.
+
+6.1    Références de prévision
+  La persistance propage ut et la moyenne mobile propage la moyenne des cinq relevés disponibles.
+La tendance utilise dt = (ut − ut−4 )/4 et gt (k) = ut + 0,5kdt . Elle donne gt (5) en régression
+et déclenche une alerte si max(gt (1), gt (5)) ≥ τ . Les règles majoritaire et toujours positive
+servent également de points de comparaison. Pour les seules origines admissibles au classifieur, la
+persistance de l’état courant prédit la classe négative.
+
+6.2    Modèles linéaires et arbres
+   La régression logistique calcule p(x) = σ(β0 + β ⊤ x) avec σ(a) = (1 + e−a )−1 . Les entrées
+sont standardisées à partir du seul entraînement de chaque bloc. En régression, Ridge pénalise
+l’amplitude des coefficients lorsque les caractéristiques sont corrélées.
+                                                   (zi − β0 − β ⊤ xi )2 + λ∥β∥22 .
+                                               X
+                                       min                                                                           (6.1)
+                                       β0 ,β
+                                               i
+Un arbre partitionne les observations au moyen de conditions xj ≤ s. En classification, l’impureté
+de Gini d’un nœud binaire s’écrit 1 − 1c=0 p2c . En régression, les divisions réduisent la dispersion
+                                        P
+
+des cibles dans les feuilles. Une forêt moyenne les sorties d’arbres construits sur des échantillons
+et sous-ensembles de variables randomisés, afin de réduire leur dépendance [7]. La figure 6.1
+compare l’agrégation de la forêt aux corrections successives du boosting.
+
+                                          Entrées xt                           Score initial
+
+
+                     Arbre 1                                     Arbre M       Correction 1
+
+
+                                                                           Corrections suivantes
+                                      Moyenne des sorties
+
+        Figure 6.1 – Agrégation parallèle des arbres et corrections séquentielles par boosting.
+
+
+6.3    Gradient boosting et XGBoost
+  Le boosting ajoute un arbre correctif à la prédiction courante. XGBoost régularise les feuilles de
+chaque arbre. À l’itération m, l’objectif de principe et le poids d’une feuille après approximation
+du second ordre s’écrivent [8]
+                                                                                                   T
+                    X             (m−1)                                                            X
+           L(m) =        ℓ(yi , ŷi       + fm (xi )) + Ω(fm ),                 Ω(f ) = γT + λ2          wj2 ,       (6.2)
+                     i                                                                             j=1
+                          P
+                         i∈Ij gi
+             wj∗ = − P            .                                                                                  (6.3)
+                      i∈Ij hi + λ
+
+
+
+Réseaux émergents sans fil                                  17                                                   2026–2027
+6 Modèles d’apprentissage et sélection                                                                                                                                                                      AI-WiNet
+
+
+T désigne le nombre de feuilles et gi , hi les dérivées première et seconde de la perte. La logloss
+moyenne vaut −n−1 i [yi log(pi ) + (1 − yi ) log(1 − pi )]. L’objectif du régresseur pénalise le carré
+                    P
+
+du résidu. Le taux d’apprentissage réduit l’effet de chaque nouvel arbre avant l’ajout au modèle.
+
+6.4                           Sélection temporelle et configuration verrouillée
+  Trois fenêtres croissantes internes à l’entraînement, avec purge, comparent 24 configurations
+de classification et 18 de régression. La validation externe départage les finalistes. Le tri interne
+utilise l’exactitude équilibrée à 0,5 et la MAE. Pour la décision, des seuils de 0,20 à 0,80 sont
+testés par pas de 0,05 sur les prédictions internes hors échantillon. Le seuil verrouillé vaut 0,40.
+La figure 6.2 compare les deux schémas de variables et la figure 6.3 montre l’effet du seuil sur les
+erreurs. La présélection des variables et du seuil radio utilise le bloc d’entraînement complet. Les
+mesures internes décrivent donc la sélection dans ce cadre.
+                                                                             Comparaison des ensembles en validation interne
+                                                                                                  Variables                          1600                                                              Variables
+                              0,8                                                                     compact                                                                                               compact
+                                                                                                      enrichi                                                                                               enrichi
+                                                                                                                                     1400
+                              0,7
+                                                                                                                                     1200
+                              0,6
+      Exactitude équilibrée
+
+
+
+
+                                                                                                                MAE (unité source)
+
+                                                                                                                                     1000
+                              0,5
+
+                                                                                                                                     800
+                              0,4
+
+                                                                                                                                     600
+                              0,3
+
+
+                              0,2                                                                                                    400
+
+
+                              0,1                                                                                                    200
+
+
+                              0,0                                                                                                         0
+                                          Forêt aléatoire          Logistique               XGBoost                                                 Forêt aléatoire             Ridge            XGBoost
+
+
+                                     Figure 6.2 – Comparaison chronologique interne des schémas compact et enrichi.
+
+
+                                                                                   Compromis du seuil interne · XGBoost
+                                                                                                                                                                                                       Faux positifs
+                                                                                                                                                                                                       Seuil retenu
+
+         0,90                                                                                                                        60
+
+
+
+         0,85                                                                                                                        50
+                                                                                                                 Faux positifs
+
+
+
+
+         0,80                                                                                                                        40
+
+
+
+                                                                                                                                     30
+         0,75
+
+
+                                                                  Précision                                                          20
+         0,70                                                     Rappel
+                                                                  Exactitude équilibrée
+                                                                  Seuil retenu
+                                                                                                                                     10
+                                    0,2          0,3        0,4        0,5            0,6   0,7         0,8                                   0,2         0,3         0,4       0,5        0,6   0,7           0,8
+                                                              Seuil de probabilité                                                                                      Seuil de probabilité
+
+
+                                                    Figure 6.3 – Compromis de décision lorsque le seuil de score varie.
+
+
+  Le tableau 6.1 indique les paramètres communs. Les deux modèles finaux sont ajustés sur le
+seul bloc d’entraînement avec les 23 variables enrichies. Le classifieur suit eval_metric=logloss
+et le régresseur objective=reg:squarederror.
+
+
+
+
+Réseaux émergents sans fil                                                                                      18                                                                                       2026–2027
+6 Modèles d’apprentissage et sélection                                                                    AI-WiNet
+
+
+                  Tableau 6.1 – Paramètres communs aux deux XGBoost verrouillés
+
+        Paramètre                               Valeur        Paramètre                             Valeur
+
+        Nombre d’arbres                         140           Profondeur                            3
+        Taux d’apprentissage                    0,06          min_child_weight                      3
+        reg_lambda                              3             subsample                             1
+        colsample_bytree                        1             Graine                                42
+        tree_method                             hist          n_jobs                                1
+
+6.5    Mesures de performance
+   Avec VP, VN, FP et FN, l’exactitude est (VP + VN)/n. La précision P , le rappel R, le F1 et
+l’exactitude équilibrée BA sont
+                        VP                                                  VP
+                 P =          ,                                    R=             ,                          (6.4)
+                      VP + FP                                             VP + FN
+                           2VP                                                         VN
+                                                                                               
+                 F1 =               ,                             BA = 12 R +                .               (6.5)
+                      2VP + FP + FN                                                  VN + FP
+L’aire ROC synthétise la discrimination et l’Average Precision pondère la précision par les
+accroissements de rappel. Le score de Brier n−1 i (pi − yi )2 mesure l’erreur quadratique du
+                                                   P
+
+score. Une alerte est attribuée au premier début d’épisode éligible dans sa fenêtre. Chaque début
+anticipé est compté une seule fois. L’avance est se − stpremière alerte pour le début e.
+  Pour ei = ẑi − zi , les principales métriques de régression sont
+                                                                                     s
+                        1X                                                               1X 2
+                  MAE =     |ei |,                                     RMSE =                e ,             (6.6)
+                        n i                                                              n i i
+                                    P       2
+                                         i ei                                        1X
+                     R2 = 1 − P                     ,                      biais =       ei .                (6.7)
+                                   i (zi   − z̄)2                                    n i
+
+La réduction de MAE se calcule par 100(1 − MAEXGB /MAEpersistance ). Les métriques de pics
+exigent une cible observée zi ≥ τ .
+
+
+
+
+Réseaux émergents sans fil                               19                                              2026–2027
+                                                                                                  AI-WiNet
+
+
+
+
+7
+Résultats expérimentaux
+ La validation compare les configurations finalistes. Le test chronologiquement réservé évalue les
+modèles et le seuil déjà fixés. Les figures et chiffres de test proviennent des exports de phase 04.
+
+7.1    Comparaison sur la validation
+   Sur 125 origines de classification, la majorité et la persistance ont un F1 nul. La référence
+toujours positive obtient 0,634, avec 67 faux positifs. La figure 7.1 et le tableau 7.1 situent les
+modèles supervisés. Le seuil interne du XGBoost améliore le rappel au prix d’une baisse de
+précision par rapport à son seuil standard. En régression, la figure 7.2 et le tableau 7.2 comparent
+les erreurs sur 166 origines. Les performances conduisent à retenir XGBoost avec le schéma
+enrichi pour les deux tâches.
+                Tableau 7.1 – Classification en validation chronologique, 125 origines
+
+             Méthode                           F1      Exact. équilibrée    Précision   Rappel
+
+             Majorité                         0,000           0,500             0,000   0,000
+             Persistance                      0,000           0,500             0,000   0,000
+             Tendance                         0,333           0,589             0,857   0,207
+             Toujours positive                0,634           0,500             0,464   1,000
+             Logistique, 0,50                 0,769           0,783             0,763   0,776
+             Logistique, seuil interne        0,750           0,784             0,848   0,672
+             Forêt aléatoire, 0,50            0,838           0,848             0,831   0,845
+             Forêt aléatoire, seuil interne   0,838           0,848             0,831   0,845
+             XGBoost, 0,50                    0,862           0,871             0,862   0,862
+             XGBoost, seuil interne           0,871           0,876             0,818   0,931
+
+
+                  Tableau 7.2 – Régression en validation chronologique, 166 origines
+
+                              Méthode               MAE       RMSE         R2
+
+                              Persistance           2 342,6   3 075,5   −0,340
+                              Moyenne mobile        2 515,2   3 230,6   −0,479
+                              Tendance              2 624,2   3 372,5   −0,612
+                              Ridge                 1 364,7   1 807,8    0,537
+                              Forêt aléatoire       1 143,4   1 550,6    0,659
+                              XGBoost                 926,4   1 319,2    0,753
+
+
+
+7.2    Classification sur le test réservé
+  Les 123 origines évaluables comprennent 73 positifs. Au seuil verrouillé, le modèle atteint
+un F1 de 0,857, une exactitude équilibrée de 0,841, une précision de 0,896, un rappel de 0,822
+et une spécificité de 0,860. Le tableau 7.3 rapproche les résultats par origine et par épisode.
+Le tableau 7.4 fournit la matrice du modèle verrouillé. La figure 7.3 la compare à la tendance
+récente.
+
+Réseaux émergents sans fil                            20                                         2026–2027
+7 Résultats expérimentaux                                                                                                                           AI-WiNet
+
+
+
+                                                Scores de classification par origine en validation
+
+            XGBoost
+
+
+       Forêt aléatoire
+
+
+           Logistique
+
+
+     Toujours positive
+
+
+            Tendance
+
+
+          Persistance
+
+
+             Majorité
+
+
+
+                         0,0       0,2        0,4          0,6          0,8           1,0 0,0      0,2          0,4              0,6       0,8          1,0
+                                            Exactitude équilibrée                                                     Score F1
+
+
+                 Figure 7.1 – Scores de classification par origine sur la validation chronologique.
+
+
+                                            Erreurs de régression globales et pendant les pics
+
+             XGBoost
+
+
+
+       Forêt aléatoire
+
+
+
+                Ridge
+
+
+
+            Tendance
+
+
+
+     Moyenne mobile
+
+
+
+          Persistance
+
+
+
+                           0       500      1000         1500        2000      2500        0     500     1000     1500       2000      2500      3000
+                                          MAE globale (unité source)                                     MAE sur les pics (unité source)
+
+    Figure 7.2 – Erreurs de régression sur la validation, globalement et pendant les hauts relevés.
+
+
+
+                               Tableau 7.3 – Comparaison des décisions et des épisodes sur le test
+
+           Méthode                                  F1              Exact. équilibrée            Épisodes             FP         Incidents FP
+
+           Tendance récente                         0,262                     0,575              8/23                    0                         0
+           Toujours positive                        0,745                     0,500              23/23                 50                          6
+           XGBoost, 0,40                            0,857                     0,841              21/23                   7                         5
+           XGBoost, 0,50                            0,851                     0,850              21/23                   4                         3
+
+
+
+                                  Tableau 7.4 – Confusion du classifieur au seuil de score 0,40
+
+                                         Classe observée               Prédit négatif            Prédit positif
+
+                                         Négative                                           43                          7
+                                         Positive                                           13                        60
+
+
+
+Réseaux émergents sans fil                                                    21                                                                  2026–2027
+7 Résultats expérimentaux                                                                                                                                                                             AI-WiNet
+
+
+                                                           Matrices de confusion des deux approches principales
+                                                            Tendance récente                                                                                XGBoost · 0,40
+
+
+                                         Non
+
+
+
+
+                                                                                                                                          Non
+                                                      50                            0                                                                  43                                7
+               Épisode dans la fenêtre
+
+
+
+
+                                                                                                                Épisode dans la fenêtre
+                                         Oui
+
+
+
+
+                                                                                                                                          Oui
+                                                      62                            11                                                                 13                               60
+
+
+
+
+                                                      Non                           Oui                                                               Non                               Oui
+                                                              Alerte prédite                                                                                Alerte prédite
+
+      Figure 7.3 – Matrice de confusion de la tendance récente et du classifieur XGBoost verrouillé.
+
+   La figure 7.4 situe la discrimination en fonction du seuil, avec une AUC ROC de 0,937 et
+une Average Precision de 0,936. Le score de Brier vaut 0,113. Le modèle utilise des scores non
+recalibrés. Le seuil secondaire de 0,50 sert à l’analyse de sensibilité du test. La politique conserve
+le seuil sélectionné en développement.
+
+                                                                     Discrimination des scores XGBoost sur le test
+                                                                     ROC                                                                                    Précision–rappel
+                                1,0                                                                                          1,00                                                  Précision moyenne = 0,936
+                                                                                                                                                                                   Part des positifs
+
+                                                                                                                             0,95
+                                0,8
+                                                                                                                             0,90
+      Taux de vrais positifs
+
+
+
+
+                                                                                                                             0,85
+                                0,6
+                                                                                                           Précision
+
+
+
+
+                                                                                                                             0,80
+
+                                0,4                                                                                          0,75
+
+                                                                                                                             0,70
+                                0,2
+                                                                                                                             0,65
+
+
+                                0,0                                                         Aire = 0,937                     0,60
+
+                                               0,0   0,2       0,4         0,6        0,8           1,0                                         0,0   0,2     0,4            0,6             0,8        1,0
+                                                            Taux de faux positifs                                                                                   Rappel
+
+                                           Figure 7.4 – Discrimination des scores sur le test, courbes ROC et précision–rappel.
+
+
+  La figure 7.5 compare les événements uniques anticipés. Le modèle principal anticipe 21 des 23
+débuts éligibles, soit 91,3 %, avec une avance médiane de 3,0 s. La tendance anticipe 8 débuts,
+avec une avance médiane de 1,5 s. La figure 7.6 donne les positions des alertes et épisodes. Les
+sept faux positifs de XGBoost se regroupent en cinq incidents de fausse alerte sur les rangs bruts
+consécutifs. Les deux débuts entièrement manqués sont 977 et 1076. Plusieurs alertes peuvent
+précéder le même début.
+
+7.3                            Régression à cinq relevés
+  Le tableau 7.5 compare les erreurs sur 166 origines. XGBoost obtient une MAE de 1 019,7
+contre 2 314,3 pour la persistance. La réduction atteint 55,9 % et R2 = 0,644. La figure 7.7 aligne
+
+
+Réseaux émergents sans fil                                                                                 22                                                                                       2026–2027
+7 Résultats expérimentaux                                                                                                                                              AI-WiNet
+
+
+                                                                              Bilan événementiel par méthode sur le test
+                                                                                                     Anticipés
+                                      Majorité                                                       Manqués
+
+
+
+                               Persistance
+
+
+
+         Toujours positive
+
+
+
+                                 Tendance
+
+
+
+                     XGBoost · 0,40
+
+
+
+                     XGBoost · 0,50
+
+
+
+                                                 0             5              10          15          20          0        1      2         3          4          5     6
+                                                                    Débuts d’épisode éligibles                                    Incidents de fausse alerte
+
+
+                                                     Figure 7.5 – Épisodes anticipés et manqués par méthode sur le test.
+
+                                                                        Alertes à leur origine et épisodes observés sur le test
+                                             PRB UL observés       Épisode observé   Fausse alerte
+                                             Seuil radio           Alerte utile
+                              14000
+
+
+                              12000
+      PRB UL (unité source)
+
+
+
+
+                              10000
+
+
+                              8000
+
+
+                              6000
+
+
+                              4000
+
+
+                              2000
+
+
+                                                     975               1000             1025               1050            1075            1100                1125
+                                                                                                     Temps écoulé (s)
+
+
+      Figure 7.6 – Alignement temporel des préalertes et des épisodes de forte utilisation observés.
+
+la prévision sur la valeur observée au rang cible. La figure 7.8 distingue les 48 cibles hautes du
+test. Sur ces cibles, la MAE de XGBoost vaut 1 637,0 et le biais −1 406,6 en unité source. La
+figure 7.9 souligne la sous-estimation de certains pics, dont la cible 1122, observée à 14 015 pour
+une prévision de 8 109,7.
+
+                                  Tableau 7.5 – Régression sur le test et erreurs sur les cibles hautes, en unité source
+
+                                                      Méthode                         MAE            RMSE                R2       MAE des pics
+
+                                                      Persistance                    2 314,3         2 892,6            −0,261          3 174,3
+                                                      Moyenne mobile                 2 325,9         2 973,4            −0,332          2 931,9
+                                                      Tendance                       2 500,4         3 164,2            −0,509          3 186,9
+                                                      XGBoost                        1 019,7         1 536,8             0,644          1 637,0
+
+
+7.4                           Stabilité et portée
+   La prévalence positive passe de 46,4 % en validation à 59,3 % en test. Le tableau 7.6 et la
+figure 7.10 montrent les écarts. Les deux blocs proviennent de la même trace et les fenêtres des
+origines voisines se recouvrent. La figure 7.11 rapproche la qualité prédictive et l’erreur sur hauts
+
+Réseaux émergents sans fil                                                                            23                                                              2026–2027
+7 Résultats expérimentaux                                                                                                                                                                              AI-WiNet
+
+
+
+                                                                          Prévisions ponctuelles alignées sur l’instant cible t+5
+                                       Observé à t+5            XGBoost        Persistance          Seuil radio
+
+                            14000
+
+
+                            12000
+    PRB UL (unité source)
+
+
+
+
+                            10000
+
+
+                            8000
+
+
+                            6000
+
+
+                            4000
+
+
+                            2000
+
+
+                                           975                    1000                   1025                     1050                              1075                 1100               1125
+                                                                                                       Temps écoulé à l’instant cible (s)
+
+
+                                Figure 7.7 – Prévisions ponctuelles et observations alignées sur le cinquième relevé.
+
+
+
+                                                         Erreurs de prévision globales et pendant les hauts relevés
+
+
+                              Persistance
+
+
+
+
+        Moyenne mobile
+
+
+
+
+                                Tendance
+
+
+
+
+                                XGBoost
+                                                                                                                                                                                          MAE globale
+                                                                                                                                                                                          MAE lors des pics
+
+                                            0                       500                      1000                  1500                                 2000              2500                3000
+                                                                                                    Erreur absolue moyenne (unité source)
+
+                            Figure 7.8 – MAE globale et MAE pendant les hauts relevés par méthode de régression.
+
+
+
+                                                                   Analyse des résidus et des sous-estimations aux pics
+                             4000       Sous le seuil
+                                        Au seuil ou au-dessus
+                                                                                                                                         14000
+
+                             2000
+                                                                                                                                         12000
+    Résidu (unité source)
+
+
+
+
+                                                                                                                   PRB UL prévus à t+5
+
+
+
+
+                                                                                                                                         10000
+                                0
+
+
+                                                                                                                                         8000
+
+                            −2000
+                                                                                                                                         6000
+
+
+                            −4000                                                                                                        4000
+
+
+                                                                                                                                         2000
+                            −6000
+
+                                     975         1000     1025        1050      1075         1100      1125                                      2000      4000   6000     8000   10000     12000    14000
+                                                         Temps écoulé à la cible (s)                                                                              PRB UL observés à t+5
+
+                                      Figure 7.9 – Distribution des résidus et sous-estimation de pics sur le test.
+
+
+
+Réseaux émergents sans fil                                                                                        24                                                                                  2026–2027
+7 Résultats expérimentaux                                                                                                                                                                                             AI-WiNet
+
+
+relevés, deux dimensions importantes pour l’inspection. L’évaluation de ces performances hors
+du banc nécessite des traces indépendantes.
+
+                                         Tableau 7.6 – Indicateurs des modèles dominants entre validation et test
+
+                                          Indicateur                                                                                                             Validation                     Test
+
+                                          F1                                                                                                                            0,871                  0,857
+                                          Exactitude équilibrée                                                                                                         0,876                  0,841
+                                          Épisodes anticipés                                                                                                           17/17                  21/23
+                                          Faux positifs et incidents de fausse alerte                                                                                12 et 7                  7 et 5
+                                          MAE                                                                                                                           926,4                1 019,7
+                                          RMSE                                                                                                                        1 319,2                1 536,8
+                                          Biais pendant les pics                                                                                                   −1 325,7                 −1 406,6
+
+
+                                                                    Comparaison des modèles verrouillés entre validation et test
+                                              Classification                                               Épisodes                                                                     Régression · unité source
+      1,0                                                                       1,0                                                                                  1600
+                                                                                                                                                                               Validation
+                                                                                                                                                                               Test
+                                                                                                                                                                     1400
+      0,8                                                                       0,8
+                                                                                                                                                                     1200
+
+
+      0,6                                                                       0,6                                                                                  1000
+
+                                                                                                                                                                      800
+
+      0,4                                                                       0,4
+                                                                                                                                                                      600
+
+                                                                                                                                                                      400
+      0,2                                                                       0,2
+                                                                                                                                                                      200
+
+      0,0                                                                       0,0                                                                                     0
+                                    F1                         Exactitude                           Rappel des débuts                                                              MAE                         RMSE
+                                                               équilibrée
+
+
+               Figure 7.10 – Évolution des indicateurs mesurés sur la validation et le test chronologiques.
+
+
+                                                                Compromis d’alerte et dispersion des erreurs aux pics
+                                                                                          Tendance
+                          1,0                                                             XGBoost · 0,40                                                 10000
+                                                                                          XGBoost · 0,50
+                                                                                                            Erreur absolue sur les pics (unité source)
+
+
+
+
+                                                                                                                                                         8000
+                          0,8
+    Rappel événementiel
+
+
+
+
+                                                                                                                                                         6000
+                          0,6
+
+
+                                                                                                                                                         4000
+                          0,4
+
+
+                                                                                                                                                         2000
+                          0,2
+
+
+                                                                                                                                                            0
+                          0,0
+                                0         1          2          3           4         5   6          7                                                           Persistance                          XGBoost
+                                                     Fausses alertes par origine
+
+                                Figure 7.11 – Synthèse des résultats d’anticipation et des erreurs de prévision.
+
+
+
+
+Réseaux émergents sans fil                                                                                 25                                                                                                       2026–2027
+                                                                                              AI-WiNet
+
+
+
+
+8
+Intelligence artificielle explicable
+  Un même score peut résulter de profils de mesures différents. Les explications locales décom-
+posent la sortie en contributions de variables. Leur agrégation décrit la façon dont chacun des
+deux modèles exploite les observations du test.
+
+8.1    Valeurs de Shapley et convention TreeSHAP
+  La valeur de Shapley d’une variable j moyenne son apport marginal sur les coalitions de
+variables. Pour M = 23, avec vx (S) l’évaluation conditionnée à une coalition S, une écriture
+est [11, 9]
+                              X           |S|! (M − |S| − 1)!                      
+                ϕj (x) =                                       vx (S ∪ {j}) − vx (S) .   (8.1)
+                         S⊆{1,...,M }\{j}
+                                                  M!
+                                                                                             P
+TreeSHAP exploite la structure des arbres pour retrouver la sortie additive f (x) = ϕ0 + j ϕj (x).
+L’échelle est la marge en log-odds pour la classification, avec pt = σ(f (xt )), et l’unité source des
+PRB UL pour la régression. Les contributions natives XGBoost sont comparées à celles de SHAP
+0.54.1 sur 289 origines de test [12]. Le tableau 8.1 indique l’erreur maximale de reconstitution de
+la prédiction.
+
+                  Tableau 8.1 – Contrôle de l’additivité des explications sur le test
+
+              Modèle           Origines    Écart max.         Échelle après reconstruction
+
+              Classification        123   1,65 × 10−7         Score après sigmoïde
+              Régression            166        0,005 12       Unité source
+
+
+8.2    Importance globale et contributions signées
+  L’importance globale d’une variable j vaut n−1 ni=1 |ϕj (xi )| sur la population étudiée. Le
+                                                          P
+
+débit UL actuel domine la classification (figure 8.1). L’écart-type des PRB UL sur 20 relevés
+domine la régression (figure 8.2). Les trois entrées communes aux dix premières sont le débit
+UL courant, la pente sur cinq relevés et la moyenne des PRB UL sur vingt relevés. La figure 8.3
+compare leurs rangs. La mesure absolue de l’importance se lit à l’intérieur de chaque modèle.
+  La figure 8.4 donne la dispersion des contributions signées. Pour le débit UL instantané, la
+contribution moyenne au classifieur est de −1,51 dans le quartile inférieur et de 0,92 dans le
+quartile supérieur. Pour le régresseur, l’écart-type UL sur 20 relevés contribue en moyenne de
+−1 435 et 863 dans les quartiles inférieur et supérieur respectifs. Ces associations dépendent du
+modèle et de la population, notamment des relations entre mesures voisines et caractéristiques
+dérivées.
+
+8.3    Cas locaux et lecture radio
+  Au rang 998, le débit UL actuel et la moyenne des PRB UL sur 10 relevés apportent respecti-
+vement 1,153 et 0,778 log-odds à une alerte correcte. Au rang 1081, le débit et la pente apportent
+des contributions négatives. La figure 8.5 met en regard ces décisions. Au rang 1006, les PRB UL
+retardés de 20 relevés et la moyenne sur 10 contribuent à une alerte dont la fenêtre se révèle
+
+
+Réseaux émergents sans fil                        26                                         2026–2027
+8 Intelligence artificielle explicable                                                                                     AI-WiNet
+
+
+
+
+                                          Classifieur · Importance globale des variables
+
+              Débit UL actuel
+
+
+          Pente PRB UL sur 5
+
+
+      Moyenne PRB UL sur 20
+
+
+            PRB UL retard 20
+
+
+     Écart-type PRB UL sur 20
+
+
+      Moyenne PRB UL sur 10
+
+
+      Moyenne débit DL sur 10
+
+
+              PRB UL actuels
+
+
+          Délai RLC DL actuel
+
+
+       Variation PRB UL sur 1                                                                                      Entraînement
+                                                                                                                   Test
+
+                                0,0                0,2                   0,4                     0,6               0,8
+                                                                     Moyenne de |SHAP| (logit)
+
+                    Figure 8.1 – Importance globale TreeSHAP du classifieur, en log-odds.
+
+
+
+
+                                          Régresseur · Importance globale des variables
+
+        Écart-type PRB UL sur 20
+
+
+             Pente PRB UL sur 5
+
+
+       Moyenne volume DL sur 10
+
+
+                  Débit UL actuel
+
+
+                 PRB UL actuels
+
+
+     Médiane délai RLC DL sur 10
+
+
+         Moyenne PRB UL sur 20
+
+
+         Moyenne PRB DL sur 10
+
+
+                PRB UL retard 20
+
+
+         Maximum PRB UL sur 10                                                                                     Entraînement
+                                                                                                                   Test
+
+                                      0      100         200      300          400       500           600   700         800
+                                                               Moyenne de |SHAP| (unité source PRB UL)
+
+        Figure 8.2 – Importance globale TreeSHAP du régresseur, en unité source des PRB UL.
+
+
+
+
+Réseaux émergents sans fil                                          27                                                    2026–2027
+8 Intelligence artificielle explicable                                                                                                                                                                                        AI-WiNet
+
+
+                                              Rangs d’importance sur le test pour les deux objectifs
+                                                                                                                                                   22,5
+                                            Débit UL actuel                          1                                  4
+
+                                     Pente PRB UL sur 5                              2                                  2                          20,0
+
+
+                               Moyenne PRB UL sur 20                                 3                                  7                          17,5
+
+
+
+
+                                                                                                                                                          Rang parmi 23 variables
+                                        PRB UL retard 20                             4                                  9                          15,0
+
+                              Écart-type PRB UL sur 20                               5                                  1
+               variable
+
+
+
+
+                                                                                                                                                   12,5
+
+                               Moyenne PRB UL sur 10                                 6                                  13
+                                                                                                                                                   10,0
+                               Moyenne débit DL sur 10                               7                                  14
+                                                                                                                                                   7,5
+                            Moyenne volume DL sur 10                                14                                  3
+                                                                                                                                                   5,0
+                                            PRB UL actuels                           8                                  5
+
+                          Médiane délai RLC DL sur 10                               15                                  6                          2,5
+
+
+                                                                               Classification                     Régression
+
+
+                 Figure 8.3 – Rangs d’importance des variables des deux modèles sur le test.
+
+                                                           Distribution signée des contributions du classifieur
+                                                               Entraînement                                             Test
+
+
+                          Débit UL actuel
+                                                                                                                                                                            0,9
+
+
+                Pente PRB UL sur 5
+
+
+
+
+                                                                                                                                                                                    Rang relatif de la valeur dans le bloc
+            Moyenne PRB UL sur 20
+
+
+
+                     PRB UL retard 20
+
+                                                                                                                                                                            0,5
+
+           Écart-type PRB UL sur 20
+
+
+
+            Moyenne PRB UL sur 10
+
+
+
+            Moyenne débit DL sur 10
+
+
+                                                                                                                                                                            0,1
+                          PRB UL actuels
+
+
+                                                 −2           −1           0               1         −2          −1            0               1
+                                                      Contribution au score brut (logit)                  Contribution au score brut (logit)
+
+
+                 Figure 8.4 – Dispersion des contributions signées du classifieur par variable.
+
+négative, avec des apports de 1,146 et 0,721 log-odds. La figure 8.6 rapproche ce cas d’autres
+erreurs, dont l’anticipation manquée.
+   Pour la régression au rang 1117, la prévision de 8 109,7 sous-estime la cible de 14 015, alors
+que l’écart-type UL récent apporte environ 822,0 unités à la sortie. La figure 8.7 compare les
+situations de faible erreur et de pic sous-estimé. Les contributions aident à orienter une inspection
+des entrées utilisées. L’identification d’une cause physique exigerait des mesures complémentaires
+et une variation contrôlée des conditions radio.
+
+
+
+
+Réseaux émergents sans fil                                                                      28                                                                                                                           2026–2027
+8 Intelligence artificielle explicable                                                                                                                                                                            AI-WiNet
+
+
+                                          Décisions correctes · contributions qui augmentent ou réduisent le score
+                                                                  VP · rang 998                                                                             VN · rang 1081
+                                                         Score 0,989 · base -0,12 → 4,54                                                           Score 0,013 · base -0,12 → -4,36
+
+
+                   Débit UL actuel                                                                                 Débit UL actuel
+
+
+           Moyenne PRB UL sur 10                                                                               Pente PRB UL sur 5
+
+
+          Écart-type PRB UL sur 20                                                                               PRB UL retard 20
+
+
+                 PRB UL retard 20                                                                                  PRB UL actuels
+
+
+           Moyenne PRB UL sur 20                                                                        Maximum PRB UL sur 10
+
+
+                  Autres variables                                                                                Autres variables
+
+
+                                           −1,5          −1,0      −0,5       0,0         0,5    1,0                                     −1,5      −1,0         −0,5             0,0          0,5          1,0
+                                                                Contribution (logit)                                                                        Contribution (logit)
+
+
+                      Figure 8.5 – Contributions locales aux décisions correctement classées.
+                                                                   Erreurs par origine et cas événementiels contrastés
+                                                                   FP · rang 1006                                                                         FN · rang 975
+                                                           Score 0,963 · base -0,12 → 3,25                                                       Score 0,113 · base -0,12 → -2,06
+
+
+                      PRB UL retard 20                                                                  Écart-type PRB UL sur 20
+
+
+               Moyenne PRB UL sur 10                                                                    Moyenne PRB UL sur 20
+
+
+                        Débit UL actuel                                                                       Pente PRB UL sur 5
+
+
+              Écart-type PRB UL sur 20                                                                             Débit UL actuel
+
+
+                   Pente PRB UL sur 5                                                                   Moyenne PRB UL sur 10
+
+
+                       Autres variables                                                                           Autres variables
+
+
+                                                            Avance maximale · rang 1022                                                            Épisode manqué · rang 1075
+                                                           Score 0,820 · base -0,12 → 1,52                                                       Score 0,371 · base -0,12 → -0,53
+
+
+               Moyenne PRB UL sur 20                                                                    Moyenne PRB UL sur 20
+
+
+                        Débit UL actuel                                                                 Écart-type PRB UL sur 20
+
+
+               Moyenne débit DL sur 10                                                                             Débit UL actuel
+
+
+                   Pente PRB UL sur 5                                                                         Pente PRB UL sur 5
+
+
+               Moyenne PRB UL sur 10                                                                        Variation PRB UL sur 1
+
+
+                       Autres variables                                                                           Autres variables
+
+
+                                                  −1,5      −1,0       −0,5      0,0       0,5   1,0                                     −1,5     −1,0       −0,5          0,0          0,5         1,0
+                                                                   Contribution (logit)                                                                  Contribution (logit)
+
+
+             Figure 8.6 – Explications de fausses alertes, d’omissions et de cas événementiels.
+                                                          Prévisions précises et fortes sous-estimations lors des pics
+                                                            Estimation proche 1 · rang 988                                                             Estimation proche 2 · rang 1029
+                                                             Prévu 6667 · observé 6666                                                                   Prévu 8751 · observé 8758
+
+
+               Écart-type PRB UL sur 20                                                                     Moyenne volume DL sur 10
+
+
+                    Pente PRB UL sur 5                                                                  Médiane délai RLC DL sur 10
+
+
+                        PRB UL actuels                                                                            Pente PRB UL sur 5
+
+
+           Médiane délai RLC DL sur 10                                                                       Écart-type PRB UL sur 20
+
+
+               Maximum PRB UL sur 10                                                                          Moyenne PRB UL sur 20
+
+
+                        Autres variables                                                                              Autres variables
+
+
+                                                             Pic sous-estimé 1 · rang 1117                                                              Pic sous-estimé 2 · rang 1098
+                                                             Prévu 8110 · observé 14015                                                                 Prévu 7401 · observé 12796
+
+
+               Écart-type PRB UL sur 20                                                                      Écart-type PRB UL sur 20
+
+
+             Moyenne volume DL sur 10                                                                       Moyenne volume DL sur 10
+
+
+           Médiane délai RLC DL sur 10                                                                  Médiane délai RLC DL sur 10
+
+
+                    Pente PRB UL sur 5                                                                            Pente PRB UL sur 5
+
+
+                        Débit UL actuel                                                                                Débit UL actuel
+
+
+                        Autres variables                                                                              Autres variables
+
+
+                                          −750      −500        −250      0       250      500   750                                 −750       −500     −250          0          250         500         750
+                                                         Contribution (unité source PRB UL)                                                      Contribution (unité source PRB UL)
+
+
+    Figure 8.7 – Contributions signées des prévisions proches de leur cible et des pics sous-estimés.
+
+
+Réseaux émergents sans fil                                                                             29                                                                                                        2026–2027
+                                                                                                                               AI-WiNet
+
+
+
+
+9
+Moteur d’aide à la décision
+   Le moteur applique une politique explicite à l’observation et aux deux sorties prédictives. La
+politique AI-WiNet-1.0 et ses seuils sont enregistrés dans models/decision_policy.json. La
+figure 9.1 relie la validation des entrées, les modèles, les explications et le journal.
+                                               Architecture du moteur AI-WiNet
+
+
+
+
+                Historique KPM               Validation et              XGBoost verrouillés                  Politique
+                   21 relevés            23 variables causales             et TreeSHAP                 et recommandations
+
+
+
+
+                                        Résultats rétrospectifs                                        Journal et incidents
+                                                                       Canal d’évaluation séparé
+                                        après observation à t+5                                          opérationnels
+
+
+
+
+       Figure 9.1 – Architecture du moteur d’aide à la décision et journalisation de ses sorties.
+
+
+
+9.1    Priorités et recommandations
+   Le tableau 9.1 donne l’ordre des contrôles. Le moteur valide le préfixe temporel, la cadence,
+l’UE, les variables et les sorties requises. Lorsque ut ≥ τ , le classifieur est hors de sa population
+d’inférence et la prévision de régression reste disponible si ses entrées sont valides. Lorsque ut < τ ,
+le score permet de distinguer alerte et vigilance. La figure 9.2 présente la priorité des états.
+
+                        Tableau 9.1 – Politique de décision et inspection principale
+
+État                             Condition, par priorité                                    Recommandation principale
+
+Indisponible                     Entrées ou sorties requises                                Vérifier la collecte et les modèles
+                                 invalides
+Forte utilisation                ut ≥ 8 005                                                 Examiner les ressources
+                                                                                            effectivement disponibles
+Alerte préventive                ut < 8 005 et pt ≥ 0,40                                    Inspecter les ressources radio UL
+Vigilance                        Score sous le seuil et ẑt ≥ 8 005                         Renforcer temporairement la
+                                                                                            surveillance
+Surveillance normale             Cas valide restant                                         Maintenir la surveillance
+                                                                                            habituelle
+
+  Les recommandations nomment une piste d’inspection associée à l’état. Selon les contributions
+disponibles, le moteur peut ajouter une proposition liée à une variable et au sens de sa contribution.
+Une recommandation décrit un contrôle possible des ressources, du trafic ou des KPI de QoS.
+Une action réseau dépendrait d’un opérateur, des autorisations et des conditions de service.
+
+
+Réseaux émergents sans fil                                        30                                                          2026–2027
+9 Moteur d’aide à la décision                                                                                                                                                                                                                                                     AI-WiNet
+
+
+                                                                                                         Ordre de priorité des états opérationnels
+
+                                                                                                                                                           Non
+                                                                         Données et inférences requises valides ?                                                                                                      Indisponible
+
+
+                                                                                                       Oui
+
+
+                                                                                                                                                           Oui
+                                                                                       PRB UL observés ≥ 8 005 ?                                                                                               Forte utilisation observée
+
+
+                                                                                                       Non
+
+
+                                                                                                                                                           Oui
+                                                                                   Score de classification ≥ 0,40 ?                                                                                                  Alerte préventive
+
+
+                                                                                                       Non
+
+
+                                                                                                                                                           Oui
+                                                                                 Prévision ponctuelle à t+5 ≥ 8 005 ?                                                                                                   Vigilance
+
+
+                                                                                                       Non
+
+
+
+                                                                                         Surveillance normale
+
+
+
+
+           Figure 9.2 – Ordre d’application des règles et traitement de l’état indisponible.
+
+9.2    Incidents et évaluation rétrospective
+   Un incident opérationnel regroupe les alertes préventives à des rangs bruts consécutifs. Le
+moteur notifie à l’ouverture. Le journal distingue le dernier rang d’alerte du rang déclenchant la
+clôture lors d’un changement d’état ou d’un saut. Les incidents de fausse alerte sont calculés à
+partir des faux positifs contigus après observation des cibles.
+   La chronologie de la figure 9.3 couvre les 171 décisions des rangs 967–1137. Les cinq dernières
+prévisions ont une cible hors trace. L’évaluation rétrospective attend la fenêtre complète. La
+figure 9.4 détaille les états et le nombre de notifications à l’ouverture des incidents.
+                                                                                             États et prévisions disponibles à chaque origine du rejeu
+                                                                     PRB UL actuels             Prévision à t+5 affichée à son origine        Seuil relatif
+                                                     14000
+
+                                                     12000
+                             PRB UL (unité source)
+
+
+
+
+                                                     10000
+
+                                                      8000
+
+                                                      6000
+
+                                                      4000
+
+                                                      2000
+
+                           Indisponible
+                                                                                                                                                                                                                                            Première alerte de chaque incident
+
+
+              Forte utilisation observée
+
+
+                      Alerte préventive
+
+
+                                  Vigilance
+
+
+                  Surveillance normale
+                                                                                 975                  1000                        1025                        1050                                            1075                  1100            1125
+                                                                                                                                                   Rang temporel brut
+
+
+
+       Figure 9.3 – Chronologie causale des observations, prévisions et états pendant le replay.
+
+
+                                                                                                 Répartition des décisions et des incidents du rejeu
+                                                                                                                                                                                                              30
+                            Surveillance normale                                                                                                 55                                                                          26
+                                                                                                                                                                           Nombre d’incidents opérationnels
+
+
+
+
+                                                                                                                                                                                                              25
+
+                                                             Vigilance       1
+                                                                                                                                                                                                              20
+
+
+                                                     Alerte préventive                                                                                               67                                       15
+
+
+                        Forte utilisation observée                                                                                       48                                                                   10
+
+
+                                                                                                                                                                                                              5
+                                                         Indisponible    0
+                                                                                                                                                                                                                                                0
+                                                                                                                                                                                                              0
+                                                                         0              10       20            30            40          50           60              70                                                    Clos            Ouverts
+                                                                                                      Nombre de décisions individuelles
+
+
+
+             Figure 9.4 – Répartition des états et des notifications sur le bloc du replay.
+
+
+
+
+Réseaux émergents sans fil                                                                                                                    31                                                                                                                                 2026–2027
+                                                                                            AI-WiNet
+
+
+
+
+10
+Conception et réalisation de la plateforme
+AI-WiNet
+10.1    Objectifs et principes de conception
+  La plateforme rend visibles trois étapes d’une supervision prédictive. L’utilisateur examine les
+mesures historiques, observe une décision issue du moteur et revient aux résultats d’évaluation
+pour apprécier sa portée. Au cours du rejeu, le rang courant définit la frontière entre l’information
+disponible et les observations futures. Cette contrainte guide la composition des graphiques, les
+explications et le journal.
+
+10.2    Architecture logicielle de la plateforme
+   Le tableau 10.1 identifie les composants du point d’entrée courant. Le service de données lit les
+observations KPM et les exports de phases 04 et 05. Le service de modèles contrôle la disponibilité
+et les empreintes du manifeste. Le moteur charge les deux modèles verrouillés et la politique. Une
+session de replay compose l’historique et avance le curseur. Le frontend affiche l’état sérialisé de
+cette session. Les vues de synthèse lisent directement les statistiques expérimentales enregistrées.
+
+               Tableau 10.1 – Responsabilités des composants de l’application actuelle
+
+Composant                                     Responsabilité
+
+app/ai_winet.py                               Configuration, navigation, logo, état des modèles et
+                                              pause sur changement de vue
+app/redesign/pages.py                         Accueil, exploration KPM et résultats
+                                              expérimentaux archivés
+app/redesign/live.py                          Contrôles, graphique, recommandations, journal et
+                                              explication locale
+app/redesign/assets/live.js                   Préparation du graphique et publication groupée de
+                                              l’instantané
+app/services/data_loader.py                   Lecture, typage et mise en cache des artefacts
+app/services/model_service.py                 Disponibilité des modèles et vérification des
+                                              empreintes
+app/services/replay_service.py                Curseur, cadence, accélération et état propre à une
+                                              session
+models/decision_engine.py                     Priorités, recommandations, journal et incidents
+models/explainability.py                      Inférence verrouillée et contributions TreeSHAP
+
+
+10.3    Technologies et environnement
+  Python fournit les services de données, de prédiction et de décision. Pandas lit les exports
+et construit les sélections temporelles. XGBoost exécute les deux modèles sauvegardés avec
+Joblib. Streamlit organise les pages et leur état de session. Plotly donne accès aux courbes,
+aux informations au survol et au zoom. Le composant de rejeu charge la bibliothèque Plotly
+
+
+Réseaux émergents sans fil                       32                                        2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                            AI-WiNet
+
+
+servie localement. Les versions d’exécution figurent dans requirements.txt. Le serveur de
+démonstration se lance sur la boucle locale et les contrôles Chrome ont été réalisés avec l’accès
+réseau externe bloqué.
+
+10.4     Conception de l’interface utilisateur
+  La navigation latérale présente quatre destinations, Overview, Network Analytics, Live Intelli-
+gence et Results. Le logo AI-WiNet et l’état des deux modèles apparaissent dans la barre latérale.
+Un thème clair applique l’indigo aux actions et aux données principales. Les états opérationnels
+associent couleur et libellé. La courbe des observations et le losange bleu de la prévision sont
+distincts. Les recommandations et les détails sont accessibles dans la vue de décision elle-même.
+L’ancienne interface à six pages reste disponible via le point d’entrée historique décrit en annexe.
+
+10.5     Accueil, exploration et résultats expérimentaux
+10.5.1    Overview
+   L’accueil rapproche la courbe des PRB UL du bloc réservé et quatre agrégats calculés sur les
+exports finaux de la phase 04. Le F1 décrit les décisions par origine, les épisodes anticipés et
+l’avance médiane décrivent les débuts de forte utilisation, et le gain de MAE évalue la prévision
+ponctuelle. Cette synthèse porte sur le test déjà évalué. Pendant le replay, les seules informations
+contemporaines sont celles que le moteur a reçues jusqu’au rang courant.
+
+
+
+
+           Figure 10.1 – Accueil AI-WiNet, indicateurs du test réservé et activité PRB UL.
+  Le seuil ocre situe les utilisations élevées. Un ingénieur peut d’abord apprécier les ordres de grandeur
+  des gains, puis ouvrir la supervision et examiner une décision précise.
+
+
+10.5.2    Network Analytics
+  Network Analytics poursuit un objectif de diagnostic descriptif. La période sélectionnée délimite
+deux rangs inclus dans les relevés nettoyés. La série temporelle suit le KPI choisi, par exemple les
+ressources, le débit ou le délai RLC DL. Le mode Relation PRB–débit représente les paires UL
+et recalcule Pearson sur la sélection. Ce coefficient vaut 0,976 sur la trace entière. L’ingénieur
+peut examiner si une période de forte utilisation s’accompagne d’une hausse du débit, avant
+d’examiner la capacité ou les files dans d’autres sources.
+
+
+
+
+Réseaux émergents sans fil                          33                                           2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                     AI-WiNet
+
+
+
+
+    Figure 10.2 – Network Analytics. Sélection temporelle et statistique descriptive des PRB UL.
+      La médiane de 6 167,5 et le maximum de 15 995 situent le niveau courant et l’amplitude
+      des pointes. Chaque changement de période modifie la population explorée.
+
+10.5.3   Results
+   Results lit les exports de test des phases 04 et 05. L’onglet de classification compare le modèle
+à la tendance récente sur la même population. Le F1 évalue les prédictions par origine. Le rappel
+événementiel regroupe les alertes portant sur un même épisode. L’avance médiane concerne les
+débuts détectés, tandis que les faux positifs quantifient les alertes dont la fenêtre ne contient
+aucun franchissement.
+   L’onglet de régression compare la MAE à la persistance, qui prolonge la dernière valeur
+connue. Le graphique aligne prévisions et observations au rang cible. TreeSHAP global classe
+cinq variables selon l’importance absolue moyenne pour le modèle choisi. Ces résultats décrivent
+le comportement sur le test. Leur portée dépend de la trace mono-UE, de la durée d’observation
+et des conditions du banc.
+
+
+
+
+Réseaux émergents sans fil                         34                                     2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                            AI-WiNet
+
+
+
+
+          Figure 10.3 – Classification. Comparaison à la tendance récente sur le test réservé.
+       XGBoost anticipe 21 épisodes contre 8 pour la tendance, avec sept faux positifs sur ce test.
+       Un ingénieur peut ainsi apprécier le gain en couverture et le travail d’inspection associé.
+       L’interface arrondit l’avance médiane de la tendance, environ 1,5 s, à 2 s.
+
+
+
+
+        Figure 10.4 – Régression. Prévisions alignées sur la cible et comparaison de la MAE.
+       Le gain moyen coexiste avec des pics sous-estimés. L’ingénieur peut ainsi repérer les régimes
+       où le niveau prévu demande davantage de prudence.
+
+
+
+Réseaux émergents sans fil                          35                                          2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                           AI-WiNet
+
+
+10.6    Supervision prédictive et mécanisme de replay
+   Live Intelligence parcourt 171 observations du test. Les contrôles Lecture/Pause, Un relevé,
+Réinitialiser et les vitesses 1×, 2×, 5× et 10× agissent sur le curseur. Quatre repères conduisent
+aux scénarios 967, 973, 974 et 1083. Pour atteindre un autre rang, l’utilisateur avance relevé par
+relevé ou utilise la lecture. Un changement de page met en pause le replay et permet de revenir
+au contexte de la session.
+   À chaque avancée, le moteur reçoit les 21 relevés connus jusqu’à l’origine incluse. Il construit
+les 23 variables des modèles verrouillés à partir des valeurs courantes et de transformations
+rétrospectives, notamment retards, moyennes, dispersion et variations (chapitre 5). Le seuil radio
+de 8 005 sert à qualifier la forte utilisation. Pour une origine sous ce seuil, le classifieur signale un
+risque de franchissement dans la fenêtre quand le score atteint 0,40. Le régresseur fournit un
+niveau en unité source au rang t + 5.
+   Un instantané rassemble le rang, les mesures, l’historique, les prévisions et la décision. Le
+composant prépare le graphique avant de remplacer la vue complète. Le trait des observations
+s’arrête à l’origine et le losange figure la prévision à t + 5. La politique donne la priorité à la
+forte utilisation déjà observée. Elle distingue ensuite l’alerte événementielle, la vigilance liée à la
+régression et la surveillance normale. Les recommandations donnent des pistes d’inspection à
+partir des mesures et de l’état. Le journal regroupe les alertes adjacentes en incidents et émet
+une notification à leur ouverture. Les cibles et erreurs rétrospectives apparaissent seulement à
+l’issue de la fenêtre.
+  La figure 10.5 montre un instantané d’alerte alors que l’excursion future est encore inconnue
+de l’interface.
+
+
+
+
+         Figure 10.5 – Live Intelligence au rang 969. Sorties et recommandation à l’origine.
+       Le score dépasse le seuil de décision et le losange de la prévision ponctuelle reste sous le
+       seuil radio. L’inspection proposée porte sur les ressources UL.
+
+
+
+10.7    Explicabilité et aide à la décision
+  Le bouton Pourquoi cette prédiction ? suspend la lecture et ouvre les cinq contributions
+principales, leur signe et leur échelle. Une alerte ouvre l’explication du classifieur (figure 10.6).
+Lorsque le panneau explique la régression, ses contributions sont en unité source.
+
+
+Réseaux émergents sans fil                         36                                          2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                      AI-WiNet
+
+
+
+
+   Figure 10.6 – Panneau TreeSHAP du rang 969. Contributions signées au score de classification.
+         Les cinq contributions sont commentées dans l’étude de cas (section 10.8.1).
+
+   La figure 10.7 suit le passage de la mesure à la recommandation. L’opérateur peut comparer
+l’allocation UL au trafic observé, contrôler la capacité et examiner les KPI de QoS pertinents.
+Les débits et le délai RLC DL sont disponibles dans la trace. Une inspection de la gigue, des
+pertes, des files ou du délai bout en bout dépend de mesures supplémentaires. Toute décision de
+modifier l’allocation suppose aussi un contexte multi-UE et un mécanisme d’action autorisé.
+
+                 Mesures KPM                    Prévisions                      État
+                 et historique                  XGBoost                     opérationnel
+
+
+                Décision humaine               Contributions              Recommandation
+                   potentielle                  TreeSHAP                    d’inspection
+
+
+Figure 10.7 – Chaîne fonctionnelle de la mesure KPM à l’inspection. La décision humaine est une étape
+possible en aval du prototype.
+
+
+
+10.8      Scénarios expérimentaux et études de cas
+10.8.1     Étude de cas : anticipation d’un épisode de forte utilisation
+   Au rang 969, la charge observée vaut 7 290 et reste sous le seuil de 8 005. Le classifieur renvoie
+0,943, au-dessus du seuil de décision de 0,40. Le moteur émet une alerte préventive. Le régresseur
+prévoit 6 832,0 au rang 974. Le tableau 10.2 restitue les relevés connus ensuite lors du rejeu. La
+figure 10.8 distingue l’événement dans la fenêtre et le point prévu à sa borne finale.
+  Le franchissement au rang 973 rend la cible de classification positive. Le régresseur est évalué
+au rang 974, où la charge est retombée à 7 078.
+
+
+
+Réseaux émergents sans fil                          37                                     2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                                                                      AI-WiNet
+
+
+                                      Tableau 10.2 – Observations de l’origine 969 et de sa fenêtre rétrospective
+
+Rang                         Temps         PRB UL            Disponibilité et lecture
+
+           969                    t              7 290       Mesure contemporaine de la décision
+           970                   t+1             7 363       Observation rétrospective
+           971                   t+2             6 665       Observation rétrospective
+           972                   t+3             7 121       Observation rétrospective
+       973                       t+4            10 582       Franchissement observé a posteriori
+           974                   t+5             7 078       Valeur effectivement observée au rang cible
+
+
+                        11 000                                                                    10 582 · franchissement
+
+                        10 000
+PRB UL (unité source)
+
+
+
+
+                         9 000
+
+                         8 000
+                                                                                                                       7 078 observés
+                         7 000
+                                                                                                                            6 832 prévus
+                         6 000
+                                      969                   970               971                     972                    973             974
+                                  t · origine               t+1               t+2                     t+3                    t+4             t+5
+                                       Observations futures rétrospectives   PRB UL observés
+                                       Seuil radio · 8 005                   Prévision ponctuelle à t+5
+
+Figure 10.8 – Rang 969. Seuil radio, prévision ponctuelle et observations de la fenêtre révélées après la
+décision.
+
+  Son erreur signée, prévision moins observation, est d’environ −246,0 unités source. Une alerte
+valide peut ainsi accompagner une prévision ponctuelle sous le seuil. L’ingénieur dispose à la fois
+d’un motif d’inspection pendant la fenêtre et d’une estimation du niveau à sa borne finale.
+   Pour l’alerte, les cinq contributions affichées figurent dans le journal du rang 969. En unités de
+logit, le retard de vingt relevés contribue de +1,172, la moyenne UL sur dix relevés de +0,760, le
+débit UL courant de +0,603, le délai RLC DL courant de −0,600 et l’écart-type UL sur vingt
+relevés de +0,438. Avec les autres contributions et la base de −0,117, la sortie additive vaut 2,812
+avant transformation logistique. Ces attributions décrivent le calcul du modèle. Une inspection
+réseau reste nécessaire pour identifier l’origine d’une variation de charge.
+
+10.8.2                           Contrastes et limites du replay
+  Les six cas du tableau 10.3 proviennent du journal de phase 06 et des prédictions de test.
+Les images correspondent aux instants d’inférence. La dernière colonne indique des vérifications
+rétrospectives séparées des informations visibles dans les images.
+  Au rang 972, les deux sorties dépassent leurs seuils respectifs. Le franchissement observé au
+rang 973 change la priorité appliquée, comme le montre la figure 10.9. Au rang 974, le moteur
+revient à la surveillance normale avec le préfixe disponible. Le début du rang 977 fait partie des
+omissions rétrospectives.
+  Au rang 1083, la vigilance provient de la seule prévision ponctuelle. Au rang 1006, le score de
+0,963 déclenche une alerte, mais le maximum ultérieur de 7 980 reste à 25 unités du seuil radio.
+Le chapitre 11 examine les conséquences de ce faux positif.
+
+Réseaux émergents sans fil                                                          38                                                     2026–2027
+10 Conception et réalisation de la plateforme AI-WiNet                                           AI-WiNet
+
+
+               Tableau 10.3 – Six décisions du replay et éléments d’interprétation vérifiés
+
+Rang     PRB UL      Score   Prévision   État                    Lecture
+
+ 969        7 290    0,943    6 832,0    Alerte préventive       Début observé à 973, quatre relevés
+                                                                 après.
+ 972        7 121    0,926    8 217,4    Alerte préventive       Début à 973 et cible observée à 977.
+ 973       10 582      —      3 748,5    Forte utilisation       Origine déjà au-dessus du seuil.
+ 974        7 078    0,363    3 785,7    Surveillance normale    Début suivant à 977 malgré les sorties
+                                                                 sous les seuils.
+1083        3 758    0,253    9 770,3    Vigilance               Cible haute observée au rang 1088.
+1006        6 400    0,963    7 621,1    Alerte préventive       Faux positif, maximum ultérieur de 7 980
+                                                                 sur cinq relevés.
+
+
+
+
+       Figure 10.9 – Détail du rang 973. Forte utilisation observée et classification hors périmètre.
+        Les PRB observés atteignent 10 582. Le classifieur sort de sa population d’inférence et la
+        régression affiche encore sa prévision.
+
+10.9      Validation fonctionnelle et tests
+   La phase 08 établissait historiquement 26 tests et 24 empreintes concordantes sur l’interface de
+cette phase. Le contrôle effectué pour la V4 a réexécuté 29 tests existants. Les tests d’intégration
+de l’ancien point d’entrée vérifient le mode historique à six pages. Les tests du moteur et de
+session vérifient entre autres le comptage, la causalité et l’isolation. Les contrôles propres à la
+refonte vérifient la composition d’un instantané, les résultats indisponibles et la visibilité des
+cibles. La navigation actuelle et les six situations ont été vérifiées dans Chrome à 1920 × 1080 et
+1366 × 768 avec contrôle conjoint du rang, de la courbe, des sorties et de la recommandation. Les
+résultats des tests et des captures sont distingués dans le compte rendu V4.
+   Les 171 décisions se répartissent en 55 surveillances normales, 1 vigilance, 67 alertes préventives
+et 48 fortes utilisations. Vingt-six notifications ouvrent des incidents opérationnels. La figure 9.4
+du chapitre 9 donne le bilan de ces états.
+
+10.10      Limites et perspectives d’intégration
+  Le passage d’une trace archivée à une collecte continue demanderait de valider les unités, les
+délais, les mesures manquantes et la persistance des incidents. L’évaluation d’une action sur le
+réseau nécessite des conditions comparables et une intervention traçable. Le chapitre 11 précise
+ce protocole.
+
+
+
+Réseaux émergents sans fil                          39                                         2026–2027
+                                                                                            AI-WiNet
+
+
+
+
+11
+Discussion et perspectives
+   La comparaison chronologique montre un gain de prédiction sur la fin de la trace. Sa durée,
+l’unicité de l’UE et la dépendance temporelle restreignent la diversité des situations évaluées.
+Pour exploiter l’avance médiane de trois secondes, il faudrait mesurer le délai complet de la
+collecte des KPM à la décision.
+
+11.1    Erreurs et conséquences opérationnelles
+  Au rang 1006, le score 0,963 déclenche une alerte au seuil de 0,40. Le maximum futur de 7 980
+reste sous le seuil radio de 8 005. Les configurations apprises peuvent donner un score élevé à une
+trajectoire proche du seuil. TreeSHAP explique le score, tandis que la classe réelle dépend des
+cinq observations ultérieures. Lire 0,963 comme une fréquence d’environ 96,3 % demanderait de
+vérifier la calibration sur des données indépendantes.
+   Une fausse alerte mobilise l’opérateur, tandis qu’une omission peut retarder l’inspection. Le
+biais de −1 406,6 sur les pics signale un risque de sous-estimation. L’opérateur peut confronter
+les prévisions aux files, à la capacité et au service observé. Une validation complémentaire
+comparerait le rappel à budget d’alertes fixé.
+
+11.2    Généralisation et intégration
+   Des sessions plus longues, d’abord multi-UE puis multi-cellules, permettraient d’isoler les
+effets de la concurrence et des interférences. Des tests sur sessions entières compléteraient les
+simulations avec ns-3 et le module NR 5G-LENA, qui permettent de faire varier la demande, la
+mobilité et la capacité [13].
+  Une intégration O-RAN commencerait par vérifier les KPM et les délais en observation
+parallèle. Une xApp dépendrait de la compatibilité avec le Near-RT RIC. Une intervention
+contrôlée demanderait une politique autorisée et un retour à un état sûr. Une comparaison à
+demande égale mesurerait alors l’effet sur la QoS [4, 10]. Le tableau 11.1 précise les validations à
+mener.
+                      Tableau 11.1 – Limites du prototype et validations futures
+
+Limite actuelle       Conséquence scientifique   Amélioration proposée      Validation future
+
+Trace courte, un UE   Faible diversité           Acquérir plusieurs         Test sur sessions et UE
+                      d’événements               sessions et UE             tenus à l’écart
+Banc unique           Transfert multi-cellules   Varier topologie, canaux   Simulation ns-3 et
+                      inconnu                    et demande                 comparaison sur banc
+                                                                            instrumenté
+Scores non calibrés   Risque associé au score    Comparer calibration et    Fiabilité et rappel à
+                      incertain                  seuils                     budget d’alertes fixé
+Pics sous-estimés     Ampleur des hauts          Examiner les queues de     Erreur et biais des pics
+                      niveaux mal évaluée        distribution               sur blocs indépendants
+Rejeu historique      Effet sur la QoS inconnu   Observation puis           Débit, délai et pertes
+                                                 intervention contrôlée     sous deux politiques
+
+
+
+
+Réseaux émergents sans fil                       40                                        2026–2027
+                                                                                          AI-WiNet
+
+
+
+
+12
+Conclusion générale
+  Ce travail répond à la question de savoir si les mesures KPM disponibles à un instant donné
+permettent d’anticiper une hausse de l’utilisation radio et d’en éclairer l’interprétation. Sur la
+trace OAI-KPM étudiée, les sorties XGBoost apportent une information prédictive supérieure
+aux références retenues. Elles fournissent un signal d’inspection dans le cadre d’une supervision
+humaine des ressources.
+   L’étude a associé deux objectifs complémentaires. Le premier est de détecter un franchissement
+de seuil dans la fenêtre des cinq prochains relevés. Le second est d’estimer la charge au dernier
+rang de cette fenêtre. Après l’exploration des mesures, nous avons construit les variables sur des
+historiques causaux, séparé chronologiquement l’entraînement, la validation et le test, puis purgé
+les origines dont la cible traverse une frontière. Les comparaisons portent ainsi sur des sorties
+que les modèles pouvaient produire à leur origine.
+  Le classifieur atteint un F1 de 0,857 et anticipe 21 des 23 épisodes éligibles, avec une avance
+médiane de trois secondes. Les sept faux positifs montrent le coût possible du signalement anticipé.
+En régression, la MAE passe de 2 314,3 avec la persistance à 1 019,7 avec XGBoost, soit une
+baisse de 55,9 %. Les pics restent sous-estimés en moyenne. Le cas du rang 969 illustre l’intérêt
+de conserver les deux sorties. Un pic peut survenir dans la fenêtre, puis se résorber avant la cible
+ponctuelle.
+   La plateforme Streamlit met ces résultats en relation avec les observations. Le rejeu expose la
+décision et sa recommandation à chaque rang, puis rend les résultats rétrospectifs disponibles à
+maturité. TreeSHAP indique quelles entrées ont contribué à la sortie et dans quel sens. Cette
+lecture peut aider à examiner la demande radio et les indicateurs de service, tout en laissant à
+l’ingénieur le soin de vérifier le contexte et les limites de la mesure.
+  La portée de ce résultat tient à une trace d’environ dix-neuf minutes et à un seul terminal. Les
+gains rapportés concernent la prédiction. Évaluer leur intérêt pour la QoS demanderait des traces
+indépendantes, des mesures de capacité et de service, ainsi que des interventions comparables.
+Une telle évaluation permettrait de mesurer dans quelles conditions une décision mieux informée
+peut accompagner l’évolution vers des réseaux mobiles plus prédictifs et adaptatifs.
+
+
+
+
+Réseaux émergents sans fil                      41                                       2026–2027
+                                                                                               AI-WiNet
+
+
+
+
+Références
+ [1] 3GPP. NR ; Physical channels and modulation. TS 38.211 v16.7.0, Release 16, 2021. Version publiée
+     par l’ETSI.
+ [2] 3GPP. NR and NG-RAN Overall description. TS 38.300 v16.13.0, Release 16, 2023. Version publiée
+     par l’ETSI.
+ [3] 3GPP. System architecture for the 5G System. TS 23.501 v16.20.0, Release 16, 2024. Version publiée
+     par l’ETSI.
+ [4] ETSI. O-RAN Architecture Description. TS 103 982 V14.0.0, mars 2026. https://www.etsi.org/
+     deliver/etsi_ts/103900_103999/103982/14.00.00_60/ts_103982v140000p.pdf
+ [5] L. Bonati, M. Polese, S. D’Oro, S. Basagni et T. Melodia. OpenRAN Gym : An Open Toolbox
+     for Data Collection and Experimentation with AI in O-RAN. IEEE WCNC, 518–523, 2022. https:
+     //doi.org/10.1109/WCNC51071.2022.9771908
+ [6] CTTCADAPTRU. OAI-KPM-dataset. Dépôt public, licence CC0 1.0 Universal. https://github.com/
+     CTTCADAPTRU/OAI-KPM-dataset
+ [7] L. Breiman. Random Forests. Machine Learning, 45, 5–32, 2001. https://doi.org/10.1023/A:
+     1010933404324
+ [8] T. Chen et C. Guestrin. XGBoost : A Scalable Tree Boosting System. ACM SIGKDD, 785–794, 2016.
+     DOI 10.1145/2939672.2939785.
+ [9] S. M. Lundberg et al. From local explanations to global understanding with explainable AI for trees.
+     Nature Machine Intelligence, 2, 56–67, 2020. https://doi.org/10.1038/s42256-019-0138-9
+[10] O-RAN Software Community. O-RAN Architecture Overview. https://docs.o-ran-sc.org/en/n-release/
+     architecture/architecture.html
+[11] S. M. Lundberg et S.-I. Lee. A Unified Approach to Interpreting Model Predictions. Advances in
+     Neural Information Processing Systems, 30, 2017. Actes de la conférence.
+[12] XGBoost. Python API Reference, documentation des contributions natives. https://xgboost.
+     readthedocs.io/en/stable/python/python_api.html
+[13] ns-3. 5G-LENA, module NR du simulateur ns-3 et documentation. https://apps.nsnam.org/app/nr/
+
+
+
+
+Réseaux émergents sans fil                         42                                         2026–2027
+                                                                                               AI-WiNet
+
+
+
+
+A
+Reproductibilité et ressources
+  Les artefacts du projet retracent le passage du classeur à l’évaluation finale. Le tableau A.1
+précise la preuve de chaque phase. Les références expérimentales du rapport proviennent de ces
+artefacts, avec la phase 04 pour les métriques définitives et la phase 06 pour les états opérationnels.
+
+                        Tableau A.1 – Traçabilité des résultats et vérifications
+
+Phase    Artefact principal                              Usage
+
+01       data_quality_report.json et                     Provenance et qualité des KPM
+         statistiques
+02       feature_dictionary.csv et                       Entrées, blocs et contrôle temporel
+         temporal_split.json
+03       Exports de validation et schémas de             Sélection des configurations
+         variables
+04       final_metrics.json, manifeste et                Résultats du test et empreintes des
+         prédictions                                     modèles
+05       explainability_checks.json et                   Additivité et interprétation locale
+         contributions
+06       decision_log.csv et                             États, recommandations et notifications
+         decision_summary.json
+07–08    Comptes rendus et contrôles historiques         Intégration, rejeu et audit de l’interface
+                                                         historique
+V4       Captures et exécution des tests existants       Contrôle de l’interface actuelle et du
+                                                         document
+
+
+A.1     Lancement et tests
+   Depuis la racine du dépôt, les commandes suivantes exécutent la suite existante et lancent
+l’application actuelle.
+
+python -B -m unittest discover -s tests -v
+python -m streamlit run app/ai_winet.py
+
+Le lanceur PowerShell launch_ai_winet.ps1 sélectionne la même entrée. Son option -Legacy
+ouvre l’interface historique à six vues via app/streamlit_app.py. Le chargement des modèles
+verrouillés utilise les fichiers présents dans models/. L’application de démonstration fonctionne à
+partir des artefacts locaux.
+
+A.2     Compilation du rapport
+  Le projet LaTeX s’ouvre sur main.tex. La compilation utilise pdfLaTeX, avec les fichiers de
+chapitres, les figures et la bibliographie référencés par chemins relatifs. Les graphiques scientifiques
+sont intégrés comme PDF vectoriels et les captures comme PNG. Les index et références croisées
+sont actualisés lors des passes successives.
+
+Réseaux émergents sans fil                        43                                         2026–2027
+

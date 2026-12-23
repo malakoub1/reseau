@@ -1,0 +1,120 @@
+{
+  "empreintes_concordantes": 470,
+  "origines": {
+    "trace": 1138,
+    "classification": 123,
+    "regression": 166,
+    "rejeu": 171
+  },
+  "classification": {
+    "modele": "XGBoost · 0,40",
+    "seuil_decision": 0.4,
+    "n": 123,
+    "n_positifs": 73,
+    "accuracy": 0.83739837398374,
+    "balanced_accuracy": 0.840958904109589,
+    "precision": 0.895522388059702,
+    "recall": 0.821917808219178,
+    "specificity": 0.86,
+    "f1": 0.857142857142857,
+    "tn": 43,
+    "fp": 7,
+    "fn": 13,
+    "tp": 60,
+    "temps_inference_ms_par_origine": 0.012760975765352,
+    "roc_auc": 0.937260273972603,
+    "average_precision": 0.935818294429278,
+    "brier_score": 0.113368451595306
+  },
+  "evenements": {
+    "modele": "XGBoost · 0,40",
+    "episodes_eligibles": 23,
+    "episodes_anticipes": 21,
+    "episodes_manques": 2,
+    "rappel_episode": 0.91304347826087,
+    "delai_median_s": 3.000029999999924,
+    "delai_min_s": 1.999839999999949,
+    "delai_max_s": 4.999970000000076,
+    "fausses_alertes": 7,
+    "incidents_fausse_alerte": 5,
+    "delai_moyen_s": 2.952430476190487
+  },
+  "regression": {
+    "modele": "XGBoost",
+    "n": 166,
+    "n_pics": 48,
+    "mae": 1019.715087890625,
+    "rmse": 1536.829833984375,
+    "r2": 0.644089698791504,
+    "erreur_absolue_mediane": 584.998046875,
+    "biais": -216.4335260965738,
+    "mae_pics": 1636.96240234375,
+    "biais_pics": -1406.6298522949219,
+    "gain_mae_vs_persistance_pct": 55.939220003684795,
+    "temps_inference_ms_par_origine": 0.009199397509401
+  },
+  "mae_persistance": 2314.3373493975905,
+  "etats": {
+    "SURVEILLANCE NORMALE": 55,
+    "VIGILANCE": 1,
+    "ALERTE PRÉVENTIVE": 67,
+    "FORTE UTILISATION OBSERVÉE": 48,
+    "INDISPONIBLE": 0
+  },
+  "notifications": 26,
+  "cas_969": {
+    "observations": [
+      7290,
+      7363,
+      6665,
+      7121,
+      10582,
+      7078
+    ],
+    "score": 0.9433432,
+    "prevision": 6832.013,
+    "valeur_base": -0.11710406094789505,
+    "sortie_additive": 2.8124194145202637,
+    "contributions_affichees": [
+      {
+        "variable": "prb_ul_lag_20",
+        "libelle": "PRB UL retard 20",
+        "valeur": 1711.0,
+        "contribution": 1.1719046831130981,
+        "effet": "augmente"
+      },
+      {
+        "variable": "prb_ul_mean_10",
+        "libelle": "Moyenne PRB UL sur 10",
+        "valeur": 6735.3,
+        "contribution": 0.7599731683731079,
+        "effet": "augmente"
+      },
+      {
+        "variable": "throughput_ul",
+        "libelle": "Débit UL actuel",
+        "valeur": 1227.14,
+        "contribution": 0.6031249761581421,
+        "effet": "augmente"
+      },
+      {
+        "variable": "delay_dl",
+        "libelle": "Délai RLC DL actuel",
+        "valeur": 2.14,
+        "contribution": -0.6000294089317322,
+        "effet": "diminue"
+      },
+      {
+        "variable": "prb_ul_std_20",
+        "libelle": "Écart-type PRB UL sur 20",
+        "valeur": 1708.0200571976527,
+        "contribution": 0.43799373507499695,
+        "effet": "augmente"
+      }
+    ]
+  },
+  "rang_1006": {
+    "score": 0.96261096,
+    "maximum_futur": 7980
+  }
+}

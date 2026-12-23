@@ -1,0 +1,34 @@
+\babel@toc {french}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Questions du projet et indicateurs d’évaluation}}{1}{table.caption.6}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Notions du module et périmètre des observations}}{2}{table.caption.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Gestion réactive et supervision prédictive}}{3}{table.caption.10}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Dictionnaire des sept grandeurs KPM exploitées et de l’horloge}}{4}{table.caption.11}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Statistiques sur 1\,138 relevés par KPI, en unité source}}{5}{table.caption.12}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Blocs chronologiques et effectifs après vérification de l’éligibilité}}{10}{table.caption.23}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Les 23 variables enrichies et leur recul maximal en relevés}}{11}{table.5.2}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Paramètres communs aux deux XGBoost verrouillés}}{17}{table.caption.34}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {7.1}{\ignorespaces Classification en validation chronologique, 125 origines}}{18}{table.caption.35}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Régression en validation chronologique, 166 origines}}{18}{table.caption.36}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Comparaison des décisions et des épisodes sur le test}}{19}{table.caption.39}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Confusion du classifieur au seuil de score 0,40}}{19}{table.caption.40}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Régression sur le test et erreurs sur les cibles hautes, en unité source}}{21}{table.caption.45}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Indicateurs des modèles dominants entre validation et test}}{23}{table.caption.49}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {8.1}{\ignorespaces Contrôle de l’additivité des explications sur le test}}{24}{table.caption.52}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {9.1}{\ignorespaces Politique de décision et inspection principale}}{28}{table.caption.61}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {10.1}{\ignorespaces Responsabilités des composants de l’application actuelle}}{30}{table.caption.65}%
+\contentsline {table}{\numberline {10.2}{\ignorespaces Six décisions du replay et éléments d’interprétation vérifiés}}{34}{table.caption.73}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {11.1}{\ignorespaces Lecture indicative de la maturité technologique du prototype}}{36}{table.caption.75}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Traçabilité des résultats et vérifications}}{38}{table.caption.78}%

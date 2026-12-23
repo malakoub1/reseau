@@ -1,0 +1,71 @@
+\chapter{Résultats expérimentaux}
+\label{ch:resultats}
+La validation compare les configurations finalistes. Le test chronologiquement réservé évalue les modèles et le seuil déjà fixés. Les figures et chiffres de test proviennent des exports de phase 04.
+
+\section{Comparaison sur la validation}
+Sur 125 origines de classification, la majorité et la persistance ont un F1 nul. La référence toujours positive obtient \num{0.634}, avec 67 faux positifs. La figure~\ref{fig:cvclass} et le tableau~\ref{tab:cvclass} situent les modèles supervisés. Le seuil interne du XGBoost améliore le rappel au prix d’une baisse de précision par rapport à son seuil standard. En régression, la figure~\ref{fig:cvreg} et le tableau~\ref{tab:cvreg} comparent les erreurs sur 166 origines. Les performances conduisent à retenir XGBoost avec le schéma enrichi pour les deux tâches.
+\input{chapitres/table-validation}
+\science{model_training/classification/01_scores}{fig:cvclass}{Scores de classification par origine sur la validation chronologique.}
+\science{model_training/regression/02_erreurs}{fig:cvreg}{Erreurs de régression sur la validation, globalement et pendant les hauts relevés.}
+
+\section{Classification sur le test réservé}
+Les 123 origines évaluables comprennent 73 positifs. Au seuil verrouillé, le modèle atteint un F1 de \num{0.857}, une exactitude équilibrée de \num{0.841}, une précision de \num{0.896}, un rappel de \num{0.822} et une spécificité de \num{0.860}. Le tableau~\ref{tab:testclass} rapproche les résultats par origine et par épisode. Le tableau~\ref{tab:conf} fournit la matrice du modèle verrouillé. La figure~\ref{fig:confusions} la compare à la tendance récente.
+
+\begin{table}[htbp]\centering
+\caption{Comparaison des décisions et des épisodes sur le test}\label{tab:testclass}
+\begin{tabular}{@{}lSSlrr@{}}\toprule
+\entete Méthode & {F1} & {Exact. équilibrée} & Épisodes & FP & Incidents FP \\\midrule
+Tendance récente & 0.262 & 0.575 & 8/23 & 0 & 0 \\
+Toujours positive & 0.745 & 0.500 & 23/23 & 50 & 6 \\
+\textbf{XGBoost, 0,40} & \bfseries 0.857 & 0.841 & 21/23 & 7 & 5 \\
+XGBoost, 0,50 & 0.851 & 0.850 & 21/23 & 4 & 3 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[htbp]\centering
+\caption{Confusion du classifieur au seuil de score 0,40}\label{tab:conf}
+\begin{tabular}{@{}lrr@{}}\toprule
+\entete Classe observée & Prédit négatif & Prédit positif \\\midrule
+Négative & 43 & 7 \\
+Positive & 13 & 60 \\
+\bottomrule\end{tabular}\end{table}
+\science{final_evaluation/classification/02_confusion}{fig:confusions}{Matrice de confusion de la tendance récente et du classifieur XGBoost verrouillé.}
+
+La figure~\ref{fig:roc} situe la discrimination en fonction du seuil, avec une AUC ROC de \num{0.937} et une \emph{Average Precision} de \num{0.936}. Le score de Brier vaut \num{0.113}. Le modèle utilise des scores non recalibrés. Le seuil secondaire de \num{0.50} sert à l’analyse de sensibilité du test. La politique conserve le seuil sélectionné en développement.
+\science{final_evaluation/classification/03_discrimination}{fig:roc}{Discrimination des scores sur le test, courbes ROC et précision–rappel.}
+
+La figure~\ref{fig:events} compare les événements uniques anticipés. Le modèle principal anticipe 21 des 23 débuts éligibles, soit \qty{91.3}{\percent}, avec une avance médiane de \qty{3.0}{\second}. La tendance anticipe 8 débuts, avec une avance médiane de \qty{1.5}{\second}. La figure~\ref{fig:alertes} donne les positions des alertes et épisodes. Les sept faux positifs de XGBoost se regroupent en cinq incidents de fausse alerte sur les rangs bruts consécutifs. Les deux débuts entièrement manqués sont 977 et 1076. Plusieurs alertes peuvent précéder le même début.
+\science{final_evaluation/classification/04_evenements}{fig:events}{Épisodes anticipés et manqués par méthode sur le test.}
+\science{final_evaluation/classification/05_chronologie}{fig:alertes}{Alignement temporel des préalertes et des épisodes de forte utilisation observés.}
+
+\section{Régression à cinq relevés}
+Le tableau~\ref{tab:testreg} compare les erreurs sur 166 origines. XGBoost obtient une MAE de \num{1019.7} contre \num{2314.3} pour la persistance. La réduction atteint \qty{55.9}{\percent} et $R^2=\num{0.644}$. La figure~\ref{fig:serie-reg} aligne la prévision sur la valeur observée au rang cible. La figure~\ref{fig:err-reg} distingue les 48 cibles hautes du test. Sur ces cibles, la MAE de XGBoost vaut \num{1637.0} et le biais \num{-1406.6} en unité source. La figure~\ref{fig:residus} souligne la sous-estimation de certains pics, dont la cible 1122, observée à 14\,015 pour une prévision de \num{8109.7}.
+
+\begin{table}[htbp]\centering
+\caption{Régression sur le test et erreurs sur les cibles hautes, en unité source}\label{tab:testreg}
+\begin{tabular}{@{}l S[table-format=4.1] S[table-format=4.1] S[table-format=-1.3] S[table-format=4.1]@{}}\toprule
+\entete Méthode & {MAE} & {RMSE} & {$R^2$} & {MAE des pics} \\\midrule
+Persistance & 2314.3 & 2892.6 & -0.261 & 3174.3 \\
+Moyenne mobile & 2325.9 & 2973.4 & -0.332 & 2931.9 \\
+Tendance & 2500.4 & 3164.2 & -0.509 & 3186.9 \\
+\textbf{XGBoost} & \bfseries 1019.7 & 1536.8 & 0.644 & 1637.0 \\
+\bottomrule\end{tabular}\end{table}
+\science{final_evaluation/regression/01_series}{fig:serie-reg}{Prévisions ponctuelles et observations alignées sur le cinquième relevé.}
+\science{final_evaluation/regression/02_erreurs}{fig:err-reg}{MAE globale et MAE pendant les hauts relevés par méthode de régression.}
+\science{final_evaluation/regression/03_residus}{fig:residus}{Distribution des résidus et sous-estimation de pics sur le test.}
+
+\section{Stabilité et portée}
+La prévalence positive passe de \qty{46.4}{\percent} en validation à \qty{59.3}{\percent} en test. Le tableau~\ref{tab:stabilite} et la figure~\ref{fig:stabilite} montrent les écarts. Les deux blocs proviennent de la même trace et les fenêtres des origines voisines se recouvrent. La figure~\ref{fig:synthese} rapproche la qualité prédictive et l’erreur sur hauts relevés, deux dimensions importantes pour l’inspection. L’évaluation de ces performances hors du banc nécessite des traces indépendantes.
+
+\begin{table}[htbp]\centering
+\caption{Indicateurs des modèles dominants entre validation et test}\label{tab:stabilite}
+\begin{tabular}{@{}lrr@{}}\toprule
+\entete Indicateur & Validation & Test \\\midrule
+F1 & \num{0.871} & \num{0.857} \\
+Exactitude équilibrée & \num{0.876} & \num{0.841} \\
+Épisodes anticipés & 17/17 & 21/23 \\
+Faux positifs et incidents de fausse alerte & 12 et 7 & 7 et 5 \\
+MAE & \num{926.4} & \num{1019.7} \\
+RMSE & \num{1319.2} & \num{1536.8} \\
+Biais pendant les pics & \num{-1325.7} & \num{-1406.6} \\
+\bottomrule\end{tabular}\end{table}
+\science{final_evaluation/summary/01_validation_test}{fig:stabilite}{Évolution des indicateurs mesurés sur la validation et le test chronologiques.}
+\science{final_evaluation/summary/02_synthese}{fig:synthese}{Synthèse des résultats d’anticipation et des erreurs de prévision.}

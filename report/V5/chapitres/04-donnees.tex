@@ -1,0 +1,55 @@
+\chapter{Données et analyse exploratoire}
+\label{ch:data}
+Avant la modélisation, l’exploration précise la provenance, la cadence, les relations entre variables et le périmètre de leur interprétation. Les statistiques décrivent l’ensemble de la trace. Le seuil de modélisation sera estimé séparément sur l’entraînement.
+
+\section{Provenance, horloge et qualité des mesures}
+Le classeur OAI-KPM, publié sous licence CC0 1.0, provient d’un banc 5G avec RFSim, FlexRIC et une xApp KPM~\cite{kpm}. La vérification locale de provenance relève une taille de 156\,026 octets et l’égalité d’empreinte entre le fichier public et le classeur local. Le README amont décrit environ cinq semaines et 10\,080 échantillons. La feuille KPM disponible contient 1\,138 observations d’un seul UE, sur 18 min 57 s. La feuille iPerf3 contient 840 relevés au pas de 60 s. L’origine temporelle commune reste à vérifier. La feuille de rapprochement comporte deux graphiques Excel.
+
+Une colonne annexe renseignée une seule fois a été écartée. Les dix champs retenus sont complets et les valeurs numériques de mesure sont finies et non négatives. Aucun doublon intégral n’a été relevé. Les valeurs extrêmes ont été conservées. L’ordre de grandeur de \code{Latency} et ses incréments mènent à l’interpréter comme un horodatage Unix en microsecondes. Le temps écoulé se calcule par $s_t=(T_t-T_0)/10^6$. Le pas médian vaut \qty{1}{\second} et les intervalles extrêmes sont \qty{0.999310}{\second} et \qty{1.000800}{\second}. Le délai descendant est extrait de \code{DRB.RlcSduDelayDl}. Les grandeurs radio sont rapportées en unités source.
+
+\begin{table}[htbp]\centering
+\caption{Dictionnaire des sept grandeurs KPM exploitées et de l’horloge}\label{tab:kpm}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}Y@{}}\toprule
+\entete Champ source & Alias & Lecture \\\midrule
+\texttt{RRU.PrbTotDl}, \texttt{RRU.PrbTotUl} & \texttt{prb\_dl}, \texttt{prb\_ul} & Utilisation des ressources radio par sens \\
+\texttt{DRB.PdcpSduVolumeDL/UL} & \texttt{volume\_dl}, \texttt{volume\_ul} & Volumes PDCP \\
+\texttt{DRB.UEThpDl/Ul} & \texttt{throughput\_dl}, \texttt{throughput\_ul} & Débits par sens \\
+\texttt{DRB.RlcSduDelayDl} & \texttt{delay\_dl} & Délai RLC descendant \\
+\texttt{Latency} & \texttt{timestamp} & Horodatage inféré \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Distribution et dispersion des KPI}
+Pour une série $x_1,\ldots,x_n$, la moyenne vaut $\bar{x}=n^{-1}\sum_i x_i$. L’écart-type échantillonnal est $s_x=\sqrt{\sum_i(x_i-\bar{x})^2/(n-1)}$. L’écart interquartile vaut $Q_3-Q_1$ et le coefficient de variation vaut $100s_x/\bar{x}$ si $\bar{x}>0$. Les moustaches de Tukey s’appuient sur les bornes $Q_1-1{,}5(Q_3-Q_1)$ et $Q_3+1{,}5(Q_3-Q_1)$. Le tableau~\ref{tab:descr} fournit les ordres de grandeur et la dispersion.
+\input{chapitres/table-descriptif}
+
+Les distributions des PRB par sens (figure~\ref{fig:prb-dist}) et des débits (figure~\ref{fig:thp-dist}) révèlent une trace asymétrique. Le débit DL est nul pour 771 relevés, soit \qty{67.8}{\percent}. Les boîtes de la figure~\ref{fig:boites} aident à identifier les valeurs hautes. Les PRB UL s'étendent de 950 à 15\,995 et leur médiane vaut \num{6167.5}. L’écart entre médiane et maximum témoigne de variations importantes.
+
+En DL, l’intervalle interquartile des PRB va de 103 à 150. En UL, la dispersion relative est plus forte, avec un coefficient de variation de \qty{40.0}{\percent}, contre \qty{31.6}{\percent} en DL. Ces distributions décrivent deux profils d’activité dans le banc. Les zéros de débit DL rendent sa médiane peu discriminante. Un zéro dans le classeur ne suffit pas à identifier une interruption de service. Les performances sur d’autres profils de trafic demandent une évaluation distincte.
+
+Les bornes de Tukey repèrent 19 valeurs élevées pour les PRB UL et 110 pour le débit DL. Ces observations sont conservées afin d’inclure les régimes rares. Comparer une erreur globale et une erreur sur les pics permet ensuite de vérifier dans quelle mesure les erreurs se concentrent sur ces valeurs.
+\science{eda/04_distribution_prb}{fig:prb-dist}{Distribution des PRB UL et DL sur les 1\,138 relevés.}
+\science{eda/05_distribution_debits}{fig:thp-dist}{Distribution des débits par sens et concentration des faibles valeurs en DL.}
+\science{eda/06_boites_kpi}{fig:boites}{Dispersion interquartile et valeurs extrêmes des principaux KPI.}
+
+\section{Dépendances et dynamique temporelle}
+La corrélation de Pearson correspond à la covariance normalisée. Celle de Spearman applique Pearson aux rangs. Les cartes des figures~\ref{fig:pearson} et~\ref{fig:spearman} situent l’association entre les séries. Le nuage de la figure~\ref{fig:scatter} montre le lien le plus net entre PRB UL et débit UL, avec \num{0.976} selon Pearson et \num{0.990} selon Spearman. Une même variation du trafic ou de l’ordonnancement peut affecter les deux mesures. Cette association décrit donc les observations disponibles.
+
+Le coefficient de Spearman indique que les observations de PRB UL plus élevées correspondent généralement à des débits UL plus élevés. Ce résultat est compatible avec un lien entre ressources utilisées et données transportées, dont le rendement peut varier. Les cartes signalent aussi des informations potentiellement redondantes, comme le volume et le débit UL, dont Pearson est arrondi à \num{1.000} en phase 01. Une corrélation instantanée ne mesure pas l’information supplémentaire qu’une variable apporte sur une cible future. Cette utilité se vérifie par une comparaison chronologique avec les références, limitée aux mesures disponibles à l’origine.
+\science[.68]{eda/07_correlation_pearson}{fig:pearson}{Corrélations linéaires de Pearson des mesures KPM.}
+\science[.68]{eda/08_correlation_spearman}{fig:spearman}{Comparaison des dépendances monotones par corrélation de Spearman.}
+\science{eda/09_prb_debit_ul}{fig:scatter}{Association observée entre les ressources et le débit montants.}
+
+Les séries de ressources (figure~\ref{fig:prb-temps}), de débits (figure~\ref{fig:thp-temps}) et de délai RLC DL (figure~\ref{fig:delai-temps}) caractérisent les variations à court terme. Le délai DL évolue avec une dynamique propre. Les moyennes mobiles de la figure~\ref{fig:lissage} révèlent des tendances locales. La figure~\ref{fig:acf} calcule pour chaque retard la corrélation des paires décalées. Ces dépendances motivent l’utilisation de l’historique et une séparation chronologique des blocs.
+
+La moyenne mobile rétrospective sur 30 s, avec au moins 15 observations, atténue les variations isolées et met en évidence les phases durables. Le lissage peut aussi atténuer un début bref. Les variables de retard et de variation complètent les niveaux lissés. Pour les PRB UL, l’autocorrélation vaut \num{0.781} au retard 1 et \num{0.327} au retard 5. Ce recul motive la comparaison à la persistance. Les dépendances entre relevés rapprochés limitent la portée d’une validation qui les distribuerait aléatoirement entre apprentissage et test.
+\science{eda/01_prb_temps}{fig:prb-temps}{Évolution temporelle des PRB UL et DL dans la trace.}
+\science[.83]{eda/02_debits_temps}{fig:thp-temps}{Évolution temporelle des débits montants et descendants.}
+\science[.83]{eda/03_delai_temps}{fig:delai-temps}{Évolution temporelle du délai RLC en sens descendant.}
+\science[.77]{eda/10_moyennes_mobiles}{fig:lissage}{Tendances locales mises en évidence par moyennes mobiles rétrospectives.}
+\FloatBarrier
+Le quantile descriptif Q90 des PRB UL, calculé sur l’ensemble de la trace, vaut 9\,364. Il isole 114 hauts relevés regroupés en 51 épisodes. La figure~\ref{fig:q90} situe ces occurrences. Le choix d’un quantile opérationnel sur le seul entraînement est traité au chapitre~\ref{ch:protocole}.
+
+\newpage
+\science[.86]{eda/11_autocorrelation}{fig:acf}{Autocorrélation empirique des séries principales à différents retards.}
+Le plus long épisode au sens du seuil descriptif dure 16 relevés. Des relevés consécutifs peuvent donc décrire le même événement. L’évaluation retient une lecture à la fois par origine et par épisode. Les statistiques de ce chapitre décrivent la trace complète. L’apprentissage et le seuil radio reposent sur l’entraînement. La sélection utilise des plis chronologiques internes et le bloc de validation externe. Le test est réservé à l’évaluation finale.
+\science{eda/12_forte_charge_ul}{fig:q90}{Épisodes atteignant le seuil descriptif Q90 sur la trace complète.}

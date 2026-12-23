@@ -1,0 +1,36 @@
+\chapter{Intelligence artificielle explicable}
+\label{ch:xai}
+Un même score peut résulter de profils de mesures différents. Les explications locales décomposent la sortie en contributions de variables. Leur agrégation décrit la façon dont chacun des deux modèles exploite les observations du test.
+
+\section{Valeurs de Shapley et convention TreeSHAP}
+La valeur de Shapley d’une variable $j$ moyenne son apport marginal sur les coalitions de variables. Pour $M=23$, avec $v_x(S)$ l’évaluation conditionnée à une coalition $S$, une écriture est~\cite{shap,tree}
+\begin{equation}
+ \phi_j(x)=\sum_{S\subseteq\{1,\ldots,M\}\setminus\{j\}}
+ \frac{|S|!\,(M-|S|-1)!}{M!}\bigl[v_x(S\cup\{j\})-v_x(S)\bigr].
+\end{equation}
+TreeSHAP exploite la structure des arbres pour retrouver la sortie additive $f(x)=\phi_0+\sum_j\phi_j(x)$. L’échelle est la marge en log-odds pour la classification, avec $p_t=\sigma(f(x_t))$, et l’unité source des PRB UL pour la régression. Les contributions natives XGBoost sont comparées à celles de SHAP 0.54.1 sur 289 origines de test~\cite{xgbapi}. Le tableau~\ref{tab:add} indique l’erreur maximale de reconstitution de la prédiction.
+
+\begin{table}[htbp]\centering
+\caption{Contrôle de l’additivité des explications sur le test}\label{tab:add}
+\begin{tabular}{@{}lrrl@{}}\toprule
+\entete Modèle & Origines & Écart max. & Échelle après reconstruction \\\midrule
+Classification & 123 & $1{,}65\,\times 10^{-7}$ & Score après sigmoïde \\
+Régression & 166 & \num{0.00512} & Unité source \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Importance globale et contributions signées}
+L’importance globale d’une variable $j$ vaut $n^{-1}\sum_{i=1}^n|\phi_j(x_i)|$ sur la population étudiée. Le débit UL actuel domine la classification (figure~\ref{fig:glob-class}). L’écart-type des PRB UL sur 20 relevés domine la régression (figure~\ref{fig:glob-reg}). Les trois entrées communes aux dix premières sont le débit UL courant, la pente sur cinq relevés et la moyenne des PRB UL sur vingt relevés. La figure~\ref{fig:shap-rangs} compare leurs rangs. La mesure absolue de l’importance se lit à l’intérieur de chaque modèle.
+\science{explainability/classification/01_importance}{fig:glob-class}{Importance globale TreeSHAP du classifieur, en log-odds.}
+\science{explainability/regression/01_importance}{fig:glob-reg}{Importance globale TreeSHAP du régresseur, en unité source des PRB UL.}
+\science[.76]{explainability/summary/01_comparaison}{fig:shap-rangs}{Rangs d’importance des variables des deux modèles sur le test.}
+
+La figure~\ref{fig:shap-signe} donne la dispersion des contributions signées. Pour le débit UL instantané, la contribution moyenne au classifieur est de \num{-1.51} dans le quartile inférieur et de \num{0.92} dans le quartile supérieur. Pour le régresseur, l’écart-type UL sur 20 relevés contribue en moyenne de \num{-1435} et \num{863} dans les quartiles inférieur et supérieur respectifs. Ces associations dépendent du modèle et de la population, notamment des relations entre mesures voisines et caractéristiques dérivées.
+\science[.81]{explainability/classification/02_distribution}{fig:shap-signe}{Dispersion des contributions signées du classifieur par variable.}
+
+\section{Cas locaux et lecture radio}
+Au rang 998, le débit UL actuel et la moyenne des PRB UL sur 10 relevés apportent respectivement \num{1.153} et \num{0.778} log-odds à une alerte correcte. Au rang 1081, le débit et la pente apportent des contributions négatives. La figure~\ref{fig:shap-bons} met en regard ces décisions. Au rang 1006, les PRB UL retardés de 20 relevés et la moyenne sur 10 contribuent à une alerte dont la fenêtre se révèle négative, avec des apports de \num{1.146} et \num{0.721} log-odds. La figure~\ref{fig:shap-erreurs} rapproche ce cas d’autres erreurs, dont l’anticipation manquée.
+\science[.83]{explainability/classification/03_decisions}{fig:shap-bons}{Contributions locales aux décisions correctement classées.}
+\science[.78]{explainability/classification/04_erreurs}{fig:shap-erreurs}{Explications de fausses alertes, d’omissions et de cas événementiels.}
+
+Pour la régression au rang 1117, la prévision de \num{8109.7} sous-estime la cible de 14\,015, alors que l’écart-type UL récent apporte environ \num{822.0} unités à la sortie. La figure~\ref{fig:shap-reg} compare les situations de faible erreur et de pic sous-estimé. Les contributions aident à orienter une inspection des entrées utilisées. L’identification d’une cause physique exigerait des mesures complémentaires et une variation contrôlée des conditions radio.
+\science[.81]{explainability/regression/02_cas_regression}{fig:shap-reg}{Contributions signées des prévisions proches de leur cible et des pics sous-estimés.}

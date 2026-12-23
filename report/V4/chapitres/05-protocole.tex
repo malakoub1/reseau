@@ -1,0 +1,46 @@
+\chapter{Formulation mathématique et construction des variables}
+\label{ch:protocole}
+L’objectif est d’associer chaque prévision à une origine $t$ et de définir exactement l’information accessible à cet instant. La séparation entre variables observées et cibles futures s’applique à l’entraînement comme au replay.
+
+\section{Découpage et règle de purge}
+La séparation 70/15/15 prend les frontières entières à 70\,\% et 85\,\% de la trace (figure~\ref{fig:split}). Pour un bloc se terminant avant le rang $b$, l’origine évaluée respecte $t+h<b$, avec $h=5$. Un bloc peut exploiter l’historique passé, y compris des observations antérieures à sa frontière de début. Le tableau~\ref{tab:split} distingue les rangs bruts et les origines éligibles.
+
+\begin{table}[htbp]\centering
+\caption{Blocs chronologiques et effectifs après vérification de l’éligibilité}\label{tab:split}
+\begin{tabular}{@{}llrrr@{}}\toprule
+\entete Bloc & Rangs inclus & Relevés & Classification & Régression \\\midrule
+Entraînement & 0–795 & 796 & 610 & 771 \\
+Validation & 796–966 & 171 & 125 & 166 \\
+Test & 967–1137 & 171 & 123 & 166 \\
+\bottomrule\end{tabular}\end{table}
+\science{feature_engineering/01_decoupage}{fig:split}{Frontières du découpage chronologique de la trace KPM.}
+
+\section{Historique causal et dictionnaire des variables}
+Pour une mesure $x$, on utilise des valeurs retardées $x_{t-k}$, des différences $x_t-x_{t-k}$ et des statistiques sur des fenêtres terminant à $t$. Pour une fenêtre de longueur $w$, la moyenne $\mu_{t,w}$ et l’écart-type $\sigma_{t,w}$ sont
+\begin{equation}
+ \mu_{t,w}=\frac{1}{w}\sum_{j=0}^{w-1}x_{t-j},\qquad
+ \sigma_{t,w}=\sqrt{\frac{\sum_{j=0}^{w-1}(x_{t-j}-\mu_{t,w})^2}{w-1}}.
+\end{equation}
+Le schéma comporte aussi maximums, médianes et une pente calculée sur cinq intervalles, $(x_t-x_{t-5})/(s_t-s_{t-5})$. Le recul maximal de 20 rangs fixe le premier rang exploitable à 20, avec 21 observations disponibles en comptant l’origine. Le temps écoulé sert à calculer la pente, tandis que le rang et l’horodatage absolus servent à la traçabilité. La figure~\ref{fig:historique} sépare l’historique de la fenêtre cible.
+\science{feature_engineering/03_historique}{fig:historique}{Historique disponible à une origine et fenêtre d’évaluation postérieure.}
+
+La phase 02 examine 170 candidats. Le seuil de redondance est fixé à $|r|\ge 0{,}98$ sur l’entraînement. Les schémas compact et enrichi, respectivement 9 et 23 variables, sont comparés pendant la sélection. La figure~\ref{fig:redondance} explique la présence de dépendances entre statistiques de la même série. Le tableau~\ref{tab:variables} conserve les noms techniques et le recul des entrées verrouillées.
+\science[.75]{feature_engineering/09_redondance}{fig:redondance}{Dépendances entre caractéristiques extraites à partir des historiques radio.}
+\input{chapitres/table-variables}
+
+\section{Cibles de classification et de régression}
+Soit $u_t$ la valeur PRB UL à l’origine. Le seuil radio $\tau=Q_{0{,}80}(u_{\text{entraînement}})=8\,005$ est un repère relatif. Le classifieur est utilisé si $u_t<\tau$. Pour une origine éligible, la cible de la formulation retenue vaut
+\begin{equation}
+ y_t=\mathbf{1}\!\left[\max_{1\le k\le h}u_{t+k}\ge\tau\right],\qquad z_t=u_{t+5}.
+\end{equation}
+La cible $z_t$ est celle de la régression ponctuelle et s’applique à toutes les origines temporellement admissibles. La formulation A, explorée en phase 02, prend $\mathbf{1}[u_{t+h}\ge\tau]$. La formulation B retenue couvre toute la fenêtre. La figure~\ref{fig:cibles} illustre l’écart de réponse possible entre ces deux formulations. Le seuil de score distinct du seuil radio est $p_t\ge0{,}40$.
+\science{feature_engineering/06_formulations}{fig:cibles}{Origines positives et négatives selon la définition de la cible future.}
+
+\section{Choix du seuil et de l’horizon}
+Les essais exploratoires combinent les quantiles 75, 80 et 90 et les horizons 5, 10 et 30. La figure~\ref{fig:seuils} montre les seuils estimés sur l’entraînement. En validation, Q80 fournit 17 débuts éligibles contre 7 pour Q90. À 30 relevés, la formulation événementielle à Q80 produit seulement des positifs en validation, comme le montre la figure~\ref{fig:classes}. Une fenêtre de cinq relevés conserve une population exploitable. La figure~\ref{fig:anticipation} présente l’anticipation d’un début d’épisode par la référence de tendance.
+\science{feature_engineering/02_seuils}{fig:seuils}{Repères relatifs estimés sur le bloc d’entraînement et appliqués aux séries.}
+\science{feature_engineering/04_classes}{fig:classes}{Éligibilité et répartition des classes selon le seuil et l’horizon.}
+\science{feature_engineering/10_anticipation}{fig:anticipation}{Origines d’anticipation précédant un début d’épisode de forte utilisation.}
+
+\section{Contrôles d’absence de fuite}
+La purge porte sur le rang brut, avant le filtre $u_t<\tau$. Les cinq dernières origines de chaque bloc restent hors évaluation. Les vérifications perturbent les observations postérieures à l’origine et comparent les caractéristiques calculées sur des préfixes. Elles contrôlent aussi l’alignement des cibles et la séparation des blocs. La sélection est terminée avant l’ouverture du test réservé.

@@ -1,0 +1,24 @@
+\chapter{Introduction générale}
+\label{ch:intro}
+La demande de trafic dans un réseau mobile varie plus vite que sa capacité disponible. L’ordonnanceur doit répartir des ressources limitées selon la configuration radio, le canal et les contraintes de service. En amont de cette décision, un outil de supervision peut signaler une évolution assez tôt pour qu’un opérateur examine la charge et les indicateurs de service associés.
+
+\section{Problématique et périmètre}
+Dans quelle mesure l’apprentissage automatique permet-il d’anticiper une forte utilisation relative des ressources radio et d’assister la supervision d’un réseau 5G ? L’étude distingue deux tâches. La classification signale qu’un franchissement peut survenir pendant une fenêtre de cinq relevés lorsque la charge courante se trouve sous le seuil. La régression estime la charge au cinquième relevé. Une excursion de courte durée peut déclencher la première sortie alors que la seconde prédit une valeur sous le seuil.
+
+La proposition initiale envisageait une simulation et une mesure de l’effet d’actions correctives. Le protocole retenu compare des prévisions sur la trace expérimentale OAI-KPM, puis rejoue les observations dans leur ordre d’arrivée. Cette démarche donne des résultats reproductibles sur la prédiction et l’aide à l’inspection. L’évaluation d’une intervention nécessite un banc distinct muni de mesures de capacité et de qualité de service.
+
+\section{Objectifs et contributions}
+La première contribution relie les KPI disponibles à une définition temporelle de l’événement. La deuxième compare des modèles supervisés à des références simples, avec des métriques par relevé et par épisode. La troisième décompose les prévisions au moyen de TreeSHAP et expose ce qu’un opérateur peut examiner à partir du replay. Le tableau~\ref{tab:questions} associe chaque objectif à une preuve observable.
+
+\begin{table}[htbp]\centering
+\caption{Questions du projet et indicateurs d’évaluation}\label{tab:questions}
+\begin{tabularx}{\linewidth}{@{}p{.35\linewidth}Y@{}}\toprule
+\entete Question & Indicateurs \\\midrule
+Anticiper un épisode & F1, rappel événementiel, avance et fausses alertes \\
+Estimer la valeur future & MAE, RMSE, coefficient $R^2$ et biais sur les hauts relevés \\
+Interpréter une sortie & Contributions TreeSHAP et reconstitution de la sortie \\
+Assister la supervision & Replay causal, recommandations d’inspection et journal des incidents \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Organisation du rapport}
+Les chapitres~\ref{ch:radio} et~\ref{ch:oran} situent le travail dans les réseaux 5G et O-RAN. Le chapitre~\ref{ch:data} décrit les données. Les chapitres~\ref{ch:protocole} à~\ref{ch:resultats} exposent les cibles, les modèles et leurs performances. Les chapitres~\ref{ch:xai} à~\ref{ch:plateforme} suivent le passage de la sortie du modèle à l’interface de supervision. La discussion examine les limites expérimentales avant de dégager les conditions d’une évaluation opérationnelle.

@@ -1,0 +1,70 @@
+\chapter{Modèles d’apprentissage et sélection}
+\label{ch:modeles}
+La sélection compare des règles qui exigent peu de données et des modèles capables d’exploiter les interactions entre variables. Les critères dépendent de la tâche, avec l’exactitude équilibrée pour la classification et la MAE pour la régression.
+
+\section{Références de prévision}
+La persistance propage $u_t$ et la moyenne mobile propage la moyenne des cinq relevés disponibles. La tendance utilise $d_t=(u_t-u_{t-4})/4$ et $g_t(k)=u_t+0{,}5kd_t$. Elle donne $g_t(5)$ en régression et déclenche une alerte si $\max(g_t(1),g_t(5))\ge\tau$. Les règles majoritaire et toujours positive servent également de points de comparaison. Pour les seules origines admissibles au classifieur, la persistance de l’état courant prédit la classe négative.
+
+\section{Modèles linéaires et arbres}
+La régression logistique calcule $p(x)=\sigma(\beta_0+\beta^\top x)$ avec $\sigma(a)=(1+e^{-a})^{-1}$. Les entrées sont standardisées à partir du seul entraînement de chaque bloc. En régression, Ridge pénalise l’amplitude des coefficients lorsque les caractéristiques sont corrélées.
+\begin{equation}
+ \min_{\beta_0,\beta}\ \sum_i(z_i-\beta_0-\beta^\top x_i)^2+\lambda\lVert\beta\rVert_2^2.
+\end{equation}
+Un arbre partitionne les observations au moyen de conditions $x_j\le s$. En classification, l’impureté de Gini d’un nœud binaire s’écrit $1-\sum_{c=0}^1p_c^2$. En régression, les divisions réduisent la dispersion des cibles dans les feuilles. Une forêt moyenne les sorties d’arbres construits sur des échantillons et sous-ensembles de variables randomisés, afin de réduire leur dépendance~\cite{rf}. La figure~\ref{fig:arbres} compare l’agrégation de la forêt aux corrections successives du boosting.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=7mm and 9mm]
+\node[bloc] (data) {Entrées $x_t$};
+\node[bloc,below left=of data] (a) {Arbre 1};
+\node[bloc,below right=of data] (b) {Arbre $M$};
+\node[bloc,below=25mm of data] (avg) {Moyenne des sorties};
+\draw[flux] (data)--(a); \draw[flux] (data)--(b);
+\draw[flux] (a)--(avg); \draw[flux] (b)--(avg);
+\node[bloc,right=30mm of data] (initial) {Score initial};
+\node[bloc,below=of initial] (tree) {Correction 1};
+\node[bloc,below=of tree] (next) {Corrections suivantes};
+\draw[flux] (initial)--(tree); \draw[flux] (tree)--(next);
+\end{tikzpicture}
+\caption{Agrégation parallèle des arbres et corrections séquentielles par boosting.}\label{fig:arbres}
+\end{figure}
+
+\section{Gradient boosting et XGBoost}
+Le boosting ajoute un arbre correctif à la prédiction courante. XGBoost régularise les feuilles de chaque arbre. À l’itération $m$, l’objectif de principe et le poids d’une feuille après approximation du second ordre s’écrivent~\cite{xgb}
+\begin{align}
+ \mathcal{L}^{(m)}&=\sum_i\ell(y_i,\hat y_i^{(m-1)}+f_m(x_i))+\Omega(f_m),
+ &\Omega(f)&=\gamma T+\tfrac{\lambda}{2}\sum_{j=1}^T w_j^2,\\
+ w_j^*&=-\frac{\sum_{i\in I_j} g_i}{\sum_{i\in I_j}h_i+\lambda}.&&
+\end{align}
+$T$ désigne le nombre de feuilles et $g_i,h_i$ les dérivées première et seconde de la perte. La logloss moyenne vaut $-n^{-1}\sum_i[y_i\log(p_i)+(1-y_i)\log(1-p_i)]$. L’objectif du régresseur pénalise le carré du résidu. Le taux d’apprentissage réduit l’effet de chaque nouvel arbre avant l’ajout au modèle.
+
+\section{Sélection temporelle et configuration verrouillée}
+Trois fenêtres croissantes internes à l’entraînement, avec purge, comparent 24 configurations de classification et 18 de régression. La validation externe départage les finalistes. Le tri interne utilise l’exactitude équilibrée à \num{0.5} et la MAE. Pour la décision, des seuils de \num{0.20} à \num{0.80} sont testés par pas de \num{0.05} sur les prédictions internes hors échantillon. Le seuil verrouillé vaut \num{0.40}. La figure~\ref{fig:ensembles} compare les deux schémas de variables et la figure~\ref{fig:compromis} montre l’effet du seuil sur les erreurs. La présélection des variables et du seuil radio utilise le bloc d’entraînement complet. Les mesures internes décrivent donc la sélection dans ce cadre.
+\science{model_training/classification/05_ensembles}{fig:ensembles}{Comparaison chronologique interne des schémas compact et enrichi.}
+\science{model_training/classification/04_seuil}{fig:compromis}{Compromis de décision lorsque le seuil de score varie.}
+
+Le tableau~\ref{tab:params} indique les paramètres communs. Les deux modèles finaux sont ajustés sur le seul bloc d’entraînement avec les 23 variables enrichies. Le classifieur suit \code{eval_metric=logloss} et le régresseur \code{objective=reg:squarederror}.
+\begin{table}[htbp]\centering
+\caption{Paramètres communs aux deux XGBoost verrouillés}\label{tab:params}
+\begin{tabularx}{.85\linewidth}{@{}YlYl@{}}\toprule
+\entete Paramètre & Valeur & Paramètre & Valeur \\\midrule
+Nombre d’arbres & 140 & Profondeur & 3 \\
+Taux d’apprentissage & \num{0.06} & \code{min_child_weight} & 3 \\
+\code{reg_lambda} & 3 & \code{subsample} & 1 \\
+\code{colsample_bytree} & 1 & Graine & 42 \\
+\code{tree_method} & \code{hist} & \code{n_jobs} & 1 \\
+\bottomrule\end{tabularx}\end{table}
+
+\section{Mesures de performance}
+Avec VP, VN, FP et FN, l’exactitude est $(\mathrm{VP}+\mathrm{VN})/n$. La précision $P$, le rappel $R$, le F1 et l’exactitude équilibrée $\mathrm{BA}$ sont
+\begin{align}
+ P&=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FP}}, &R&=\frac{\mathrm{VP}}{\mathrm{VP}+\mathrm{FN}},\\
+ F_1&=\frac{2\mathrm{VP}}{2\mathrm{VP}+\mathrm{FP}+\mathrm{FN}}, &\mathrm{BA}&=\tfrac12\left(R+\frac{\mathrm{VN}}{\mathrm{VN}+\mathrm{FP}}\right).
+\end{align}
+L’aire ROC synthétise la discrimination et l’\emph{Average Precision} pondère la précision par les accroissements de rappel. Le score de Brier $n^{-1}\sum_i(p_i-y_i)^2$ mesure l’erreur quadratique du score. Une alerte est attribuée au premier début d’épisode éligible dans sa fenêtre. Chaque début anticipé est compté une seule fois. L’avance est $s_e-s_{t_\text{première alerte}}$ pour le début $e$.
+
+Pour $e_i=\hat z_i-z_i$, les principales métriques de régression sont
+\begin{align}
+ \mathrm{MAE}&=\frac{1}{n}\sum_i |e_i|, &\mathrm{RMSE}&=\sqrt{\frac{1}{n}\sum_i e_i^2},\\
+ R^2&=1-\frac{\sum_i e_i^2}{\sum_i(z_i-\bar z)^2}, &\mathrm{biais}&=\frac{1}{n}\sum_i e_i.
+\end{align}
+La réduction de MAE se calcule par $100(1-\mathrm{MAE}_{\mathrm{XGB}}/\mathrm{MAE}_{\mathrm{persistance}})$. Les métriques de pics exigent une cible observée $z_i\ge\tau$.

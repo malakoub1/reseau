@@ -1,0 +1,38 @@
+\chapter{Architectures intelligentes et état de l’art}
+\label{ch:oran}
+O-RAN désagrège le réseau d’accès et spécifie des interfaces entre fonctions radio, calcul distribué et gestion. Les boucles de collecte, d’analyse et d’action ont des contraintes temporelles distinctes~\cite{oran,osc}.
+
+\section{Réseau d’accès ouvert et boucles de contrôle}
+Les fonctions O-RU, O-DU et O-CU couvrent les traitements radio, distribués et centralisés. Le Near-RT RIC héberge des xApps et communique avec les nœuds RAN par E2. Le Non-RT RIC, associé au SMO, guide le Near-RT RIC par A1. O1 relève de la gestion. Les boucles Near-RT s’étendent typiquement de 10 ms à moins d’une seconde. Les boucles Non-RT se situent autour d’une seconde ou au-delà. L’ordonnancement rapide dans le RAN impose des contraintes plus fortes~\cite{oran,osc}.
+
+La figure~\ref{fig:oran} situe AI-WiNet sur le chemin des KPM archivés. Le pas d’environ une seconde et l’horizon de cinq relevés caractérisent une supervision à court terme.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 13mm]
+\node[bloc,minimum width=37mm] (smo) {SMO / Non-RT RIC};
+\node[bloc,below=of smo,minimum width=37mm] (ric) {Near-RT RIC / xApps};
+\node[bloc,below=of ric,minimum width=37mm] (ran) {O-CU / O-DU / O-RU};
+\node[bloc,right=of ran] (archive) {Mesures KPM archivées};
+\node[bloc,right=of ric] (prototype) {AI-WiNet, rejeu local};
+\draw[flux] (smo)--node[right,font=\small]{A1}(ric);
+\draw[flux,<->] (ric)--node[right,font=\small]{E2}(ran);
+\draw[flux,dashed] (ran)--(archive);
+\draw[flux] (archive)--(prototype);
+\end{tikzpicture}
+\caption{Position du prototype par rapport aux fonctions O-RAN et au chemin des mesures. Les pointillés indiquent l’archivage des KPM.}\label{fig:oran}
+\end{figure}
+
+\section{Gestion réactive et supervision prédictive}
+La stratégie réactive exploite l’état courant, et la supervision prédictive ajoute une estimation future. Le tableau~\ref{tab:reactif} compare leurs propriétés pour l’inspection. L’évaluation de politiques d’ordonnancement demanderait un banc commun permettant d’exécuter leurs décisions.
+
+\begin{table}[htbp]\centering
+\caption{Gestion réactive et supervision prédictive}\label{tab:reactif}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}\toprule
+\entete Critère & Réactive & Prédictive \\\midrule
+Information & Mesure courante et seuil & Historique, tendances et prédiction \\
+Atout & Règle simple à contrôler & Temps d’inspection avant un épisode \\
+Limite & Signal après le début de la variation & Fausses alertes, omissions et dérive \\
+Sortie considérée & État mesuré & État anticipé, justification et recommandation \\
+\bottomrule\end{tabularx}\end{table}
+
+OpenRAN Gym rapporte des essais de deux xApps sur Colosseum avec sept stations et 42 utilisateurs~\cite{gym}. AI-WiNet exploite les observations du banc OpenAirInterface, FlexRIC et iPerf3 décrites au chapitre~\ref{ch:data}~\cite{kpm}.
